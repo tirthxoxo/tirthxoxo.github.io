@@ -53,7 +53,7 @@ h1,h2,h3{font-family:Sora,Manrope,sans-serif;margin:0;letter-spacing:-.02em}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:42px 0 16px;flex-wrap:wrap}
 .section-head h2{font-size:clamp(22px,3vw,30px);font-weight:800}
 .section-head p{color:var(--muted);margin:6px 0 0;font-size:14.5px}
-.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .shot{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);
   transition:transform .25s ease,border-color .25s ease;width:100%}
 .shot:hover{transform:translateY(-4px);border-color:var(--line2)}
@@ -101,6 +101,41 @@ h1,h2,h3{font-family:Sora,Manrope,sans-serif;margin:0;letter-spacing:-.02em}
 .badge.v{background:rgba(139,124,246,.14);color:#b3a8ff;border-color:rgba(139,124,246,.35)}
 .badge.a{background:rgba(245,181,68,.12);color:var(--amber);border-color:rgba(245,181,68,.3)}
 .badge.r{background:rgba(251,113,133,.12);color:var(--rose);border-color:rgba(251,113,133,.3)}
+
+
+/* mini batcave */
+.mini-bat{min-height:196px;background:#050505;padding:18px;position:relative;overflow:hidden;
+  background-image:radial-gradient(340px 170px at 50% -40px,rgba(245,181,68,.20),transparent 70%)}
+.mini-bat .bat-mark{width:74px;margin:2px auto 6px;display:block}
+.mini-bat .bat-mark path{fill:var(--amber)}
+.mini-bat .bat-title{text-align:center;font-family:Sora,Manrope,sans-serif;font-weight:800;letter-spacing:.32em;font-size:15px;color:#f5f0e1;text-indent:.32em}
+.mini-bat .bat-sub{text-align:center;color:#a89f83;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-top:5px}
+.mini-missions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px}
+.mini-mission{background:#101010;border:1px solid #2c2c22;border-radius:10px;padding:9px 10px}
+.mini-mission b{display:block;font-size:10px;color:var(--amber);letter-spacing:.1em}
+.mini-mission span{display:block;font-size:11px;font-weight:800;color:#e8e2cf;margin-top:3px;line-height:1.3}
+/* batcave panel */
+.bat-shell{background:#050505;border:1px solid #3a3520;border-radius:26px;box-shadow:var(--shadow);overflow:hidden}
+.bat-shell .app-top{background:rgba(245,181,68,.04);border-bottom-color:#2c2c22}
+.bat-hero{padding:48px 36px 36px;text-align:center;position:relative;
+  background-image:radial-gradient(640px 320px at 50% -90px,rgba(245,181,68,.17),transparent 70%)}
+.bat-hero .bat-mark{width:150px;margin:0 auto 10px;display:block}
+.bat-hero .bat-mark path{fill:var(--amber)}
+.bat-hero h3{font-size:clamp(30px,5vw,50px);font-weight:800;letter-spacing:.22em;text-indent:.22em;color:#f7f2e2}
+.bat-hero .bat-tag{color:#b8ae8d;font-size:12.5px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;margin-top:12px}
+.bat-hero p{color:#c9c2a8;max-width:600px;margin:16px auto 0;line-height:1.7;font-size:15.5px}
+.bat-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.btn-amber{background:linear-gradient(140deg,#f5b544,#d97706);color:#1d1400;box-shadow:0 12px 26px rgba(245,181,68,.25);text-decoration:none}
+.btn-amber:hover{filter:brightness(1.07)}
+.bat-cta .btn-ghost{background:#101010;border-color:#3a3520;text-decoration:none}
+.mission-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;padding:6px 30px 30px}
+.mission{background:#0d0d0b;border:1px solid #2c2c22;border-radius:16px;padding:18px}
+.mission b{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--amber);letter-spacing:.12em}
+.mission h4{margin:9px 0 5px;font-family:Sora,Manrope,sans-serif;font-size:15.5px;color:#f0ead6}
+.mission p{margin:0;color:#a89f83;font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.bat-feats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+@media(max-width:1020px){.mission-grid{grid-template-columns:repeat(2,1fr)}.bat-feats{grid-template-columns:1fr}}
+@media(max-width:680px){.mission-grid{grid-template-columns:1fr;padding:6px 18px 22px}.bat-hero{padding:36px 20px 28px}}
 
 /* ---------- tabs ---------- */
 .tabs{position:sticky;top:12px;z-index:40;display:flex;gap:6px;background:rgba(10,18,34,.88);backdrop-filter:blur(14px);
@@ -344,7 +379,7 @@ footer a:hover{color:var(--teal)}
 
 @media(max-width:1020px){
   .hero{grid-template-columns:1fr}
-  .shots{grid-template-columns:1fr}
+  .shots{grid-template-columns:repeat(2,1fr)}
   .notes-layout{grid-template-columns:1fr;padding:26px 20px}
   .exp-layout{grid-template-columns:1fr}
   .exp-side{flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:1px solid var(--line);padding:16px}
@@ -358,7 +393,8 @@ footer a:hover{color:var(--teal)}
 @media(max-width:680px){
   .wrap{padding:0 14px 56px}
   .hero{padding-top:28px}
-  .tabs button{font-size:13px;padding:10px 4px}
+  .shots{grid-template-columns:1fr}
+  .tabs button{font-size:12px;padding:10px 3px;line-height:1.25}
   .tabs button small{display:none}
   .stat-grid,.exp-grid{grid-template-columns:1fr}
   .exp-main,.dsa-main{padding:18px 14px}
@@ -379,12 +415,12 @@ footer a:hover{color:var(--teal)}
   <header class="hero">
     <div>
       <span class="eyebrow"><i></i> Live demos · Try them below</span>
-      <h1>Three Tier-1 projects,<br>running <em>live in your browser.</em></h1>
-      <p class="lede">A full-stack expense tracker, a Material 3 Android notes app, and a DSA solutions library — each with a screenshot preview and a working demo you can click, type in, and break. No installs, no sign-up.</p>
+      <h1>Four projects,<br>running <em>live in your browser.</em></h1>
+      <p class="lede">A full-stack expense tracker, a Material 3 Android notes app, a DSA solutions library, and the Batcave Portfolio — each with a screenshot preview and a working demo you can click, type in, and break. No installs, no sign-up.</p>
       <div class="hero-meta">
-        <span class="chip"><b>3</b> projects</span>
+        <span class="chip"><b>4</b> projects</span>
         <span class="chip"><b>11</b> DSA problems</span>
-        <span class="chip">Full-stack · Android · Java</span>
+        <span class="chip">Full-stack · Android · Java · React</span>
       </div>
     </div>
     <div class="hero-card">
@@ -396,7 +432,7 @@ footer a:hover{color:var(--teal)}
         </div>
       </div>
       <div class="hero-stats">
-        <div><b>3</b><span>Live demos</span></div>
+        <div><b>4</b><span>Live demos</span></div>
         <div><b>11</b><span>Problems</span></div>
         <div><b>5</b><span>DSA topics</span></div>
       </div>
@@ -474,6 +510,23 @@ footer a:hover{color:var(--teal)}
       <p>11 Java solutions by topic with approach, complexity badges and a step-through visualizer.</p>
       <div class="stack"><span>Java</span><span>Arrays</span><span>Trees</span><span>DP</span></div>
     </button>
+    <button class="shot" data-open="batcave" aria-label="Open Batcave Portfolio live demo">
+      <div class="frame">
+        <div class="mini-bat">
+          <svg class="bat-mark" viewBox="0 0 100 40" aria-hidden="true"><path d="M50 7 L54 15 L62 9 L64 17 C74 11 86 11 96 19 C88 19 84 23 82 29 C76 23 68 23 62 29 C58 24 54 23 50 27 C46 23 42 24 38 29 C32 23 24 23 18 29 C16 23 12 19 4 19 C14 11 26 11 36 17 L38 9 L46 15 Z"/></svg>
+          <div class="bat-title">THE BATCAVE</div>
+          <div class="bat-sub">Tirth Darji · Portfolio</div>
+          <div class="mini-missions">
+            <div class="mini-mission"><b>MISSION 04</b><span>Expense Tracker</span></div>
+            <div class="mini-mission"><b>MISSION 05</b><span>Android Notes</span></div>
+            <div class="mini-mission"><b>MISSION 06</b><span>DSA Solutions</span></div>
+          </div>
+        </div>
+      </div>
+      <h3>Batcave Portfolio <span class="go">Live demo →</span></h3>
+      <p>Batman-inspired portfolio — projects filed as missions in a dark, amber-lit cave. Deployed live on GitHub Pages.</p>
+      <div class="stack"><span>React 19</span><span>Vite</span><span>GitHub Pages</span></div>
+    </button>
   </div>
 
   <!-- TABS -->
@@ -481,6 +534,7 @@ footer a:hover{color:var(--teal)}
     <button role="tab" class="active" data-tab="expense" aria-selected="true">Expense Tracker<small>Full-stack · Node + JWT</small></button>
     <button role="tab" data-tab="notes" aria-selected="false">Android Notes<small>Kotlin · Compose</small></button>
     <button role="tab" data-tab="dsa" aria-selected="false">DSA Solutions<small>Java · 11 problems</small></button>
+    <button role="tab" data-tab="batcave" aria-selected="false">Batcave Portfolio<small>React 19 · Vite</small></button>
   </nav>
 
   <!-- ============ EXPENSE ============ -->
@@ -801,6 +855,55 @@ footer a:hover{color:var(--teal)}
     <p class="note-line">Every solution in the repo follows the same format: problem statement, approach, Java code, and complexity analysis — organized by topic folder.</p>
   </section>
 
+  <!-- ============ BATCAVE ============ -->
+  <section class="panel" id="panel-batcave">
+    <div class="demo-head">
+      <div>
+        <h2>Batcave Portfolio</h2>
+        <p>A Batman-inspired portfolio built with React 19 and Vite — projects filed as missions, skills in the arsenal, all in a dark cave lit amber. This one is deployed for real: open the live build on GitHub Pages.</p>
+        <div class="stack"><span>React 19</span><span>Vite</span><span>GitHub Pages</span></div>
+      </div>
+      <a class="gh-btn" href="https://github.com/tirthxoxo/BatcavePortfolio" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        View on GitHub
+      </a>
+    </div>
+
+    <div class="bat-shell">
+      <div class="app-top">
+        <div class="dots"><i style="background:#fb7185"></i><i style="background:#f5b544"></i><i style="background:#34d399"></i></div>
+        <span class="url">tirthxoxo.github.io/batcave</span>
+        <span class="live-dot"><i></i> LIVE DEMO</span>
+      </div>
+      <div class="bat-hero">
+        <svg class="bat-mark" viewBox="0 0 100 40" aria-hidden="true"><path d="M50 7 L54 15 L62 9 L64 17 C74 11 86 11 96 19 C88 19 84 23 82 29 C76 23 68 23 62 29 C58 24 54 23 50 27 C46 23 42 24 38 29 C32 23 24 23 18 29 C16 23 12 19 4 19 C14 11 26 11 36 17 L38 9 L46 15 Z"/></svg>
+        <h3>THE BATCAVE</h3>
+        <div class="bat-tag">Tirth Darji · Portfolio</div>
+        <p>Every project is a mission file. The Expense Tracker, Android Notes, DSA Solutions and the professional portfolio are all logged in the cave's archive — filterable by stack, ready to open.</p>
+        <div class="bat-cta">
+          <a class="btn btn-amber" href="https://tirthxoxo.github.io/batcave/" target="_blank" rel="noopener">Open Live Demo ↗</a>
+          <a class="btn btn-ghost" href="https://github.com/tirthxoxo/BatcavePortfolio" target="_blank" rel="noopener">View source</a>
+        </div>
+      </div>
+      <div class="mission-grid">
+        <div class="mission"><b>MISSION 04</b><h4>Expense Tracker</h4><p>Full-stack · Node + JWT</p></div>
+        <div class="mission"><b>MISSION 05</b><h4>Android Notes</h4><p>Android · Kotlin Compose</p></div>
+        <div class="mission"><b>MISSION 06</b><h4>DSA Solutions</h4><p>Java · 11 problems</p></div>
+        <div class="mission"><b>MISSION 07</b><h4>Professional Portfolio</h4><p>Web · tirthxoxo.github.io</p></div>
+      </div>
+    </div>
+
+    <div class="bat-feats">
+      <div class="feat"><div class="fic" style="background:rgba(245,181,68,.14);color:#f5b544">R</div>
+        <div><b>React 19 + Vite</b><p>Component-based build with Vite — fast dev server, optimized production bundle.</p></div></div>
+      <div class="feat"><div class="fic" style="background:rgba(245,181,68,.14);color:#f5b544">M</div>
+        <div><b>Mission archive</b><p>Projects presented as mission files with stack filters — including Android and DSA.</p></div></div>
+      <div class="feat"><div class="fic" style="background:rgba(245,181,68,.14);color:#f5b544">↗</div>
+        <div><b>Deployed on GitHub Pages</b><p>The real production build, served from tirthxoxo.github.io/batcave — open it above.</p></div></div>
+    </div>
+    <p class="note-line">The preview above mirrors the live site's cave theme; the button opens the actual deployed React build in a new tab.</p>
+  </section>
+
   <footer>
     <div><b>Tirth Darji</b> · Computer Engineering, SSIT<br>Full-stack · Web · Android · Software developer</div>
     <nav>
@@ -808,6 +911,7 @@ footer a:hover{color:var(--teal)}
       <a href="https://github.com/tirthxoxo/expense-tracker-fullstack" target="_blank" rel="noopener">Expense Tracker</a>
       <a href="https://github.com/tirthxoxo/android-notes-app" target="_blank" rel="noopener">Android Notes</a>
       <a href="https://github.com/tirthxoxo/dsa-solutions" target="_blank" rel="noopener">DSA Solutions</a>
+      <a href="https://tirthxoxo.github.io/batcave/" target="_blank" rel="noopener">Batcave Portfolio</a>
     </nav>
   </footer>
 </div>
