@@ -8,7 +8,7 @@
 <title>Tier 1 Project Demos — Tirth Darji</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700;800&family=Baloo+2:wght@600;700;800&family=Archivo+Black&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 :root{
@@ -406,6 +406,336 @@ footer a:hover{color:var(--teal)}
   .tx-amt{font-size:13px}
   .url{display:none}
 }
+
+/* ============================================================
+   FOUR PROJECTS, FOUR UI STYLES
+   Expense=Neumorphism · Notes=Claymorphism
+   DSA=Brutalism · Batcave=Maximalism · Hub=Liquid Glass
+   ============================================================ */
+.style-tag{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  padding:6px 12px;border-radius:999px;margin-bottom:12px}
+.style-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.tag-neu{background:#e6ebf2;color:#0f766e;box-shadow:4px 4px 9px rgba(163,177,198,.55),-4px -4px 9px rgba(255,255,255,.9)}
+.tag-clay{background:linear-gradient(140deg,#ffd6e8,#c4b5fd);color:#4c1d95;box-shadow:inset 0 2px 3px rgba(255,255,255,.9),inset 0 -4px 6px rgba(124,58,237,.28),0 8px 16px rgba(139,124,246,.35);border-radius:999px}
+.tag-brut{background:#c8f31d;color:#000;border:2.5px solid #000;border-radius:0;box-shadow:4px 4px 0 #000;font-family:"JetBrains Mono",monospace}
+.tag-max{background:linear-gradient(120deg,#f5b544,#b45309 55%,#f5b544);color:#1d1400;border:1px solid #fde68a;letter-spacing:.22em;box-shadow:0 0 0 3px rgba(245,181,68,.22),0 10px 24px rgba(245,181,68,.28)}
+
+/* ---------- hub: liquid glass name-pill nav ---------- */
+.tabs{border-radius:999px;background:rgba(16,24,40,.55);backdrop-filter:blur(22px) saturate(1.7);-webkit-backdrop-filter:blur(22px) saturate(1.7);
+  border:1px solid rgba(255,255,255,.22);box-shadow:0 22px 48px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -12px 24px rgba(255,255,255,.05);padding:7px}
+.tabs button{border-radius:999px;flex:1;transition:flex .45s cubic-bezier(.34,1.45,.5,1),background .3s,color .3s,box-shadow .3s;white-space:nowrap}
+.tabs button::before{display:block;font-size:16px;line-height:1;margin-bottom:3px;font-weight:800}
+.tabs button[data-tab="expense"]::before{content:"₹"}
+.tabs button[data-tab="notes"]::before{content:"✎"}
+.tabs button[data-tab="dsa"]::before{content:"</>";font-family:"JetBrains Mono",monospace;font-size:13px}
+.tabs button[data-tab="batcave"]::before{content:"◆"}
+.tabs button small{max-height:0;overflow:hidden;opacity:0;transition:.3s}
+.tabs button.active{flex:1.9;background:linear-gradient(150deg,#e9ffb0,#b8e62e 55%,#8fd41a);color:#16260a;
+  box-shadow:0 10px 26px rgba(163,230,53,.4),inset 0 2px 2px rgba(255,255,255,.85),inset 0 -8px 14px rgba(101,163,13,.45)}
+.tabs button.active small{max-height:20px;opacity:1;color:#3f6212}
+
+/* ---------- preview cards echo each style ---------- */
+.shot[data-open="expense"]{background:#e6ebf2;border:0;border-radius:28px;box-shadow:10px 10px 22px rgba(0,0,0,.45),-6px -6px 16px rgba(255,255,255,.06)}
+.shot[data-open="expense"] h3,.shot[data-open="expense"] p{color:#33415c}
+.shot[data-open="expense"] .frame{border:0;border-radius:20px;box-shadow:inset 5px 5px 12px rgba(163,177,198,.6),inset -5px -5px 12px #fff}
+.shot[data-open="notes"]{background:linear-gradient(150deg,#ffe4f1,#ddd6fe 60%,#bbf7d0);border:0;border-radius:34px;
+  box-shadow:inset 0 3px 5px rgba(255,255,255,.95),inset 0 -10px 16px rgba(124,58,237,.22),0 22px 40px rgba(0,0,0,.4)}
+.shot[data-open="notes"] h3,.shot[data-open="notes"] p{color:#3b2d5c}
+.shot[data-open="notes"] .frame{border:0;border-radius:26px}
+.shot[data-open="notes"] .stack span{background:rgba(255,255,255,.65);color:#5b21b6;border:0;box-shadow:inset 0 2px 3px #fff,inset 0 -3px 5px rgba(124,58,237,.25)}
+.shot[data-open="expense"] .stack span{background:#e6ebf2;color:#0f766e;border:0;box-shadow:3px 3px 7px rgba(163,177,198,.6),-3px -3px 7px #fff}
+.shot[data-open="dsa"]{background:#fff;color:#000;border:3px solid #000;border-radius:0;box-shadow:9px 9px 0 #c8f31d}
+.shot[data-open="dsa"]:hover{transform:translate(-2px,-2px);box-shadow:12px 12px 0 #c8f31d}
+.shot[data-open="dsa"] h3{color:#000;font-family:"Archivo Black",sans-serif;font-weight:400;text-transform:uppercase;font-size:15px}
+.shot[data-open="dsa"] h3 .go{color:#000;background:#c8f31d;border:2px solid #000;padding:3px 8px}
+.shot[data-open="dsa"] p{color:#333;font-family:"JetBrains Mono",monospace;font-size:12.5px}
+.shot[data-open="dsa"] .frame{border:3px solid #000;border-radius:0}
+.shot[data-open="dsa"] .stack span{background:#fff;color:#000;border:2px solid #000;border-radius:0;font-family:"JetBrains Mono",monospace}
+.shot[data-open="batcave"]{background:#0a0803;border:1px solid #f5b544;border-radius:6px;outline:1px solid rgba(245,181,68,.4);outline-offset:4px;
+  box-shadow:0 24px 50px rgba(0,0,0,.6),0 0 34px rgba(245,181,68,.16)}
+.shot[data-open="batcave"] h3{color:#f7f2e2;letter-spacing:.14em;text-transform:uppercase}
+.shot[data-open="batcave"] .frame{border-color:#3a3520;border-radius:3px}
+.shot[data-open="batcave"] .stack span{background:rgba(245,181,68,.12);color:#f5b544;border-color:rgba(245,181,68,.45);border-radius:2px;letter-spacing:.1em;text-transform:uppercase}
+
+/* ============================================================
+   1) EXPENSE — NEUMORPHISM (soft light dashboard)
+   ============================================================ */
+#panel-expense .app-shell{background:#e6ebf2;border:0;border-radius:34px;color:#33415c;
+  box-shadow:16px 16px 36px rgba(0,0,0,.5),-8px -8px 24px rgba(255,255,255,.05)}
+#panel-expense .app-top{background:transparent;border-bottom:0;padding:18px 24px 4px}
+#panel-expense .url{background:#e6ebf2;border:0;color:#64748f;box-shadow:inset 4px 4px 9px rgba(163,177,198,.65),inset -4px -4px 9px #fff;border-radius:999px;padding:8px 16px}
+#panel-expense .live-dot{color:#0f766e}
+#panel-expense .exp-side{background:transparent;border-right:0;padding:26px 20px}
+#panel-expense .brand .mark,#panel-expense .auth-card .mark{background:#e6ebf2;color:#0d9488;border-radius:16px;
+  box-shadow:6px 6px 13px rgba(163,177,198,.7),-6px -6px 13px #fff}
+#panel-expense .brand b{color:#26334d}
+#panel-expense .brand span,#panel-expense .side-user span{color:#7c8aa5}
+#panel-expense .nav-item{color:#5b6b85;border-radius:999px;padding:13px 18px}
+#panel-expense .nav-item:hover{background:transparent;color:#0d9488;box-shadow:5px 5px 11px rgba(163,177,198,.55),-5px -5px 11px #fff}
+#panel-expense .nav-item.active{background:#e6ebf2;color:#0d9488;font-weight:800;
+  box-shadow:inset 5px 5px 11px rgba(163,177,198,.7),inset -5px -5px 11px #fff}
+#panel-expense .side-user{border-top:0}
+#panel-expense .side-user b{color:#26334d}
+#panel-expense .side-user .avatar{background:#e6ebf2;color:#0d9488;box-shadow:5px 5px 11px rgba(163,177,198,.65),-5px -5px 11px #fff}
+#panel-expense .logout{background:#e6ebf2;border:0;color:#5b6b85;border-radius:999px;box-shadow:5px 5px 11px rgba(163,177,198,.6),-5px -5px 11px #fff}
+#panel-expense .logout:hover{color:#e11d48;box-shadow:inset 4px 4px 9px rgba(163,177,198,.65),inset -4px -4px 9px #fff}
+#panel-expense .exp-hello h3{color:#26334d}
+#panel-expense .exp-hello p{color:#7c8aa5}
+#panel-expense .btn-primary{background:#e6ebf2;color:#0d9488;border-radius:999px;
+  box-shadow:7px 7px 15px rgba(163,177,198,.75),-7px -7px 15px #fff}
+#panel-expense .btn-primary:hover{filter:none;box-shadow:inset 5px 5px 11px rgba(163,177,198,.7),inset -5px -5px 11px #fff}
+#panel-expense .stat-card,#panel-expense .card{background:#e6ebf2;border:0;border-radius:26px;
+  box-shadow:9px 9px 20px rgba(163,177,198,.65),-9px -9px 20px #fff}
+#panel-expense .stat-card.balance{background:#e6ebf2;border:0}
+#panel-expense .stat-card .lab,#panel-expense .stat-card.balance .lab{color:#7c8aa5}
+#panel-expense .stat-card .val{color:#26334d}
+#panel-expense #statIncome{color:#059669!important}
+#panel-expense #statExpense{color:#e11d48!important}
+#panel-expense .stat-card .delta{color:#7c8aa5}
+#panel-expense .stat-ic{background:#e6ebf2!important;box-shadow:inset 3px 3px 7px rgba(163,177,198,.7),inset -3px -3px 7px #fff;border-radius:50%}
+#panel-expense .card h4{color:#26334d}
+#panel-expense .card .card-sub{color:#93a3ba}
+#panel-expense #donutSvg circle:first-child{stroke:#d5dce8}
+#panel-expense .donut-center b{color:#26334d}
+#panel-expense .donut-center span{color:#93a3ba}
+#panel-expense .legend div{color:#5b6b85}
+#panel-expense .legend b{color:#26334d}
+#panel-expense .legend span{color:#93a3ba}
+#panel-expense .field label{color:#7c8aa5}
+#panel-expense .field input,#panel-expense .field select{background:#e6ebf2;border:0;border-radius:999px;color:#26334d;padding:13px 18px;
+  box-shadow:inset 5px 5px 11px rgba(163,177,198,.7),inset -5px -5px 11px #fff}
+#panel-expense .field input:focus,#panel-expense .field select:focus{box-shadow:inset 5px 5px 11px rgba(163,177,198,.7),inset -5px -5px 11px #fff,0 0 0 2px rgba(13,148,136,.45)}
+#panel-expense .type-toggle{background:#e6ebf2;border:0;border-radius:999px;box-shadow:inset 5px 5px 11px rgba(163,177,198,.7),inset -5px -5px 11px #fff}
+#panel-expense .type-toggle button{border-radius:999px;color:#7c8aa5}
+#panel-expense .type-toggle button.on-exp{background:#e6ebf2;color:#e11d48;box-shadow:4px 4px 9px rgba(163,177,198,.65),-4px -4px 9px #fff}
+#panel-expense .type-toggle button.on-inc{background:#e6ebf2;color:#059669;box-shadow:4px 4px 9px rgba(163,177,198,.65),-4px -4px 9px #fff}
+#panel-expense .filter-chips button{background:#e6ebf2;border:0;color:#7c8aa5;border-radius:999px;box-shadow:4px 4px 9px rgba(163,177,198,.55),-4px -4px 9px #fff}
+#panel-expense .filter-chips button.active{color:#0d9488;box-shadow:inset 4px 4px 9px rgba(163,177,198,.7),inset -4px -4px 9px #fff}
+#panel-expense .tx-row{border-top:1px solid rgba(163,177,198,.35)}
+#panel-expense .tx-ic{background:#e6ebf2!important;border-radius:50%;box-shadow:4px 4px 9px rgba(163,177,198,.6),-4px -4px 9px #fff}
+#panel-expense .tx-name{color:#26334d}
+#panel-expense .tx-meta{color:#93a3ba}
+#panel-expense .tx-amt.inc{color:#059669}
+#panel-expense .tx-amt.exp{color:#e11d48}
+#panel-expense .tx-del{color:#a3b1c6;border-radius:50%}
+#panel-expense .tx-del:hover{color:#e11d48;background:#e6ebf2;border-color:transparent;box-shadow:inset 3px 3px 7px rgba(163,177,198,.7),inset -3px -3px 7px #fff}
+#panel-expense .empty{color:#93a3ba}
+#panel-expense .auth-wrap{background:transparent}
+#panel-expense .auth-card{background:#e6ebf2;border:0;border-radius:32px;color:#33415c;
+  box-shadow:12px 12px 28px rgba(163,177,198,.7),-12px -12px 28px #fff}
+#panel-expense .auth-card h3{color:#26334d}
+#panel-expense .auth-card p{color:#7c8aa5}
+#panel-expense .auth-switch{color:#7c8aa5}
+#panel-expense .auth-switch button{color:#0d9488}
+
+/* ============================================================
+   2) NOTES — CLAYMORPHISM (puffy, playful, hop nav)
+   ============================================================ */
+#panel-notes .notes-layout{background:linear-gradient(155deg,#ffe9f4,#e9e4ff 55%,#d9fbe8);border:0;border-radius:40px;color:#3b2d5c;
+  box-shadow:inset 0 4px 8px rgba(255,255,255,.95),inset 0 -14px 24px rgba(124,58,237,.18),0 30px 60px rgba(0,0,0,.45)}
+#panel-notes .notes-layout h3{font-family:"Baloo 2",Sora,sans-serif;font-size:27px;color:#3b2d5c}
+#panel-notes .notes-layout>div>p{color:#6d5f94!important}
+#panel-notes .feat{background:rgba(255,255,255,.75);border:0;border-radius:28px;
+  box-shadow:inset 0 3px 5px #fff,inset 0 -8px 13px rgba(124,58,237,.16),0 14px 26px rgba(124,58,237,.16)}
+#panel-notes .feat b{color:#3b2d5c;font-family:"Baloo 2",Sora,sans-serif;font-size:16.5px}
+#panel-notes .feat p{color:#6d5f94}
+#panel-notes .feat .fic{border-radius:50%;box-shadow:inset 0 3px 4px rgba(255,255,255,.9),inset 0 -5px 8px rgba(0,0,0,.14),0 8px 15px rgba(0,0,0,.14)}
+#panel-notes .try-line{background:#fff;border:0;border-radius:26px;color:#5b21b6;
+  box-shadow:inset 0 3px 5px #fff,inset 0 -8px 13px rgba(219,39,119,.16),0 14px 26px rgba(219,39,119,.18)}
+#panel-notes .phone{background:#fff;border:0;border-radius:56px;padding:14px;
+  box-shadow:inset 0 4px 7px #fff,inset 0 -12px 20px rgba(124,58,237,.25),0 36px 70px rgba(76,29,149,.4)}
+#panel-notes .screen{background:#fff8ec;border-radius:44px;color:#3b2d5c}
+#panel-notes .statusbar{color:#3b2d5c}
+#panel-notes .statusbar .cam{background:#3b2d5c}
+#panel-notes .status-icons i{background:#3b2d5c}
+#panel-notes .notes-head h3{font-family:"Baloo 2",Sora,sans-serif;font-size:32px;color:#3b2d5c}
+#panel-notes .m-avatar{background:linear-gradient(145deg,#f9a8d4,#a78bfa);box-shadow:inset 0 3px 4px rgba(255,255,255,.85),inset 0 -5px 8px rgba(124,58,237,.4),0 8px 16px rgba(167,139,250,.5)}
+#panel-notes .m-search{background:#fff;border:0;border-radius:999px;box-shadow:inset 0 3px 6px rgba(124,58,237,.18),inset 0 -3px 5px #fff,0 8px 16px rgba(124,58,237,.12)}
+#panel-notes .m-search svg{stroke:#a78bfa}
+#panel-notes .m-search input{color:#3b2d5c}
+#panel-notes .m-search input::placeholder{color:#b3a6d6}
+#panel-notes .m-chips button{background:#fff;border:0;color:#8b7bb8;border-radius:999px;padding:11px 19px;font-family:"Baloo 2",Sora,sans-serif;
+  box-shadow:inset 0 3px 4px #fff,inset 0 -5px 8px rgba(124,58,237,.16),0 8px 15px rgba(124,58,237,.14)}
+#panel-notes .m-chips button.active{background:linear-gradient(145deg,#c4b5fd,#8b5cf6);color:#fff;
+  box-shadow:inset 0 3px 4px rgba(255,255,255,.7),inset 0 -6px 10px rgba(76,29,149,.45),0 12px 22px rgba(139,92,246,.45)}
+#panel-notes .notes-scroll{padding-bottom:168px}
+#panel-notes .note-card{border-radius:28px;padding:18px 17px 14px;
+  box-shadow:inset 0 4px 6px rgba(255,255,255,.85),inset 0 -9px 14px rgba(0,0,0,.13),0 14px 24px rgba(76,29,149,.16)}
+#panel-notes .note-card:hover{transform:translateY(-3px) rotate(-.6deg)}
+#panel-notes .note-card h5{font-family:"Baloo 2",Sora,sans-serif;font-size:16.5px}
+#panel-notes .pin-btn{background:rgba(255,255,255,.55);border-radius:50%;box-shadow:inset 0 2px 3px #fff,inset 0 -4px 6px rgba(0,0,0,.15)}
+#panel-notes .pin-btn.pinned{background:#fff}
+#panel-notes .fab{bottom:104px;right:22px;width:64px;height:64px;border-radius:50%;background:linear-gradient(145deg,#fda4af,#ec4899);color:#fff;
+  font-family:"Baloo 2",Sora,sans-serif;box-shadow:inset 0 4px 6px rgba(255,255,255,.8),inset 0 -8px 13px rgba(157,23,77,.5),0 18px 32px rgba(236,72,153,.5)}
+#panel-notes .fab:hover{background:linear-gradient(145deg,#fda4af,#ec4899)}
+#panel-notes .gesture{display:none}
+.clay-nav{position:absolute;left:18px;right:18px;bottom:18px;z-index:7;display:flex;justify-content:space-around;align-items:flex-end;
+  background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-radius:999px;padding:10px 12px 12px;
+  box-shadow:inset 0 3px 5px #fff,inset 0 -7px 12px rgba(124,58,237,.18),0 18px 34px rgba(76,29,149,.28)}
+.clay-nav button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;color:#a593cc;
+  font-family:"Baloo 2",Sora,sans-serif;font-weight:700;font-size:11.5px;padding:4px 10px 0;min-height:52px}
+.clay-nav .cn-ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:#f1ebff;
+  box-shadow:inset 0 3px 4px #fff,inset 0 -5px 8px rgba(124,58,237,.2);transition:transform .45s cubic-bezier(.34,1.8,.5,1),background .25s}
+.clay-nav button.active{color:#5b21b6}
+.clay-nav button.active .cn-ic{transform:translateY(-15px) scale(1.14);background:linear-gradient(145deg,#c4b5fd,#8b5cf6);color:#fff;
+  box-shadow:inset 0 3px 4px rgba(255,255,255,.75),inset 0 -6px 10px rgba(76,29,149,.5),0 14px 22px rgba(139,92,246,.5)}
+.clay-nav button.active::after{content:"";width:6px;height:6px;border-radius:50%;background:#ec4899;margin-top:2px}
+#panel-notes .editor{background:#fff8ec;color:#3b2d5c}
+#panel-notes .editor input[type=text]{color:#3b2d5c;font-family:"Baloo 2",Sora,sans-serif}
+#panel-notes .editor textarea{color:#5d4e85}
+#panel-notes .editor input::placeholder,#panel-notes .editor textarea::placeholder{color:#b3a6d6}
+#panel-notes .icon-btn{background:#fff;border:0;color:#5b21b6;border-radius:50%;
+  box-shadow:inset 0 3px 4px #fff,inset 0 -5px 8px rgba(124,58,237,.2),0 8px 15px rgba(124,58,237,.16)}
+#panel-notes #editorLabel{color:#8b7bb8!important;font-family:"Baloo 2",Sora,sans-serif}
+#panel-notes .color-row span{color:#a593cc}
+#panel-notes .swatch{box-shadow:inset 0 3px 4px rgba(255,255,255,.85),inset 0 -5px 8px rgba(0,0,0,.16),0 6px 12px rgba(0,0,0,.14)}
+#panel-notes .swatch.sel{border-color:#8b5cf6}
+#panel-notes .editor-actions .btn{border-radius:999px;font-family:"Baloo 2",Sora,sans-serif}
+#panel-notes #editorSave{background:linear-gradient(145deg,#c4b5fd,#8b5cf6)!important;color:#fff!important;
+  box-shadow:inset 0 3px 4px rgba(255,255,255,.7),inset 0 -6px 10px rgba(76,29,149,.45),0 12px 22px rgba(139,92,246,.45)!important}
+#panel-notes .btn-danger{background:#ffe4e6;border:0;color:#e11d48;box-shadow:inset 0 3px 4px #fff,inset 0 -5px 8px rgba(225,29,72,.2)}
+#panel-notes .empty{color:#a593cc}
+
+/* ============================================================
+   3) DSA — BRUTALISM (black / white / lime, hard shadows)
+   ============================================================ */
+#panel-dsa .dsa-shell{background:#fff;border:3px solid #000;border-radius:0;color:#000;box-shadow:12px 12px 0 #c8f31d}
+#panel-dsa .app-top{background:#c8f31d;border-bottom:3px solid #000}
+#panel-dsa .url{background:#fff;border:2.5px solid #000;color:#000;border-radius:0;font-weight:700}
+#panel-dsa .live-dot{color:#000}
+#panel-dsa .live-dot i{background:#000;box-shadow:none;border-radius:0}
+#panel-dsa .dsa-side{background:#f4f4f0;border-right:3px solid #000}
+#panel-dsa .progress-card{background:#000;border:3px solid #000;border-radius:0;color:#fff;box-shadow:6px 6px 0 #c8f31d}
+#panel-dsa .progress-card h4{font-family:"Archivo Black",sans-serif;font-weight:400;text-transform:uppercase}
+#panel-dsa .progress-card p{color:#d6d6d6}
+#panel-dsa .ring b{color:#c8f31d;font-family:"JetBrains Mono",monospace}
+#panel-dsa .side-label{color:#000;font-family:"JetBrains Mono",monospace;border-bottom:2.5px solid #000;padding-bottom:5px;margin-left:0;margin-right:0}
+#panel-dsa .topic-btn{color:#000;border:2.5px solid transparent;border-radius:0;font-family:"JetBrains Mono",monospace;text-transform:uppercase;font-size:12.5px;letter-spacing:.04em}
+#panel-dsa .topic-btn .t-ic{background:#fff!important;color:#000!important;border:2.5px solid #000;border-radius:0}
+#panel-dsa .topic-btn .cnt{background:#fff;border:2px solid #000;color:#000;border-radius:0}
+#panel-dsa .topic-btn:hover{background:#fff;border-color:#000;color:#000}
+#panel-dsa .topic-btn.active{background:#000;color:#c8f31d;border-color:#000;box-shadow:5px 5px 0 #c8f31d}
+#panel-dsa .topic-btn.active .cnt{background:#c8f31d;color:#000;border-color:#c8f31d}
+#panel-dsa .prob-btn{color:#000;border-radius:0;font-family:"JetBrains Mono",monospace;font-size:12.8px;border:2.5px solid transparent}
+#panel-dsa .prob-btn:hover{background:#fff;border-color:#000}
+#panel-dsa .prob-btn.active{background:#c8f31d;color:#000;border-color:#000;box-shadow:5px 5px 0 #000}
+#panel-dsa .prob-btn .check{background:#000;color:#c8f31d;border-radius:0}
+#panel-dsa .diff.easy{color:#15803d}
+#panel-dsa .diff.medium{color:#b45309}
+#panel-dsa .prob-head h3{font-family:"Archivo Black",sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(22px,3vw,30px);line-height:1.12}
+#panel-dsa .prob-head .topic-line{color:#333;font-family:"JetBrains Mono",monospace;text-transform:uppercase;font-size:12px;letter-spacing:.06em}
+#panel-dsa .badge{background:#fff;color:#000;border:2.5px solid #000;border-radius:0;font-family:"JetBrains Mono",monospace;box-shadow:3px 3px 0 #000}
+#panel-dsa .badge.v{background:#000;color:#c8f31d}
+#panel-dsa .badge.a{background:#f5b544;color:#000}
+#panel-dsa .code-card{background:#000;border:3px solid #000;border-radius:0;box-shadow:8px 8px 0 #000}
+#panel-dsa .code-top{background:#c8f31d;border-bottom:3px solid #000}
+#panel-dsa .code-top .file{color:#000;font-weight:700}
+#panel-dsa .code-top .lang{background:#000;color:#c8f31d;border:0;border-radius:0;font-family:"JetBrains Mono",monospace}
+#panel-dsa .copy-btn{background:#fff;border:2.5px solid #000;color:#000;border-radius:0;font-family:"JetBrains Mono",monospace;box-shadow:3px 3px 0 #000}
+#panel-dsa .copy-btn:hover{background:#000;color:#c8f31d}
+#panel-dsa .code-line code{color:#f2f2f2}
+#panel-dsa .code-line .ln{color:#6b7280}
+#panel-dsa .kw{color:#c8f31d;font-weight:700}
+#panel-dsa .ty{color:#7dd3fc}
+#panel-dsa .num{color:#f5b544}
+#panel-dsa .str{color:#fda4af}
+#panel-dsa .cm{color:#9ca3af}
+#panel-dsa .approach,#panel-dsa .viz{background:#fff;border:3px solid #000;border-radius:0;box-shadow:8px 8px 0 #000}
+#panel-dsa .approach h4,#panel-dsa .viz-head h4{font-family:"Archivo Black",sans-serif;font-weight:400;text-transform:uppercase;font-size:14px}
+#panel-dsa .approach p{color:#222}
+#panel-dsa .viz-tabs button{background:#fff;border:2.5px solid #000;color:#000;border-radius:0;font-family:"JetBrains Mono",monospace;box-shadow:3px 3px 0 #000}
+#panel-dsa .viz-tabs button.active{background:#000;color:#c8f31d;border-color:#000}
+#panel-dsa .cell{background:#fff;border:3px solid #000;border-radius:0;color:#000;box-shadow:4px 4px 0 #000}
+#panel-dsa .cell small{color:#555}
+#panel-dsa .cell.cur{border-color:#000;background:#f5b544;box-shadow:4px 4px 0 #000}
+#panel-dsa .cell.hit{border-color:#000;background:#c8f31d;color:#000}
+#panel-dsa .cell.inrange{border-color:#000;background:#e7ffb0}
+#panel-dsa .viz-info{color:#111}
+#panel-dsa .viz-vars span{background:#f4f4f0;border:2.5px solid #000;color:#333;border-radius:0}
+#panel-dsa .viz-vars b{color:#000;background:#c8f31d;padding:0 4px}
+#panel-dsa .btn{border-radius:0;border:3px solid #000;font-family:"JetBrains Mono",monospace;text-transform:uppercase;font-size:13px;box-shadow:5px 5px 0 #000}
+#panel-dsa .btn-primary{background:#c8f31d;color:#000}
+#panel-dsa .btn-primary:hover{filter:none;transform:translate(2px,2px);box-shadow:3px 3px 0 #000}
+#panel-dsa .btn-ghost{background:#fff;color:#000}
+#panel-dsa .step-count{color:#555;font-family:"JetBrains Mono",monospace}
+
+/* ============================================================
+   4) BATCAVE — MAXIMALISM (dense amber cinematic)
+   ============================================================ */
+#panel-batcave .bat-shell{border:1px solid #f5b544;border-radius:8px;outline:1px solid rgba(245,181,68,.45);outline-offset:5px;
+  box-shadow:0 34px 80px rgba(0,0,0,.65),0 0 60px rgba(245,181,68,.18);
+  background:#070503 repeating-linear-gradient(45deg,rgba(245,181,68,.035) 0 2px,transparent 2px 14px)}
+#panel-batcave .bat-hero{background-image:radial-gradient(700px 340px at 50% -90px,rgba(245,181,68,.3),transparent 70%),radial-gradient(420px 220px at 8% 110%,rgba(180,83,9,.28),transparent 70%),radial-gradient(420px 220px at 92% 110%,rgba(245,181,68,.16),transparent 70%)}
+#panel-batcave .bat-hero h3{text-shadow:0 0 34px rgba(245,181,68,.45),0 4px 0 rgba(0,0,0,.6)}
+#panel-batcave .bat-hero .bat-tag{border-top:1px solid rgba(245,181,68,.5);border-bottom:1px solid rgba(245,181,68,.5);display:inline-block;padding:8px 22px}
+.bat-ticker{overflow:hidden;border-top:1px solid rgba(245,181,68,.55);border-bottom:1px solid rgba(245,181,68,.55);
+  background:linear-gradient(90deg,#1d1400,#3a2800,#1d1400);padding:9px 0}
+.bat-ticker div{display:flex;gap:38px;width:max-content;white-space:nowrap;animation:batScroll 26s linear infinite;
+  font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#f5b544}
+@keyframes batScroll{to{transform:translateX(-50%)}}
+.bat-nav{display:flex;justify-content:center;padding:20px 16px 4px}
+.bat-nav .glass{display:inline-flex;gap:4px;padding:6px;border-radius:999px;background:rgba(20,16,6,.55);
+  backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);
+  border:1px solid rgba(253,230,138,.4);box-shadow:0 18px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35)}
+.bat-nav button,.bat-nav a{border:0;background:transparent;color:#d8cfae;font-weight:800;font-size:13.5px;border-radius:999px;
+  padding:11px 14px;min-height:46px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap;
+  transition:flex .4s cubic-bezier(.34,1.45,.5,1),background .3s,color .3s}
+.bat-nav .bn-label{max-width:0;overflow:hidden;opacity:0;transition:.35s}
+.bat-nav button.active,.bat-nav a.active{background:linear-gradient(150deg,#fde68a,#f5b544 60%,#d97706);color:#1d1400;
+  box-shadow:0 10px 24px rgba(245,181,68,.45),inset 0 2px 2px rgba(255,255,255,.85)}
+.bat-nav button.active .bn-label,.bat-nav a.active .bn-label{max-width:130px;opacity:1}
+#panel-batcave .mission-grid{gap:16px;padding-top:22px}
+#panel-batcave .mission{border:1px solid rgba(245,181,68,.55);border-radius:4px;position:relative;
+  background:linear-gradient(160deg,#171208,#0a0803 70%);box-shadow:0 16px 34px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.8),inset 0 1px 0 rgba(253,230,138,.25)}
+#panel-batcave .mission:nth-child(odd){transform:rotate(-.7deg)}
+#panel-batcave .mission:nth-child(even){transform:rotate(.7deg) translateY(6px)}
+#panel-batcave .mission:hover{transform:rotate(0) translateY(-4px);border-color:#f5b544}
+#panel-batcave .mission::after{content:"◆";position:absolute;top:12px;right:14px;color:rgba(245,181,68,.65);font-size:11px}
+#panel-batcave .mission h4{letter-spacing:.06em;text-transform:uppercase}
+#panel-batcave .bat-feats .feat{background:linear-gradient(160deg,#14100a,#0a0803);border:1px solid rgba(245,181,68,.45);border-radius:4px;
+  box-shadow:0 16px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(253,230,138,.2)}
+#panel-batcave .bat-feats .feat b{color:#f7f2e2;letter-spacing:.05em;text-transform:uppercase;font-size:13.5px}
+#panel-batcave .bat-feats .feat p{color:#b8ae8d}
+#panel-batcave .btn-amber{border-radius:4px;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+#panel-batcave .bat-cta .btn-ghost{border-radius:4px;border-color:rgba(245,181,68,.6);color:#fde68a;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+
+/* preview interiors match their demos */
+.shot[data-open="expense"] .frame{background:#e6ebf2}
+.shot[data-open="expense"] .mini-side{background:transparent;border-right:0}
+.shot[data-open="expense"] .mini-side .logo{background:#e6ebf2;box-shadow:4px 4px 9px rgba(163,177,198,.7),-4px -4px 9px #fff;border-radius:10px}
+.shot[data-open="expense"] .mini-side i{background:#e6ebf2;box-shadow:inset 3px 3px 6px rgba(163,177,198,.7),inset -3px -3px 6px #fff;height:11px;border-radius:999px}
+.shot[data-open="expense"] .mini-side i.on{background:#e6ebf2;box-shadow:3px 3px 7px rgba(163,177,198,.65),-3px -3px 7px #fff;outline:2px solid rgba(13,148,136,.55)}
+.shot[data-open="expense"] .mini-main{color:#26334d}
+.shot[data-open="expense"] .mini-lab{color:#7c8aa5}
+.shot[data-open="expense"] .mini-stat{background:#e6ebf2;border:0;border-radius:16px;color:#26334d;box-shadow:5px 5px 11px rgba(163,177,198,.6),-5px -5px 11px #fff}
+.shot[data-open="expense"] .mini-stat span{color:#93a3ba}
+.shot[data-open="expense"] .mini-tx{color:#33415c}
+.shot[data-open="expense"] .mini-tx .ic{background:#e6ebf2!important;border-radius:50%;box-shadow:3px 3px 7px rgba(163,177,198,.6),-3px -3px 7px #fff}
+.shot[data-open="expense"] .mini-tx .amt{color:#26334d!important}
+.shot[data-open="notes"] .mini-phone-wrap{background:linear-gradient(160deg,#ffe9f4,#e9e4ff 60%,#d9fbe8)}
+.shot[data-open="notes"] .mini-phone{background:#fff8ec;border:0;border-radius:34px 34px 0 0;color:#3b2d5c;
+  box-shadow:inset 0 3px 5px #fff,inset 0 -8px 14px rgba(124,58,237,.2),0 -6px 24px rgba(76,29,149,.22)}
+.shot[data-open="notes"] .mini-search{background:#fff;color:#b3a6d6;box-shadow:inset 0 3px 6px rgba(124,58,237,.18),0 6px 12px rgba(124,58,237,.1)}
+.shot[data-open="notes"] .mini-note{border-radius:18px;box-shadow:inset 0 3px 5px rgba(255,255,255,.85),inset 0 -7px 11px rgba(0,0,0,.12),0 10px 18px rgba(76,29,149,.15)}
+.shot[data-open="notes"] .mini-fab{background:linear-gradient(145deg,#fda4af,#ec4899);border-radius:50%;
+  box-shadow:inset 0 3px 5px rgba(255,255,255,.8),inset 0 -6px 10px rgba(157,23,77,.5),0 12px 22px rgba(236,72,153,.45)}
+.shot[data-open="dsa"] .frame{background:#fff}
+.shot[data-open="dsa"] .mini-topics{background:#f4f4f0;border-right:3px solid #000;color:#000;font-family:"JetBrains Mono",monospace;text-transform:uppercase;font-size:9.5px}
+.shot[data-open="dsa"] .mini-topics span{border-radius:0;border:2px solid transparent}
+.shot[data-open="dsa"] .mini-topics span.on{background:#000;color:#c8f31d;border-color:#000;box-shadow:3px 3px 0 #c8f31d}
+.shot[data-open="dsa"] .mini-code{background:#000;color:#f2f2f2}
+.shot[data-open="dsa"] .kw{color:#c8f31d;font-weight:700}
+.shot[data-open="dsa"] .badge{background:#c8f31d;color:#000;border:2px solid #000;border-radius:0;font-family:"JetBrains Mono",monospace}
+.shot[data-open="dsa"] .badge.v{background:#fff;color:#000;border-color:#000}
+
+@media(max-width:680px){
+  .tabs{border-radius:26px}
+  .tabs button{white-space:normal}
+  .tabs button.active{flex:1.5}
+  #panel-dsa .dsa-shell{box-shadow:7px 7px 0 #c8f31d}
+  #panel-batcave .mission:nth-child(even){transform:rotate(.5deg)}
+  .bat-nav button,.bat-nav a{padding:11px 11px}
+}
 </style>
 </head>
 <body>
@@ -416,11 +746,11 @@ footer a:hover{color:var(--teal)}
     <div>
       <span class="eyebrow"><i></i> Live demos · Try them below</span>
       <h1>Four projects,<br>running <em>live in your browser.</em></h1>
-      <p class="lede">A full-stack expense tracker, a Material 3 Android notes app, a DSA solutions library, and the Batcave Portfolio — each with a screenshot preview and a working demo you can click, type in, and break. No installs, no sign-up.</p>
+      <p class="lede">A full-stack expense tracker, an Android notes app, a DSA solutions library, and the Batcave Portfolio — each with its own dashboard and navigation style, and a working demo you can click, type in, and break. No installs, no sign-up.</p>
       <div class="hero-meta">
         <span class="chip"><b>4</b> projects</span>
-        <span class="chip"><b>11</b> DSA problems</span>
-        <span class="chip">Full-stack · Android · Java · React</span>
+        <span class="chip"><b>4</b> UI styles</span>
+        <span class="chip">Neumorphism · Claymorphism · Brutalism · Maximalism</span>
       </div>
     </div>
     <div class="hero-card">
@@ -442,8 +772,8 @@ footer a:hover{color:var(--teal)}
   <!-- SCREENSHOT PREVIEWS -->
   <div class="section-head">
     <div>
-      <h2>Screenshot previews</h2>
-      <p>Exactly how each project looks — tap any preview to open its live demo.</p>
+      <h2>Four projects, four styles</h2>
+      <p>Same developer, four different design languages — tap any preview to open its live demo.</p>
     </div>
   </div>
   <div class="shots">
@@ -466,7 +796,7 @@ footer a:hover{color:var(--teal)}
         </div>
       </div>
       <h3>Expense Tracker <span class="go">Live demo →</span></h3>
-      <p>Dark fintech dashboard with auth, live balance, category donut and transaction history.</p>
+      <p><b>Neumorphism</b> — soft extruded cards and inset pill navigation on a light dashboard with auth, live balance and category donut.</p>
       <div class="stack"><span>Node.js</span><span>Express</span><span>JWT</span><span>MongoDB</span></div>
     </button>
 
@@ -487,7 +817,7 @@ footer a:hover{color:var(--teal)}
         </div>
       </div>
       <h3>Android Notes App <span class="go">Live demo →</span></h3>
-      <p>Material 3 dark theme, masonry note cards, pinning, search and a floating action button.</p>
+      <p><b>Claymorphism</b> — puffy colorful clay cards, a chunky rounded phone and a playful hop-indicator bottom nav.</p>
       <div class="stack"><span>Kotlin</span><span>Jetpack Compose</span><span>Room</span><span>MVVM</span></div>
     </button>
 
@@ -507,7 +837,7 @@ footer a:hover{color:var(--teal)}
         </div>
       </div>
       <h3>DSA Solutions <span class="go">Live demo →</span></h3>
-      <p>11 Java solutions by topic with approach, complexity badges and a step-through visualizer.</p>
+      <p><b>Brutalism</b> — black, white and lime. Thick borders, hard shadows, monospace topic nav, zero decoration.</p>
       <div class="stack"><span>Java</span><span>Arrays</span><span>Trees</span><span>DP</span></div>
     </button>
     <button class="shot" data-open="batcave" aria-label="Open Batcave Portfolio live demo">
@@ -524,7 +854,7 @@ footer a:hover{color:var(--teal)}
         </div>
       </div>
       <h3>Batcave Portfolio <span class="go">Live demo →</span></h3>
-      <p>Batman-inspired portfolio — projects filed as missions in a dark, amber-lit cave. Deployed live on GitHub Pages.</p>
+      <p><b>Maximalism</b> — dense, cinematic, amber on black. Mission files, tickers and a liquid-glass name-pill nav.</p>
       <div class="stack"><span>React 19</span><span>Vite</span><span>GitHub Pages</span></div>
     </button>
   </div>
@@ -541,8 +871,9 @@ footer a:hover{color:var(--teal)}
   <section class="panel active" id="panel-expense">
     <div class="demo-head">
       <div>
+        <span class="style-tag tag-neu">Neumorphism</span>
         <h2>Expense Tracker — Full-Stack</h2>
-        <p>JWT-authenticated personal finance app. Add or delete transactions and watch the balance, totals and category chart update instantly. Log out to try the login / register flow — any email and password works.</p>
+        <p>Soft-UI finance dashboard: extruded cards, inset inputs and a soft pill sidebar. Add or delete transactions and watch the balance, totals and category chart update instantly. Log out to try the login / register flow — any email and password works.</p>
         <div class="stack"><span>Node.js</span><span>Express</span><span>JWT Auth</span><span>bcrypt</span><span>MongoDB</span><span>REST API</span></div>
       </div>
       <a class="gh-btn" href="https://github.com/tirthxoxo/expense-tracker-fullstack" target="_blank" rel="noopener">
@@ -697,8 +1028,9 @@ footer a:hover{color:var(--teal)}
   <section class="panel" id="panel-notes">
     <div class="demo-head">
       <div>
+        <span class="style-tag tag-clay">Claymorphism</span>
         <h2>Android Notes App</h2>
-        <p>A native Kotlin app with Jetpack Compose and Material 3. The phone below is fully working — search, pin, create, edit and delete notes just like the real app.</p>
+        <p>A native Kotlin app with Jetpack Compose, dressed in puffy clay: chunky rounded phone, squishy colorful cards and a hop-indicator bottom nav. The phone below is fully working — search, pin, create, edit and delete notes.</p>
         <div class="stack"><span>Kotlin</span><span>Jetpack Compose</span><span>Material 3</span><span>Room DB</span><span>MVVM</span></div>
       </div>
       <a class="gh-btn" href="https://github.com/tirthxoxo/android-notes-app" target="_blank" rel="noopener">
@@ -709,8 +1041,8 @@ footer a:hover{color:var(--teal)}
 
     <div class="notes-layout">
       <div>
-        <h3 style="font-size:22px">Built like a real Android app</h3>
-        <p style="color:var(--muted);line-height:1.65;margin:10px 0 0;font-size:15px">Single-activity Compose UI, state hoisting with a ViewModel, and notes persisted locally in Room — so everything works offline on the device.</p>
+        <h3>Built like a real Android app</h3>
+        <p style="line-height:1.65;margin:10px 0 0;font-size:15px">Single-activity Compose UI, state hoisting with a ViewModel, and notes persisted locally in Room — so everything works offline on the device.</p>
         <div class="feat-list">
           <div class="feat"><div class="fic" style="background:rgba(245,181,68,.14);color:#f5b544">⌕</div>
             <div><b>Instant search</b><p>Filters title and body as you type, straight from the Room DAO query.</p></div></div>
@@ -719,7 +1051,7 @@ footer a:hover{color:var(--teal)}
           <div class="feat"><div class="fic" style="background:rgba(45,212,191,.14);color:#2dd4bf">＋</div>
             <div><b>Color-coded cards</b><p>Pick a color per note in the editor — the grid reflows like Google Keep.</p></div></div>
           <div class="feat"><div class="fic" style="background:rgba(56,189,248,.14);color:#38bdf8">◐</div>
-            <div><b>Material 3 dark theme</b><p>Dynamic color surfaces, rounded 19dp cards and a proper FAB, per Material You.</p></div></div>
+            <div><b>Claymorphism surfaces</b><p>Puffy inner highlights, chunky 28dp radii and a hop-indicator bottom nav — soft to look at, fun to tap.</p></div></div>
         </div>
         <div class="try-line"><b>Try it:</b> tap the <b>+</b> button on the phone, write a note, pick a color and save. Then search for it, pin it, or open it again to delete it.</div>
       </div>
@@ -744,6 +1076,11 @@ footer a:hover{color:var(--teal)}
           </div>
           <div class="notes-scroll"><div class="masonry" id="notesGrid"></div></div>
           <button class="fab" id="fab" aria-label="Create new note">+</button>
+          <nav class="clay-nav" aria-label="Notes navigation">
+            <button type="button" class="active" data-clay="all"><span class="cn-ic">⌂</span>Notes</button>
+            <button type="button" data-clay="pinned"><span class="cn-ic">⚲</span>Pinned</button>
+            <button type="button" data-clay="search"><span class="cn-ic">⌕</span>Search</button>
+          </nav>
           <div class="gesture"></div>
 
           <div class="editor" id="editor">
@@ -771,8 +1108,9 @@ footer a:hover{color:var(--teal)}
   <section class="panel" id="panel-dsa">
     <div class="demo-head">
       <div>
+        <span class="style-tag tag-brut">Brutalism</span>
         <h2>DSA Solutions — Java</h2>
-        <p>11 interview-pattern problems across 5 topics, each with clean Java code, the approach explained, and time / space complexity. Step through the visualizer to see Two Sum and Kadane's algorithm run.</p>
+        <p>Raw black, white and lime — thick borders, hard shadows, monospace everything. 11 interview-pattern problems across 5 topics with clean Java code, approach and complexity. Step through the visualizer to see Two Sum and Kadane's algorithm run.</p>
         <div class="stack"><span>Java</span><span>HashMap</span><span>Two Pointers</span><span>DFS</span><span>Dynamic Programming</span></div>
       </div>
       <a class="gh-btn" href="https://github.com/tirthxoxo/dsa-solutions" target="_blank" rel="noopener">
@@ -859,8 +1197,9 @@ footer a:hover{color:var(--teal)}
   <section class="panel" id="panel-batcave">
     <div class="demo-head">
       <div>
+        <span class="style-tag tag-max">Maximalism</span>
         <h2>Batcave Portfolio</h2>
-        <p>A Batman-inspired portfolio built with React 19 and Vite — projects filed as missions, skills in the arsenal, all in a dark cave lit amber. This one is deployed for real: open the live build on GitHub Pages.</p>
+        <p>More is more: a Batman-inspired React 19 portfolio — dense mission files, amber tickers, layered glows and a liquid-glass name-pill nav in a dark cave. Deployed for real on GitHub Pages.</p>
         <div class="stack"><span>React 19</span><span>Vite</span><span>GitHub Pages</span></div>
       </div>
       <a class="gh-btn" href="https://github.com/tirthxoxo/BatcavePortfolio" target="_blank" rel="noopener">
@@ -875,7 +1214,18 @@ footer a:hover{color:var(--teal)}
         <span class="url">tirthxoxo.github.io/batcave</span>
         <span class="live-dot"><i></i> LIVE DEMO</span>
       </div>
-      <div class="bat-hero">
+      <div class="bat-ticker" aria-hidden="true"><div>
+        <span>◆ Mission archive open</span><span>◆ React 19 + Vite</span><span>◆ 7 missions logged</span><span>◆ Deployed on GitHub Pages</span><span>◆ Gotham sector: tirthxoxo.github.io/batcave</span>
+        <span>◆ Mission archive open</span><span>◆ React 19 + Vite</span><span>◆ 7 missions logged</span><span>◆ Deployed on GitHub Pages</span><span>◆ Gotham sector: tirthxoxo.github.io/batcave</span>
+      </div></div>
+      <nav class="bat-nav" aria-label="Batcave navigation">
+        <div class="glass">
+          <button type="button" class="active" data-bat="cave">◆<span class="bn-label">The Cave</span></button>
+          <button type="button" data-bat="missions">▦<span class="bn-label">Missions</span></button>
+          <a href="https://tirthxoxo.github.io/batcave/" target="_blank" rel="noopener">↗<span class="bn-label">Live Demo</span></a>
+        </div>
+      </nav>
+      <div class="bat-hero" id="batCave">
         <svg class="bat-mark" viewBox="0 0 100 40" aria-hidden="true"><path d="M50 7 L54 15 L62 9 L64 17 C74 11 86 11 96 19 C88 19 84 23 82 29 C76 23 68 23 62 29 C58 24 54 23 50 27 C46 23 42 24 38 29 C32 23 24 23 18 29 C16 23 12 19 4 19 C14 11 26 11 36 17 L38 9 L46 15 Z"/></svg>
         <h3>THE BATCAVE</h3>
         <div class="bat-tag">Tirth Darji · Portfolio</div>
@@ -885,7 +1235,7 @@ footer a:hover{color:var(--teal)}
           <a class="btn btn-ghost" href="https://github.com/tirthxoxo/BatcavePortfolio" target="_blank" rel="noopener">View source</a>
         </div>
       </div>
-      <div class="mission-grid">
+      <div class="mission-grid" id="batMissions">
         <div class="mission"><b>MISSION 04</b><h4>Expense Tracker</h4><p>Full-stack · Node + JWT</p></div>
         <div class="mission"><b>MISSION 05</b><h4>Android Notes</h4><p>Android · Kotlin Compose</p></div>
         <div class="mission"><b>MISSION 06</b><h4>DSA Solutions</h4><p>Java · 11 problems</p></div>
@@ -1407,6 +1757,38 @@ $("#vizPlay").addEventListener("click", function(){
   }, 1700);
 });
 renderViz();
+
+/* ---------- clay hop nav (notes) ---------- */
+function syncClayNav(which){
+  $$(".clay-nav button").forEach(function(b){
+    b.classList.toggle("active", b.getAttribute("data-clay") === which);
+  });
+}
+$$(".clay-nav button").forEach(function(b){
+  b.addEventListener("click", function(){
+    var which = b.getAttribute("data-clay");
+    syncClayNav(which);
+    if (which === "search"){
+      $("#noteSearch").focus();
+      $(".notes-scroll").scrollTo({top:0, behavior:"smooth"});
+    } else {
+      var chip = document.querySelector('.m-chips button[data-note-filter="' + which + '"]');
+      if (chip) chip.click();
+    }
+  });
+});
+$$(".m-chips button").forEach(function(b){
+  b.addEventListener("click", function(){ syncClayNav(b.getAttribute("data-note-filter")); });
+});
+
+/* ---------- liquid-glass name-pill nav (batcave) ---------- */
+$$(".bat-nav button").forEach(function(b){
+  b.addEventListener("click", function(){
+    $$(".bat-nav button").forEach(function(x){ x.classList.toggle("active", x === b); });
+    var target = b.getAttribute("data-bat") === "missions" ? $("#batMissions") : $("#batCave");
+    if (target) target.scrollIntoView({behavior:"smooth", block:"center"});
+  });
+});
 </script>
 </body>
 </html>
