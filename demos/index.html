@@ -1,0 +1,1308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Tier 1 Project Demos — Tirth Darji</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#060b16;--bg2:#0a1222;--panel:#0d1729;--panel2:#111e35;--panel3:#16263f;
+  --line:#1e2f4d;--line2:#2a4066;--text:#eef4ff;--muted:#93a7c4;--faint:#647b9c;
+  --teal:#2dd4bf;--teal2:#14b8a6;--violet:#8b7cf6;--amber:#f5b544;--rose:#fb7185;
+  --green:#34d399;--blue:#38bdf8;--radius:20px;
+  --shadow:0 24px 60px rgba(0,0,0,.45),0 4px 16px rgba(0,0,0,.3);
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;
+  background-image:radial-gradient(900px 480px at 85% -120px,rgba(45,212,191,.10),transparent 60%),radial-gradient(800px 460px at -10% 240px,rgba(139,124,246,.10),transparent 60%);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button,[role=button],select,input,textarea{min-height:40px}
+a{color:var(--teal)}
+h1,h2,h3{font-family:Sora,Manrope,sans-serif;margin:0;letter-spacing:-.02em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px 72px}
+
+/* ---------- hero ---------- */
+.hero{padding:44px 0 8px;display:grid;grid-template-columns:1.35fr .65fr;gap:28px;align-items:end}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);
+  border:1px solid rgba(45,212,191,.35);background:rgba(45,212,191,.08);padding:7px 13px;border-radius:999px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(45,212,191,.18)}
+.hero h1{font-size:clamp(34px,5.4vw,58px);line-height:1.04;font-weight:800;margin:18px 0 14px}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero p.lede{color:var(--muted);font-size:17px;line-height:1.65;margin:0;max-width:620px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:13.5px;font-weight:700;color:#c9d8f2}
+.chip b{color:var(--text)}
+.hero-card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.hero-card .who{display:flex;gap:14px;align-items:center}
+.avatar{width:52px;height:52px;border-radius:16px;background:linear-gradient(140deg,var(--teal2),#0e7490);display:grid;place-items:center;font-family:Sora,Manrope,sans-serif;font-weight:800;font-size:19px;color:#04211c;flex:none}
+.hero-card h3{font-size:18px}.hero-card .sub{color:var(--muted);font-size:13.5px;margin-top:2px;line-height:1.45}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.hero-stats div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
+.hero-stats b{display:block;font-family:Sora,Manrope,sans-serif;font-size:21px}
+.hero-stats span{font-size:11px;color:var(--faint);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+
+/* ---------- screenshot previews ---------- */
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:42px 0 16px;flex-wrap:wrap}
+.section-head h2{font-size:clamp(22px,3vw,30px);font-weight:800}
+.section-head p{color:var(--muted);margin:6px 0 0;font-size:14.5px}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.shot{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);
+  transition:transform .25s ease,border-color .25s ease;width:100%}
+.shot:hover{transform:translateY(-4px);border-color:var(--line2)}
+.shot .frame{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#08101f;min-height:196px;position:relative}
+.shot h3{font-size:16.5px;margin:14px 2px 4px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.shot h3 .go{font-size:12px;color:var(--teal);font-weight:800;white-space:nowrap}
+.shot p{margin:0 2px 4px;color:var(--muted);font-size:13.5px;line-height:1.5}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin:10px 2px 2px}
+.stack span{font-size:11px;font-weight:800;letter-spacing:.03em;color:#b9cdf0;background:rgba(56,189,248,.10);border:1px solid rgba(56,189,248,.25);padding:4px 9px;border-radius:999px}
+/* mini expense */
+.mini-exp{display:grid;grid-template-columns:52px 1fr;min-height:196px}
+.mini-side{background:#0a1526;border-right:1px solid var(--line);padding:12px 10px;display:flex;flex-direction:column;gap:9px}
+.mini-side i{display:block;height:9px;border-radius:5px;background:#22365a}
+.mini-side i.on{background:var(--teal)}
+.mini-side .logo{width:24px;height:24px;border-radius:8px;background:linear-gradient(140deg,var(--teal),#0e7490);margin-bottom:4px}
+.mini-main{padding:14px}
+.mini-bal{font-family:Sora,Manrope,sans-serif;font-weight:800;font-size:21px}
+.mini-lab{font-size:10px;color:var(--faint);font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.mini-row{display:flex;gap:8px;margin-top:10px}
+.mini-stat{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:800}
+.mini-stat span{display:block;font-size:9.5px;color:var(--faint);text-transform:uppercase;letter-spacing:.08em}
+.mini-tx{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:12px;font-weight:700}
+.mini-tx .ic{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:11px;font-weight:800;flex:none}
+.mini-tx .amt{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:11.5px}
+.mini-donut{width:56px;height:56px;border-radius:50%;margin-left:auto;flex:none;
+  background:conic-gradient(var(--teal) 0 47%,var(--violet) 47% 68%,var(--amber) 68% 83%,var(--rose) 83% 100%);
+  -webkit-mask:radial-gradient(circle,transparent 55%,#000 56%);mask:radial-gradient(circle,transparent 55%,#000 56%)}
+/* mini phone */
+.mini-phone-wrap{display:grid;place-items:center;padding:14px 0 0;background:radial-gradient(300px 200px at 50% 0,rgba(139,124,246,.16),transparent 70%)}
+.mini-phone{width:168px;background:#0b0f1a;border:2px solid #26365a;border-bottom:none;border-radius:26px 26px 0 0;padding:12px 12px 16px;position:relative}
+.mini-search{background:#1a2338;border-radius:999px;padding:7px 12px;font-size:11px;color:var(--faint);font-weight:700}
+.mini-notes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;padding-bottom:26px}
+.mini-note{border-radius:12px;padding:9px;font-size:10.5px;font-weight:800;line-height:1.35;color:#10131f}
+.mini-note small{display:block;font-weight:600;opacity:.65;margin-top:3px;line-height:1.35}
+.mini-fab{position:absolute;right:12px;bottom:12px;width:36px;height:36px;border-radius:13px;background:var(--violet);color:#fff;display:grid;place-items:center;font-size:20px;font-weight:700;box-shadow:0 10px 22px rgba(139,124,246,.45)}
+/* mini dsa */
+.mini-dsa{display:grid;grid-template-columns:74px 1fr;min-height:196px}
+.mini-topics{background:#0a1526;border-right:1px solid var(--line);padding:12px 10px;display:flex;flex-direction:column;gap:7px;font-size:10.5px;font-weight:800;color:var(--muted)}
+.mini-topics span{padding:5px 7px;border-radius:7px}
+.mini-topics span.on{background:rgba(45,212,191,.14);color:var(--teal)}
+.mini-code{padding:13px 14px;font-family:"JetBrains Mono",monospace;font-size:11px;line-height:1.85;white-space:nowrap;overflow:hidden}
+.kw{color:#c792ea}.ty{color:#7dd3fc}.num{color:#f5b544}.str{color:#86efac}.cm{color:#5b7194;font-style:italic}.fn{color:#2dd4bf}
+.mini-badges{display:flex;gap:6px;margin-top:8px}
+.badge{font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:999px;background:rgba(52,211,153,.12);color:var(--green);border:1px solid rgba(52,211,153,.3)}
+.badge.v{background:rgba(139,124,246,.14);color:#b3a8ff;border-color:rgba(139,124,246,.35)}
+.badge.a{background:rgba(245,181,68,.12);color:var(--amber);border-color:rgba(245,181,68,.3)}
+.badge.r{background:rgba(251,113,133,.12);color:var(--rose);border-color:rgba(251,113,133,.3)}
+
+/* ---------- tabs ---------- */
+.tabs{position:sticky;top:12px;z-index:40;display:flex;gap:6px;background:rgba(10,18,34,.88);backdrop-filter:blur(14px);
+  border:1px solid var(--line);border-radius:18px;padding:6px;margin:44px 0 20px;box-shadow:var(--shadow)}
+.tabs button{flex:1;border:0;background:transparent;color:var(--muted);font-weight:800;font-size:14.5px;border-radius:13px;padding:12px 8px;min-height:48px;transition:.2s}
+.tabs button small{display:block;font-size:11px;font-weight:700;color:var(--faint);margin-top:1px}
+.tabs button.active{background:linear-gradient(140deg,#123a3a,#10283f);color:var(--text);box-shadow:inset 0 0 0 1px rgba(45,212,191,.4)}
+.tabs button.active small{color:var(--teal)}
+.panel{display:none;animation:rise .35s ease}
+.panel.active{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.demo-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.demo-head h2{font-size:clamp(24px,3.4vw,34px);font-weight:800}
+.demo-head p{color:var(--muted);margin:7px 0 0;max-width:640px;line-height:1.6;font-size:15px}
+.gh-btn{display:inline-flex;align-items:center;gap:9px;background:var(--text);color:#0a1222;font-weight:800;font-size:14px;
+  padding:12px 18px;border-radius:13px;text-decoration:none;min-height:46px}
+.gh-btn:hover{background:#fff}
+.gh-btn svg{width:18px;height:18px;fill:currentColor}
+.note-line{font-size:13px;color:var(--faint);margin-top:12px}
+
+/* ---------- expense app ---------- */
+.app-shell{background:linear-gradient(165deg,#0c1730,#08101f 70%);border:1px solid var(--line2);border-radius:26px;box-shadow:var(--shadow);overflow:hidden}
+.app-top{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02);flex-wrap:wrap}
+.dots{display:flex;gap:7px}.dots i{width:11px;height:11px;border-radius:50%}
+.url{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--muted);background:#0a1526;border:1px solid var(--line);border-radius:9px;padding:7px 12px}
+.live-dot{margin-left:auto;display:inline-flex;gap:8px;align-items:center;font-size:12.5px;font-weight:800;color:var(--green)}
+.live-dot i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(52,211,153,.16)}
+.exp-layout{display:grid;grid-template-columns:216px 1fr;min-height:640px}
+.exp-side{border-right:1px solid var(--line);background:#0a1526;padding:22px 16px;display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;align-items:center;gap:11px;padding:2px 8px 18px}
+.brand .mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(140deg,var(--teal),#0e7490);display:grid;place-items:center;font-family:Sora,Manrope,sans-serif;font-weight:800;color:#04211c;font-size:17px}
+.brand b{font-family:Sora,Manrope,sans-serif;font-size:16px;display:block;line-height:1.15}
+.brand span{font-size:11.5px;color:var(--faint);font-weight:700}
+.nav-item{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:transparent;border:0;color:var(--muted);
+  font-weight:700;font-size:14px;padding:12px;border-radius:12px;min-height:46px}
+.nav-item svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nav-item:hover{background:rgba(255,255,255,.04);color:var(--text)}
+.nav-item.active{background:rgba(45,212,191,.12);color:var(--teal)}
+.side-user{margin-top:auto;border-top:1px solid var(--line);padding-top:16px}
+.side-user .who{display:flex;gap:10px;align-items:center;padding:0 6px}
+.side-user .avatar{width:38px;height:38px;border-radius:12px;font-size:14px}
+.side-user b{font-size:13.5px;display:block}.side-user span{font-size:11.5px;color:var(--faint);display:block;word-break:break-all}
+.logout{width:100%;margin-top:12px;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:11px;font-weight:800;font-size:13px;padding:10px}
+.logout:hover{color:var(--rose);border-color:rgba(251,113,133,.4)}
+.exp-main{padding:24px;min-width:0}
+.exp-hello{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.exp-hello h3{font-size:22px}.exp-hello p{color:var(--muted);margin:4px 0 0;font-size:13.5px}
+.btn{border:0;border-radius:13px;font-weight:800;font-size:14px;padding:12px 20px;min-height:46px;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn-primary{background:linear-gradient(140deg,var(--teal),var(--teal2));color:#04211c;box-shadow:0 12px 26px rgba(20,184,166,.28)}
+.btn-primary:hover{filter:brightness(1.07)}
+.btn-ghost{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.stat-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px}
+.stat-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;position:relative;overflow:hidden}
+.stat-card.balance{background:linear-gradient(140deg,#0f3d3a,#0b2740 75%);border-color:rgba(45,212,191,.35)}
+.stat-card .lab{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);display:flex;justify-content:space-between;align-items:center}
+.stat-card.balance .lab{color:#8fd8cd}
+.stat-card .val{font-family:Sora,Manrope,sans-serif;font-size:clamp(26px,3vw,34px);font-weight:800;margin-top:9px;letter-spacing:-.02em}
+.stat-card .delta{font-size:12.5px;font-weight:700;color:var(--muted);margin-top:7px}
+.delta .up{color:var(--green)}.delta .down{color:var(--rose)}
+.stat-ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:16px}
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card h4{margin:0 0 4px;font-family:Sora,Manrope,sans-serif;font-size:16px}
+.card .card-sub{color:var(--faint);font-size:12.5px;margin:0 0 16px;font-weight:600}
+.donut-flex{display:flex;gap:20px;align-items:center}
+.donut-wrap{position:relative;width:148px;height:148px;flex:none}
+.donut-wrap svg{transform:rotate(-90deg)}
+.donut-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.donut-center b{font-family:Sora,Manrope,sans-serif;font-size:18px;display:block}
+.donut-center span{font-size:10px;color:var(--faint);font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.legend{flex:1;min-width:0;display:flex;flex-direction:column;gap:9px}
+.legend div{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;color:#c9d8f2}
+.legend i{width:10px;height:10px;border-radius:3.5px;flex:none}
+.legend b{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--text)}
+.legend span{color:var(--faint);font-size:11.5px;width:38px;text-align:right}
+form.add-form{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+.field input,.field select{background:#0a1526;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:14.5px;font-weight:600;outline:none;width:100%}
+.field input:focus,.field select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(45,212,191,.16)}
+.type-toggle{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#0a1526;border:1px solid var(--line);border-radius:12px;padding:5px}
+.type-toggle button{border:0;background:transparent;color:var(--muted);font-weight:800;border-radius:9px;padding:9px;font-size:13.5px}
+.type-toggle button.on-exp{background:rgba(251,113,133,.16);color:var(--rose)}
+.type-toggle button.on-inc{background:rgba(52,211,153,.16);color:var(--green)}
+.tx-card{margin-top:14px}
+.tx-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.tx-head h4{margin:0}
+.filter-chips{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.filter-chips button{background:#0a1526;border:1px solid var(--line);color:var(--muted);font-weight:800;font-size:12.5px;border-radius:999px;padding:8px 15px}
+.filter-chips button.active{background:rgba(45,212,191,.14);color:var(--teal);border-color:rgba(45,212,191,.4)}
+.tx-row{display:flex;align-items:center;gap:14px;padding:13px 6px;border-top:1px solid rgba(30,47,77,.65)}
+.tx-row:first-of-type{border-top:0}
+.tx-ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-family:Sora,Manrope,sans-serif;font-weight:800;font-size:15px;flex:none}
+.tx-row .tx-name{font-weight:800;font-size:14.5px}
+.tx-row .tx-meta{color:var(--faint);font-size:12.5px;font-weight:600;margin-top:2px}
+.tx-amt{margin-left:auto;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:14.5px;white-space:nowrap}
+.tx-amt.inc{color:var(--green)}.tx-amt.exp{color:#fda4af}
+.tx-del{background:transparent;border:1px solid transparent;color:var(--faint);width:38px;height:38px;border-radius:11px;font-size:16px;flex:none}
+.tx-del:hover{color:var(--rose);border-color:rgba(251,113,133,.4);background:rgba(251,113,133,.08)}
+.empty{color:var(--faint);text-align:center;padding:26px 10px;font-weight:700;font-size:14px}
+/* auth */
+.auth-wrap{display:none;padding:44px 20px;place-items:center;background:radial-gradient(560px 340px at 50% 0,rgba(45,212,191,.12),transparent 70%)}
+.auth-wrap.show{display:grid}
+.auth-card{width:min(420px,100%);background:var(--panel);border:1px solid var(--line2);border-radius:22px;padding:30px;box-shadow:var(--shadow)}
+.auth-card .mark{width:52px;height:52px;border-radius:16px;background:linear-gradient(140deg,var(--teal),#0e7490);display:grid;place-items:center;font-family:Sora,Manrope,sans-serif;font-weight:800;color:#04211c;font-size:22px;margin-bottom:16px}
+.auth-card h3{font-size:23px}.auth-card p{color:var(--muted);font-size:14px;line-height:1.6;margin:8px 0 20px}
+.auth-card form{display:flex;flex-direction:column;gap:13px}
+.auth-switch{margin-top:16px;text-align:center;font-size:13.5px;color:var(--muted);font-weight:600}
+.auth-switch button{background:none;border:0;color:var(--teal);font-weight:800;padding:6px;min-height:36px}
+.auth-err{color:var(--rose);font-size:13px;font-weight:700;min-height:18px}
+
+/* ---------- notes ---------- */
+.notes-layout{display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:start;background:linear-gradient(165deg,#0c1730,#08101f 70%);
+  border:1px solid var(--line2);border-radius:26px;box-shadow:var(--shadow);padding:36px}
+.feat-list{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.feat{display:flex;gap:15px;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.feat .fic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-weight:800;font-family:Sora,Manrope,sans-serif;flex:none;font-size:16px}
+.feat b{font-size:15px;display:block}
+.feat p{margin:3px 0 0;color:var(--muted);font-size:13.5px;line-height:1.55}
+.try-line{margin-top:20px;background:rgba(139,124,246,.10);border:1px solid rgba(139,124,246,.35);border-radius:14px;padding:14px 17px;font-size:14px;line-height:1.6;color:#d6d0ff}
+.phone{width:min(392px,100%);margin:0 auto;background:#05070d;border:3px solid #2a3a5c;border-radius:46px;padding:11px;box-shadow:0 40px 80px rgba(0,0,0,.55),inset 0 0 0 2px #101a2e}
+.screen{background:#0d1117;border-radius:37px;overflow:hidden;position:relative;height:700px;display:flex;flex-direction:column}
+.statusbar{display:flex;justify-content:space-between;align-items:center;padding:14px 24px 6px;font-size:13px;font-weight:800}
+.statusbar .cam{width:88px;height:24px;background:#000;border-radius:999px}
+.status-icons{display:flex;gap:6px;align-items:center}
+.status-icons i{display:block;background:var(--text);border-radius:2px}
+.notes-head{padding:14px 20px 4px;display:flex;align-items:center;gap:12px}
+.notes-head h3{font-size:27px;font-weight:700;font-family:Sora,Manrope,sans-serif}
+.notes-head .m-avatar{margin-left:auto;width:38px;height:38px;border-radius:50%;background:linear-gradient(140deg,var(--violet),#5b4bc4);display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff}
+.m-search{margin:14px 18px 0;background:#1c2436;border-radius:999px;display:flex;align-items:center;gap:10px;padding:0 17px;border:1px solid #28334d}
+.m-search svg{width:18px;height:18px;stroke:var(--faint);fill:none;stroke-width:2.4;stroke-linecap:round;flex:none}
+.m-search input{flex:1;background:none;border:0;outline:none;padding:13px 0;font-size:14.5px;font-weight:600;min-width:0}
+.m-search input::placeholder{color:var(--faint)}
+.m-chips{display:flex;gap:8px;padding:15px 18px 4px}
+.m-chips button{border:1px solid #2c3a58;background:transparent;color:var(--muted);font-weight:800;font-size:13px;border-radius:11px;padding:9px 16px}
+.m-chips button.active{background:#d9d2ff;color:#241d52;border-color:#d9d2ff}
+.notes-scroll{flex:1;overflow-y:auto;padding:14px 18px 96px;scrollbar-width:thin}
+.masonry{columns:2;column-gap:11px}
+.note-card{break-inside:avoid;margin-bottom:11px;border-radius:19px;padding:15px 15px 12px;color:#141824;cursor:pointer;position:relative;
+  transition:transform .18s ease;text-align:left;width:100%;border:0;display:block}
+.note-card:hover{transform:translateY(-2px)}
+.note-card h5{margin:0 22px 6px 0;font-size:15px;font-family:Sora,Manrope,sans-serif;line-height:1.3}
+.note-card p{margin:0;font-size:12.8px;line-height:1.55;opacity:.78;font-weight:600;white-space:pre-line}
+.note-card .n-date{font-size:10.5px;font-weight:800;opacity:.55;margin-top:11px;letter-spacing:.04em;text-transform:uppercase}
+.pin-btn{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:11px;border:0;background:rgba(0,0,0,.10);display:grid;place-items:center;color:#141824}
+.pin-btn svg{width:16px;height:16px;fill:currentColor;opacity:.35}
+.pin-btn.pinned{background:rgba(0,0,0,.22)}
+.pin-btn.pinned svg{opacity:1}
+.fab{position:absolute;right:20px;bottom:26px;width:60px;height:60px;border-radius:19px;border:0;background:#c9bfff;color:#2a1e6e;
+  font-size:30px;font-weight:600;box-shadow:0 16px 34px rgba(139,124,246,.45);display:grid;place-items:center;z-index:5}
+.fab:hover{background:#d9d2ff}
+.gesture{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:128px;height:5px;border-radius:99px;background:rgba(255,255,255,.5);z-index:6}
+.editor{position:absolute;inset:0;background:#0d1117;z-index:10;display:none;flex-direction:column;padding:58px 20px 30px}
+.editor.show{display:flex;animation:rise .25s ease}
+.editor-top{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.icon-btn{width:42px;height:42px;border-radius:13px;border:1px solid #2c3a58;background:#161e30;color:var(--text);font-size:17px;display:grid;place-items:center}
+.editor-top .sp{flex:1}
+.editor input[type=text]{background:none;border:0;outline:none;font-family:Sora,Manrope,sans-serif;font-size:23px;font-weight:700;padding:8px 2px;width:100%}
+.editor textarea{flex:1;background:none;border:0;outline:none;resize:none;font-size:15.5px;line-height:1.65;padding:8px 2px;color:#dbe6f7;font-weight:500}
+.editor textarea::placeholder,.editor input::placeholder{color:var(--faint)}
+.color-row{display:flex;flex-wrap:wrap;gap:8px 5px;padding:14px 0;align-items:center;justify-content:space-between}
+.color-row span{font-size:12px;font-weight:800;color:var(--faint);text-transform:uppercase;letter-spacing:.07em;width:100%}
+.swatch{width:33px;height:33px;min-height:33px;flex:none;border-radius:50%;border:3px solid transparent;padding:0}
+.swatch.sel{border-color:#fff;transform:scale(1.1)}
+.editor-actions{display:flex;gap:10px}
+.editor-actions .btn{flex:1}
+.btn-danger{background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.4);color:var(--rose)}
+
+/* ---------- dsa ---------- */
+.dsa-shell{background:linear-gradient(165deg,#0c1730,#08101f 70%);border:1px solid var(--line2);border-radius:26px;box-shadow:var(--shadow);overflow:hidden}
+.dsa-layout{display:grid;grid-template-columns:288px 1fr;min-height:680px}
+.dsa-side{border-right:1px solid var(--line);background:#0a1526;padding:22px 16px}
+.progress-card{display:flex;gap:15px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:18px}
+.ring{position:relative;width:68px;height:68px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:Sora,Manrope,sans-serif;font-size:16px}
+.progress-card h4{margin:0;font-family:Sora,Manrope,sans-serif;font-size:15px}
+.progress-card p{margin:3px 0 0;color:var(--muted);font-size:12.5px;line-height:1.45;font-weight:600}
+.side-label{font-size:11px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--faint);margin:16px 8px 9px}
+.topic-btn{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:transparent;border:0;color:var(--muted);
+  font-weight:800;font-size:14px;padding:11px 12px;border-radius:12px;min-height:46px}
+.topic-btn .t-ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;flex:none}
+.topic-btn .cnt{margin-left:auto;font-size:11.5px;background:rgba(255,255,255,.06);border:1px solid var(--line);padding:3px 9px;border-radius:999px;color:var(--faint)}
+.topic-btn:hover{background:rgba(255,255,255,.04);color:var(--text)}
+.topic-btn.active{background:rgba(45,212,191,.12);color:var(--teal)}
+.topic-btn.active .cnt{color:var(--teal);border-color:rgba(45,212,191,.4)}
+.prob-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;color:#c9d8f2;
+  font-weight:700;font-size:13.8px;padding:10px 12px;border-radius:11px;min-height:44px}
+.prob-btn:hover{background:rgba(255,255,255,.04)}
+.prob-btn.active{background:var(--panel3);color:var(--text);box-shadow:inset 0 0 0 1px var(--line2)}
+.prob-btn .check{width:20px;height:20px;border-radius:50%;background:rgba(52,211,153,.16);color:var(--green);display:grid;place-items:center;font-size:11px;font-weight:800;flex:none}
+.prob-btn .diff{margin-left:auto;font-size:10.5px;font-weight:800;letter-spacing:.04em}
+.diff.easy{color:var(--green)}.diff.medium{color:var(--amber)}
+.dsa-main{padding:24px;min-width:0}
+.prob-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:start}
+.prob-head h3{font-size:26px}
+.prob-head .topic-line{color:var(--muted);font-size:13.5px;font-weight:700;margin-top:5px}
+.badges{display:flex;gap:7px;flex-wrap:wrap}
+.badges .badge{font-size:12px;padding:6px 12px}
+.code-card{margin-top:18px;background:#070d1a;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.code-top{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02);flex-wrap:wrap}
+.code-top .file{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--muted);font-weight:600}
+.code-top .lang{margin-left:auto;font-size:11.5px;font-weight:800;color:var(--amber);background:rgba(245,181,68,.1);border:1px solid rgba(245,181,68,.3);padding:5px 11px;border-radius:999px}
+.copy-btn{background:var(--panel2);border:1px solid var(--line);color:var(--muted);font-weight:800;font-size:12px;border-radius:9px;padding:8px 13px}
+.copy-btn:hover{color:var(--teal)}
+pre.code{margin:0;padding:18px 0;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:13.3px;line-height:1.75}
+.code-line{display:flex;padding:0 18px}
+.code-line .ln{width:34px;flex:none;color:#3d5173;text-align:right;padding-right:16px;user-select:none}
+.code-line code{white-space:pre;color:#dbe6f7;font-family:inherit}
+.approach{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.approach h4{margin:0 0 8px;font-family:Sora,Manrope,sans-serif;font-size:15.5px}
+.approach p{margin:0;color:var(--muted);line-height:1.7;font-size:14.5px}
+.viz{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.viz-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.viz-head h4{margin:0;font-family:Sora,Manrope,sans-serif;font-size:15.5px}
+.viz-tabs{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.viz-tabs button{background:#0a1526;border:1px solid var(--line);color:var(--muted);font-weight:800;font-size:12.5px;border-radius:999px;padding:8px 15px}
+.viz-tabs button.active{background:rgba(139,124,246,.16);color:#c4b9ff;border-color:rgba(139,124,246,.45)}
+.viz-array{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0 6px;justify-content:center}
+.cell{width:56px;height:56px;border-radius:15px;background:#0a1526;border:2px solid var(--line2);display:grid;place-items:center;
+  font-family:"JetBrains Mono",monospace;font-weight:700;font-size:17px;position:relative;transition:.25s}
+.cell small{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:10.5px;color:var(--faint);font-weight:700}
+.cell.cur{border-color:var(--amber);background:rgba(245,181,68,.14);transform:translateY(-5px);box-shadow:0 12px 24px rgba(245,181,68,.18)}
+.cell.hit{border-color:var(--green);background:rgba(52,211,153,.16);color:var(--green)}
+.cell.inrange{border-color:rgba(45,212,191,.65);background:rgba(45,212,191,.10)}
+.viz-info{text-align:center;color:#c9d8f2;font-size:14.5px;line-height:1.65;min-height:48px;margin:26px auto 4px;max-width:640px;font-weight:600}
+.viz-vars{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 18px}
+.viz-vars span{font-family:"JetBrains Mono",monospace;font-size:12.5px;background:#0a1526;border:1px solid var(--line);border-radius:9px;padding:7px 12px;color:var(--muted)}
+.viz-vars b{color:var(--teal)}
+.viz-controls{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.viz-controls .btn{padding:11px 20px}
+.step-count{font-size:12.5px;color:var(--faint);font-weight:800;text-align:center;margin-top:12px}
+
+footer{margin-top:52px;border-top:1px solid var(--line);padding-top:26px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13.5px;line-height:1.6}
+footer b{color:var(--text)}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+footer a{color:var(--muted);text-decoration:none;font-weight:700;padding:6px 0}
+footer a:hover{color:var(--teal)}
+
+@media(max-width:1020px){
+  .hero{grid-template-columns:1fr}
+  .shots{grid-template-columns:1fr}
+  .notes-layout{grid-template-columns:1fr;padding:26px 20px}
+  .exp-layout{grid-template-columns:1fr}
+  .exp-side{flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:1px solid var(--line);padding:16px}
+  .brand{padding:0 10px 0 2px}
+  .nav-item{width:auto}
+  .side-user{margin:0 0 0 auto;border-top:0;padding-top:0;display:flex;align-items:center;gap:10px}
+  .logout{width:auto;margin-top:0;padding:10px 16px}
+  .dsa-layout{grid-template-columns:1fr}
+  .dsa-side{border-right:0;border-bottom:1px solid var(--line)}
+}
+@media(max-width:680px){
+  .wrap{padding:0 14px 56px}
+  .hero{padding-top:28px}
+  .tabs button{font-size:13px;padding:10px 4px}
+  .tabs button small{display:none}
+  .stat-grid,.exp-grid{grid-template-columns:1fr}
+  .exp-main,.dsa-main{padding:18px 14px}
+  form.add-form{grid-template-columns:1fr}
+  .donut-flex{flex-direction:column}
+  .side-user .who div{display:none}
+  .cell{width:46px;height:46px;font-size:15px}
+  .screen{height:640px}
+  .tx-amt{font-size:13px}
+  .url{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div>
+      <span class="eyebrow"><i></i> Live demos · Try them below</span>
+      <h1>Three Tier-1 projects,<br>running <em>live in your browser.</em></h1>
+      <p class="lede">A full-stack expense tracker, a Material 3 Android notes app, and a DSA solutions library — each with a screenshot preview and a working demo you can click, type in, and break. No installs, no sign-up.</p>
+      <div class="hero-meta">
+        <span class="chip"><b>3</b> projects</span>
+        <span class="chip"><b>11</b> DSA problems</span>
+        <span class="chip">Full-stack · Android · Java</span>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="who">
+        <div class="avatar">TD</div>
+        <div>
+          <h3>Tirth Darji</h3>
+          <div class="sub">Computer Engineering student, SSIT<br>Diploma — R.C. Technical Institute</div>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div><b>3</b><span>Live demos</span></div>
+        <div><b>11</b><span>Problems</span></div>
+        <div><b>5</b><span>DSA topics</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SCREENSHOT PREVIEWS -->
+  <div class="section-head">
+    <div>
+      <h2>Screenshot previews</h2>
+      <p>Exactly how each project looks — tap any preview to open its live demo.</p>
+    </div>
+  </div>
+  <div class="shots">
+    <button class="shot" data-open="expense" aria-label="Open Expense Tracker live demo">
+      <div class="frame">
+        <div class="mini-exp">
+          <div class="mini-side"><div class="logo"></div><i class="on"></i><i></i><i></i><i></i></div>
+          <div class="mini-main">
+            <div style="display:flex;align-items:start">
+              <div><div class="mini-lab">Total balance</div><div class="mini-bal">₹12,450</div></div>
+              <div class="mini-donut"></div>
+            </div>
+            <div class="mini-row">
+              <div class="mini-stat"><span>Income</span>₹33,500</div>
+              <div class="mini-stat"><span>Expense</span>₹21,050</div>
+            </div>
+            <div class="mini-tx"><span class="ic" style="background:rgba(52,211,153,.16);color:#34d399">S</span>Salary<span class="amt" style="color:#34d399">+₹25,000</span></div>
+            <div class="mini-tx"><span class="ic" style="background:rgba(139,124,246,.16);color:#b3a8ff">H</span>House rent<span class="amt" style="color:#fda4af">−₹10,000</span></div>
+          </div>
+        </div>
+      </div>
+      <h3>Expense Tracker <span class="go">Live demo →</span></h3>
+      <p>Dark fintech dashboard with auth, live balance, category donut and transaction history.</p>
+      <div class="stack"><span>Node.js</span><span>Express</span><span>JWT</span><span>MongoDB</span></div>
+    </button>
+
+    <button class="shot" data-open="notes" aria-label="Open Android Notes live demo">
+      <div class="frame">
+        <div class="mini-phone-wrap">
+          <div class="mini-phone">
+            <div style="font-family:Sora,Manrope,sans-serif;font-weight:700;font-size:16px;margin-bottom:9px">Notes</div>
+            <div class="mini-search">Search notes…</div>
+            <div class="mini-notes">
+              <div class="mini-note" style="background:#fde68a">DSA revision<small>Two Sum, Kadane, DP patterns…</small></div>
+              <div class="mini-note" style="background:#a7f3d0">Project ideas<small>Attendance app for SSIT…</small></div>
+              <div class="mini-note" style="background:#bfdbfe">SSIT timetable<small>Mon: DBMS, OS lab…</small></div>
+              <div class="mini-note" style="background:#fbcfe8">Placement prep<small>Resume, GitHub, mock tests…</small></div>
+            </div>
+            <div class="mini-fab">+</div>
+          </div>
+        </div>
+      </div>
+      <h3>Android Notes App <span class="go">Live demo →</span></h3>
+      <p>Material 3 dark theme, masonry note cards, pinning, search and a floating action button.</p>
+      <div class="stack"><span>Kotlin</span><span>Jetpack Compose</span><span>Room</span><span>MVVM</span></div>
+    </button>
+
+    <button class="shot" data-open="dsa" aria-label="Open DSA Solutions live demo">
+      <div class="frame">
+        <div class="mini-dsa">
+          <div class="mini-topics">
+            <span class="on">Arrays</span><span>Strings</span><span>Linked List</span><span>Trees</span><span>DP</span>
+          </div>
+          <div class="mini-code">
+            <div><span class="kw">public int</span>[] twoSum(<span class="kw">int</span>[] nums) {</div>
+            <div>&nbsp;&nbsp;<span class="ty">Map</span> map = <span class="kw">new</span> <span class="ty">HashMap</span>();</div>
+            <div>&nbsp;&nbsp;<span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; n; i++)</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="cm">// check complement</span></div>
+            <div class="mini-badges"><span class="badge">Time O(n)</span><span class="badge v">Space O(n)</span></div>
+          </div>
+        </div>
+      </div>
+      <h3>DSA Solutions <span class="go">Live demo →</span></h3>
+      <p>11 Java solutions by topic with approach, complexity badges and a step-through visualizer.</p>
+      <div class="stack"><span>Java</span><span>Arrays</span><span>Trees</span><span>DP</span></div>
+    </button>
+  </div>
+
+  <!-- TABS -->
+  <nav class="tabs" role="tablist" aria-label="Project demos">
+    <button role="tab" class="active" data-tab="expense" aria-selected="true">Expense Tracker<small>Full-stack · Node + JWT</small></button>
+    <button role="tab" data-tab="notes" aria-selected="false">Android Notes<small>Kotlin · Compose</small></button>
+    <button role="tab" data-tab="dsa" aria-selected="false">DSA Solutions<small>Java · 11 problems</small></button>
+  </nav>
+
+  <!-- ============ EXPENSE ============ -->
+  <section class="panel active" id="panel-expense">
+    <div class="demo-head">
+      <div>
+        <h2>Expense Tracker — Full-Stack</h2>
+        <p>JWT-authenticated personal finance app. Add or delete transactions and watch the balance, totals and category chart update instantly. Log out to try the login / register flow — any email and password works.</p>
+        <div class="stack"><span>Node.js</span><span>Express</span><span>JWT Auth</span><span>bcrypt</span><span>MongoDB</span><span>REST API</span></div>
+      </div>
+      <a class="gh-btn" href="https://github.com/tirthxoxo/expense-tracker-fullstack" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        View on GitHub
+      </a>
+    </div>
+
+    <div class="app-shell">
+      <div class="app-top">
+        <div class="dots"><i style="background:#fb7185"></i><i style="background:#f5b544"></i><i style="background:#34d399"></i></div>
+        <span class="url">expense-tracker · dashboard</span>
+        <span class="live-dot"><i></i> LIVE DEMO</span>
+      </div>
+
+      <!-- auth -->
+      <div class="auth-wrap" id="authWrap">
+        <div class="auth-card">
+          <div class="mark">₹</div>
+          <h3 id="authTitle">Welcome back</h3>
+          <p id="authSub">Log in to your expense dashboard. Demo mode — any email and password will work, nothing is sent anywhere.</p>
+          <form id="authForm">
+            <div class="field" id="nameField" style="display:none">
+              <label for="authName">Full name</label>
+              <input id="authName" type="text" placeholder="Tirth Darji" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="authEmail">Email</label>
+              <input id="authEmail" type="email" value="demo@tirth.dev" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="authPass">Password</label>
+              <input id="authPass" type="password" value="demo1234" autocomplete="current-password" required>
+            </div>
+            <div class="auth-err" id="authErr"></div>
+            <button class="btn btn-primary" type="submit" id="authSubmit" style="width:100%">Log in</button>
+          </form>
+          <div class="auth-switch"><span id="authSwitchText">New here?</span>
+            <button type="button" id="authSwitch">Create an account</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- dashboard -->
+      <div class="exp-layout" id="expDash">
+        <aside class="exp-side">
+          <div class="brand"><div class="mark">₹</div><div><b>FinTrack</b><span>Expense Tracker</span></div></div>
+          <button class="nav-item active" data-nav="all">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+            Dashboard</button>
+          <button class="nav-item" data-nav="income">
+            <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+            Income</button>
+          <button class="nav-item" data-nav="expense">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+            Expenses</button>
+          <button class="nav-item" data-nav="categories">
+            <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9"/><path d="M12 3v9h9"/></svg>
+            Categories</button>
+          <div class="side-user">
+            <div class="who">
+              <div class="avatar" id="userAvatar">TD</div>
+              <div><b id="userName">Tirth Darji</b><span id="userEmail">demo@tirth.dev</span></div>
+            </div>
+            <button class="logout" id="logoutBtn">Log out</button>
+          </div>
+        </aside>
+
+        <div class="exp-main">
+          <div class="exp-hello">
+            <div><h3 id="helloTitle">Good evening, Tirth</h3><p>December 2026 · Here's where your money went.</p></div>
+            <button class="btn btn-primary" id="focusAdd">+ Add transaction</button>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-card balance">
+              <div class="lab">Total balance <span class="stat-ic" style="background:rgba(45,212,191,.18);color:#2dd4bf">₹</span></div>
+              <div class="val" id="statBalance">₹12,450</div>
+              <div class="delta" id="statSavings">Saving <span class="up">37%</span> of income this month</div>
+            </div>
+            <div class="stat-card">
+              <div class="lab">Income <span class="stat-ic" style="background:rgba(52,211,153,.14);color:#34d399">↓</span></div>
+              <div class="val" id="statIncome" style="color:var(--green)">₹33,500</div>
+              <div class="delta"><span class="up">▲ 12%</span> vs last month</div>
+            </div>
+            <div class="stat-card">
+              <div class="lab">Expenses <span class="stat-ic" style="background:rgba(251,113,133,.14);color:#fb7185">↑</span></div>
+              <div class="val" id="statExpense" style="color:#fda4af">₹21,050</div>
+              <div class="delta"><span class="down">▲ 4%</span> vs last month</div>
+            </div>
+          </div>
+
+          <div class="exp-grid">
+            <div class="card" id="catCard">
+              <h4>Spending by category</h4>
+              <p class="card-sub">Where the money goes, updated live</p>
+              <div class="donut-flex">
+                <div class="donut-wrap">
+                  <svg width="148" height="148" viewBox="0 0 148 148" id="donutSvg" aria-hidden="true"></svg>
+                  <div class="donut-center"><div><b id="donutTotal">₹21,050</b><span>spent</span></div></div>
+                </div>
+                <div class="legend" id="legend"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h4>Add transaction</h4>
+              <p class="card-sub">POST /api/transactions — with your JWT</p>
+              <form class="add-form" id="addForm">
+                <div class="field full">
+                  <label>Type</label>
+                  <div class="type-toggle" role="group" aria-label="Transaction type">
+                    <button type="button" id="typeExp" class="on-exp">Expense</button>
+                    <button type="button" id="typeInc">Income</button>
+                  </div>
+                </div>
+                <div class="field full">
+                  <label for="txDesc">Description</label>
+                  <input id="txDesc" type="text" placeholder="e.g. Canteen lunch" required maxlength="48">
+                </div>
+                <div class="field">
+                  <label for="txAmount">Amount (₹)</label>
+                  <input id="txAmount" type="number" min="1" step="1" placeholder="250" required>
+                </div>
+                <div class="field">
+                  <label for="txCat">Category</label>
+                  <select id="txCat"></select>
+                </div>
+                <button class="btn btn-primary" type="submit" style="grid-column:1/-1">Add transaction</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="card tx-card">
+            <div class="tx-head">
+              <h4>Recent transactions</h4>
+              <div class="filter-chips" role="group" aria-label="Filter transactions">
+                <button class="active" data-filter="all">All</button>
+                <button data-filter="income">Income</button>
+                <button data-filter="expense">Expenses</button>
+              </div>
+            </div>
+            <div id="txList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="note-line">How it works in production: Express REST API → bcrypt-hashed passwords → JWT in the Authorization header → per-user transactions in MongoDB. This live demo runs the same frontend logic in your browser with sample data.</p>
+  </section>
+
+  <!-- ============ NOTES ============ -->
+  <section class="panel" id="panel-notes">
+    <div class="demo-head">
+      <div>
+        <h2>Android Notes App</h2>
+        <p>A native Kotlin app with Jetpack Compose and Material 3. The phone below is fully working — search, pin, create, edit and delete notes just like the real app.</p>
+        <div class="stack"><span>Kotlin</span><span>Jetpack Compose</span><span>Material 3</span><span>Room DB</span><span>MVVM</span></div>
+      </div>
+      <a class="gh-btn" href="https://github.com/tirthxoxo/android-notes-app" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        View on GitHub
+      </a>
+    </div>
+
+    <div class="notes-layout">
+      <div>
+        <h3 style="font-size:22px">Built like a real Android app</h3>
+        <p style="color:var(--muted);line-height:1.65;margin:10px 0 0;font-size:15px">Single-activity Compose UI, state hoisting with a ViewModel, and notes persisted locally in Room — so everything works offline on the device.</p>
+        <div class="feat-list">
+          <div class="feat"><div class="fic" style="background:rgba(245,181,68,.14);color:#f5b544">⌕</div>
+            <div><b>Instant search</b><p>Filters title and body as you type, straight from the Room DAO query.</p></div></div>
+          <div class="feat"><div class="fic" style="background:rgba(139,124,246,.16);color:#b3a8ff">⚲</div>
+            <div><b>Pin important notes</b><p>Pinned notes stay on top of the masonry grid. Tap the pin on any card to try it.</p></div></div>
+          <div class="feat"><div class="fic" style="background:rgba(45,212,191,.14);color:#2dd4bf">＋</div>
+            <div><b>Color-coded cards</b><p>Pick a color per note in the editor — the grid reflows like Google Keep.</p></div></div>
+          <div class="feat"><div class="fic" style="background:rgba(56,189,248,.14);color:#38bdf8">◐</div>
+            <div><b>Material 3 dark theme</b><p>Dynamic color surfaces, rounded 19dp cards and a proper FAB, per Material You.</p></div></div>
+        </div>
+        <div class="try-line"><b>Try it:</b> tap the <b>+</b> button on the phone, write a note, pick a color and save. Then search for it, pin it, or open it again to delete it.</div>
+      </div>
+
+      <div class="phone" aria-label="Android notes app demo">
+        <div class="screen">
+          <div class="statusbar">
+            <span>9:41</span><div class="cam"></div>
+            <span class="status-icons">
+              <i style="width:3px;height:6px"></i><i style="width:3px;height:8px"></i><i style="width:3px;height:10px"></i><i style="width:3px;height:12px;opacity:.35"></i>
+              <i style="width:22px;height:11px;border-radius:3.5px;margin-left:4px"></i>
+            </span>
+          </div>
+          <div class="notes-head"><h3>Notes</h3><div class="m-avatar">T</div></div>
+          <div class="m-search">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="noteSearch" type="text" placeholder="Search notes" aria-label="Search notes">
+          </div>
+          <div class="m-chips">
+            <button class="active" data-note-filter="all">All notes</button>
+            <button data-note-filter="pinned">Pinned</button>
+          </div>
+          <div class="notes-scroll"><div class="masonry" id="notesGrid"></div></div>
+          <button class="fab" id="fab" aria-label="Create new note">+</button>
+          <div class="gesture"></div>
+
+          <div class="editor" id="editor">
+            <div class="editor-top">
+              <button class="icon-btn" id="editorBack" aria-label="Back to notes">←</button>
+              <span style="font-weight:800;font-size:14px;color:var(--muted)" id="editorLabel">New note</span>
+              <span class="sp"></span>
+              <button class="icon-btn" id="editorPin" aria-label="Pin note" style="font-size:15px">⚲</button>
+            </div>
+            <input type="text" id="editorTitle" placeholder="Title" maxlength="60">
+            <textarea id="editorBody" placeholder="Start typing…"></textarea>
+            <div class="color-row" id="colorRow"><span>Color</span></div>
+            <div class="editor-actions">
+              <button class="btn btn-danger" id="editorDelete" style="display:none">Delete</button>
+              <button class="btn btn-primary" id="editorSave" style="background:#c9bfff;color:#2a1e6e;box-shadow:none">Save note</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="note-line">How it works on device: Compose UI → NotesViewModel (StateFlow) → Repository → Room database. This demo mirrors that flow in the browser; notes you add here stay on this page only.</p>
+  </section>
+
+  <!-- ============ DSA ============ -->
+  <section class="panel" id="panel-dsa">
+    <div class="demo-head">
+      <div>
+        <h2>DSA Solutions — Java</h2>
+        <p>11 interview-pattern problems across 5 topics, each with clean Java code, the approach explained, and time / space complexity. Step through the visualizer to see Two Sum and Kadane's algorithm run.</p>
+        <div class="stack"><span>Java</span><span>HashMap</span><span>Two Pointers</span><span>DFS</span><span>Dynamic Programming</span></div>
+      </div>
+      <a class="gh-btn" href="https://github.com/tirthxoxo/dsa-solutions" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        View on GitHub
+      </a>
+    </div>
+
+    <div class="dsa-shell">
+      <div class="app-top">
+        <div class="dots"><i style="background:#fb7185"></i><i style="background:#f5b544"></i><i style="background:#34d399"></i></div>
+        <span class="url">dsa-solutions · java</span>
+        <span class="live-dot"><i></i> LIVE DEMO</span>
+      </div>
+      <div class="dsa-layout">
+        <aside class="dsa-side">
+          <div class="progress-card">
+            <div class="ring">
+              <svg width="68" height="68" viewBox="0 0 68 68">
+                <circle cx="34" cy="34" r="29" fill="none" stroke="#1e2f4d" stroke-width="7"/>
+                <circle cx="34" cy="34" r="29" fill="none" stroke="#2dd4bf" stroke-width="7" stroke-linecap="round"
+                  stroke-dasharray="182.2" stroke-dashoffset="0"/>
+              </svg>
+              <b>11</b>
+            </div>
+            <div><h4>11 solved</h4><p>5 topics · Java<br>Arrays → DP, pattern by pattern</p></div>
+          </div>
+          <div class="side-label">Topics</div>
+          <div id="topicList"></div>
+          <div class="side-label">Problems</div>
+          <div id="probList"></div>
+        </aside>
+
+        <div class="dsa-main">
+          <div class="prob-head">
+            <div>
+              <h3 id="probTitle">Two Sum</h3>
+              <div class="topic-line" id="probMeta">Arrays · HashMap pattern</div>
+            </div>
+            <div class="badges" id="probBadges"></div>
+          </div>
+
+          <div class="code-card">
+            <div class="code-top">
+              <div class="dots"><i style="background:#fb7185;width:10px;height:10px"></i><i style="background:#f5b544;width:10px;height:10px"></i><i style="background:#34d399;width:10px;height:10px"></i></div>
+              <span class="file" id="codeFile">arrays/TwoSum.java</span>
+              <button class="copy-btn" id="copyCode">Copy code</button>
+              <span class="lang">Java</span>
+            </div>
+            <pre class="code" id="codeBlock" aria-label="Java solution code"></pre>
+          </div>
+
+          <div class="approach">
+            <h4>Approach</h4>
+            <p id="probApproach"></p>
+          </div>
+
+          <div class="viz">
+            <div class="viz-head">
+              <h4>Step-through visualizer</h4>
+              <div class="viz-tabs">
+                <button class="active" data-viz="twosum">Two Sum</button>
+                <button data-viz="kadane">Kadane's Algorithm</button>
+              </div>
+            </div>
+            <div class="viz-array" id="vizArray"></div>
+            <p class="viz-info" id="vizInfo"></p>
+            <div class="viz-vars" id="vizVars"></div>
+            <div class="viz-controls">
+              <button class="btn btn-ghost" id="vizPrev">← Prev</button>
+              <button class="btn btn-primary" id="vizPlay">▶ Play</button>
+              <button class="btn btn-ghost" id="vizNext">Next →</button>
+              <button class="btn btn-ghost" id="vizReset">Reset</button>
+            </div>
+            <div class="step-count" id="vizStep"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="note-line">Every solution in the repo follows the same format: problem statement, approach, Java code, and complexity analysis — organized by topic folder.</p>
+  </section>
+
+  <footer>
+    <div><b>Tirth Darji</b> · Computer Engineering, SSIT<br>Full-stack · Web · Android · Software developer</div>
+    <nav>
+      <a href="https://github.com/tirthxoxo" target="_blank" rel="noopener">GitHub profile</a>
+      <a href="https://github.com/tirthxoxo/expense-tracker-fullstack" target="_blank" rel="noopener">Expense Tracker</a>
+      <a href="https://github.com/tirthxoxo/android-notes-app" target="_blank" rel="noopener">Android Notes</a>
+      <a href="https://github.com/tirthxoxo/dsa-solutions" target="_blank" rel="noopener">DSA Solutions</a>
+    </nav>
+  </footer>
+</div>
+
+<script>
+"use strict";
+var $ = function(s){ return document.querySelector(s); };
+var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function inr(n){ return "₹" + Math.abs(Math.round(n)).toLocaleString("en-IN"); }
+
+/* ================= TABS ================= */
+function openTab(name, scroll){
+  $$(".tabs button").forEach(function(b){
+    var on = b.getAttribute("data-tab") === name;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  $$(".panel").forEach(function(p){ p.classList.toggle("active", p.id === "panel-" + name); });
+  if (scroll) $(".tabs").scrollIntoView({behavior:"smooth", block:"start"});
+}
+$$(".tabs button").forEach(function(b){
+  b.addEventListener("click", function(){ openTab(b.getAttribute("data-tab"), false); });
+});
+$$(".shot").forEach(function(s){
+  s.addEventListener("click", function(){ openTab(s.getAttribute("data-open"), true); });
+});
+
+/* ================= EXPENSE ================= */
+var CATS = {
+  Salary:      {color:"#34d399", letter:"S"},
+  Freelance:   {color:"#2dd4bf", letter:"F"},
+  Housing:     {color:"#8b7cf6", letter:"H"},
+  Groceries:   {color:"#f5b544", letter:"G"},
+  Food:        {color:"#fb923c", letter:"F"},
+  Shopping:    {color:"#fb7185", letter:"S"},
+  Bills:       {color:"#38bdf8", letter:"B"},
+  Transport:   {color:"#a3e635", letter:"T"},
+  Entertainment:{color:"#e879f9", letter:"E"},
+  Other:       {color:"#93a7c4", letter:"O"}
+};
+var EXP_CATS = ["Housing","Groceries","Food","Shopping","Bills","Transport","Entertainment","Other"];
+var INC_CATS = ["Salary","Freelance","Other"];
+
+var txs = [
+  {id:1, desc:"Monthly salary",        amount:25000, type:"income",  cat:"Salary",       date:"1 Dec 2026"},
+  {id:2, desc:"Freelance web project", amount:8500,  type:"income",  cat:"Freelance",    date:"5 Dec 2026"},
+  {id:3, desc:"House rent",            amount:10000, type:"expense", cat:"Housing",      date:"2 Dec 2026"},
+  {id:4, desc:"Groceries — DMart",     amount:3240,  type:"expense", cat:"Groceries",    date:"8 Dec 2026"},
+  {id:5, desc:"Shopping — shoes",      amount:2400,  type:"expense", cat:"Shopping",     date:"12 Dec 2026"},
+  {id:6, desc:"Food & canteen",        amount:1860,  type:"expense", cat:"Food",         date:"15 Dec 2026"},
+  {id:7, desc:"Electricity + Wi-Fi",   amount:1600,  type:"expense", cat:"Bills",        date:"18 Dec 2026"},
+  {id:8, desc:"Metro & fuel",          amount:1250,  type:"expense", cat:"Transport",    date:"20 Dec 2026"},
+  {id:9, desc:"Movie + snacks",        amount:700,   type:"expense", cat:"Entertainment",date:"21 Dec 2026"}
+];
+var nextId = 10, txFilter = "all", addType = "expense";
+
+function renderExpense(){
+  var income = 0, expense = 0, byCat = {};
+  txs.forEach(function(t){
+    if (t.type === "income") income += t.amount;
+    else { expense += t.amount; byCat[t.cat] = (byCat[t.cat] || 0) + t.amount; }
+  });
+  var balance = income - expense;
+  $("#statBalance").textContent = (balance < 0 ? "−" : "") + inr(balance);
+  $("#statIncome").textContent = inr(income);
+  $("#statExpense").textContent = inr(expense);
+  $("#donutTotal").textContent = inr(expense);
+  var pct = income > 0 ? Math.round(balance / income * 100) : 0;
+  $("#statSavings").innerHTML = balance >= 0
+    ? 'Saving <span class="up">' + pct + '%</span> of income this month'
+    : 'Overspent by <span class="down">' + inr(balance) + '</span> this month';
+
+  /* donut */
+  var cats = Object.keys(byCat).sort(function(a,b){ return byCat[b] - byCat[a]; });
+  var R = 62, C = 2 * Math.PI * R, offset = 0, svg = "";
+  svg += '<circle cx="74" cy="74" r="' + R + '" fill="none" stroke="#16263f" stroke-width="17"/>';
+  cats.forEach(function(c){
+    var frac = expense > 0 ? byCat[c] / expense : 0;
+    var len = Math.max(frac * C - 2.5, 0);
+    svg += '<circle cx="74" cy="74" r="' + R + '" fill="none" stroke="' + CATS[c].color +
+      '" stroke-width="17" stroke-dasharray="' + len + ' ' + (C - len) +
+      '" stroke-dashoffset="' + (-offset) + '"/>';
+    offset += frac * C;
+  });
+  $("#donutSvg").innerHTML = svg;
+  $("#legend").innerHTML = cats.length ? cats.map(function(c){
+    var p = expense > 0 ? Math.round(byCat[c] / expense * 100) : 0;
+    return '<div><i style="background:' + CATS[c].color + '"></i>' + esc(c) +
+      '<b>' + inr(byCat[c]) + '</b><span>' + p + '%</span></div>';
+  }).join("") : '<div style="color:var(--faint)">No expenses yet</div>';
+
+  /* list */
+  var shown = txs.filter(function(t){ return txFilter === "all" || t.type === txFilter; });
+  $("#txList").innerHTML = shown.length ? shown.map(function(t){
+    var meta = CATS[t.cat] || CATS.Other;
+    return '<div class="tx-row">' +
+      '<div class="tx-ic" style="background:' + meta.color + '26;color:' + meta.color + '">' + meta.letter + '</div>' +
+      '<div><div class="tx-name">' + esc(t.desc) + '</div>' +
+      '<div class="tx-meta">' + esc(t.cat) + ' · ' + esc(t.date) + '</div></div>' +
+      '<div class="tx-amt ' + (t.type === "income" ? "inc" : "exp") + '">' +
+        (t.type === "income" ? "+" : "−") + inr(t.amount) + '</div>' +
+      '<button class="tx-del" data-del="' + t.id + '" aria-label="Delete ' + esc(t.desc) + '">✕</button></div>';
+  }).join("") : '<div class="empty">No transactions here yet — add one above.</div>';
+
+  $$("#txList [data-del]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = +b.getAttribute("data-del");
+      txs = txs.filter(function(t){ return t.id !== id; });
+      renderExpense();
+    });
+  });
+}
+function fillCats(){
+  var list = addType === "expense" ? EXP_CATS : INC_CATS;
+  $("#txCat").innerHTML = list.map(function(c){ return "<option>" + c + "</option>"; }).join("");
+}
+function setAddType(t){
+  addType = t;
+  $("#typeExp").className = t === "expense" ? "on-exp" : "";
+  $("#typeInc").className = t === "income" ? "on-inc" : "";
+  fillCats();
+}
+$("#typeExp").addEventListener("click", function(){ setAddType("expense"); });
+$("#typeInc").addEventListener("click", function(){ setAddType("income"); });
+$("#addForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var desc = $("#txDesc").value.trim();
+  var amount = parseFloat($("#txAmount").value);
+  if (!desc || !(amount > 0)) return;
+  var now = new Date();
+  var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  txs.unshift({id: nextId++, desc: desc, amount: amount, type: addType, cat: $("#txCat").value,
+    date: now.getDate() + " " + months[now.getMonth()] + " " + now.getFullYear()});
+  $("#txDesc").value = ""; $("#txAmount").value = "";
+  renderExpense();
+});
+function setFilter(f){
+  txFilter = f;
+  $$(".filter-chips button").forEach(function(b){
+    b.classList.toggle("active", b.getAttribute("data-filter") === f);
+  });
+  $$(".nav-item").forEach(function(b){
+    b.classList.toggle("active", b.getAttribute("data-nav") === f);
+  });
+  renderExpense();
+}
+$$(".filter-chips button").forEach(function(b){
+  b.addEventListener("click", function(){ setFilter(b.getAttribute("data-filter")); });
+});
+$$(".nav-item").forEach(function(b){
+  b.addEventListener("click", function(){
+    var nav = b.getAttribute("data-nav");
+    if (nav === "categories"){
+      $$(".nav-item").forEach(function(x){ x.classList.toggle("active", x === b); });
+      $("#catCard").scrollIntoView({behavior:"smooth", block:"center"});
+    } else setFilter(nav);
+  });
+});
+$("#focusAdd").addEventListener("click", function(){
+  $("#txDesc").scrollIntoView({behavior:"smooth", block:"center"});
+  setTimeout(function(){ $("#txDesc").focus({preventScroll:true}); }, 450);
+});
+
+/* auth */
+var authMode = "login";
+$("#logoutBtn").addEventListener("click", function(){
+  $("#expDash").style.display = "none";
+  $("#authWrap").classList.add("show");
+});
+$("#authSwitch").addEventListener("click", function(){
+  authMode = authMode === "login" ? "register" : "login";
+  var reg = authMode === "register";
+  $("#authTitle").textContent = reg ? "Create your account" : "Welcome back";
+  $("#authSub").textContent = reg
+    ? "Register to start tracking. Demo mode — any details work, nothing is sent anywhere."
+    : "Log in to your expense dashboard. Demo mode — any email and password will work, nothing is sent anywhere.";
+  $("#nameField").style.display = reg ? "flex" : "none";
+  $("#authSubmit").textContent = reg ? "Create account" : "Log in";
+  $("#authSwitchText").textContent = reg ? "Already have an account?" : "New here?";
+  $("#authSwitch").textContent = reg ? "Log in" : "Create an account";
+  $("#authErr").textContent = "";
+});
+$("#authForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var email = $("#authEmail").value.trim();
+  var pass = $("#authPass").value;
+  if (email.indexOf("@") < 1 || pass.length < 4){
+    $("#authErr").textContent = "Enter a valid email and a password of at least 4 characters.";
+    return;
+  }
+  var name = authMode === "register" && $("#authName").value.trim()
+    ? $("#authName").value.trim()
+    : (email === "demo@tirth.dev" ? "Tirth Darji" : email.split("@")[0].replace(/[._-]+/g, " ").replace(/\b\w/g, function(c){ return c.toUpperCase(); }));
+  $("#userName").textContent = name;
+  $("#userEmail").textContent = email;
+  $("#userAvatar").textContent = name.split(" ").map(function(w){ return w[0]; }).join("").slice(0,2).toUpperCase();
+  $("#helloTitle").textContent = "Good evening, " + name.split(" ")[0];
+  $("#authWrap").classList.remove("show");
+  $("#expDash").style.display = "";
+  renderExpense();
+});
+fillCats(); renderExpense();
+
+/* ================= NOTES ================= */
+var NOTE_COLORS = ["#fde68a","#a7f3d0","#bfdbfe","#fbcfe8","#ddd6fe","#fed7aa","#99f6e4","#fecaca"];
+var notes = [
+  {id:1, title:"DSA revision plan", body:"Arrays → Strings → Linked List → Trees → DP.\nRevise Two Sum + Kadane patterns before placements.", color:"#fde68a", pinned:true, date:"Pinned · 22 Dec"},
+  {id:2, title:"Project ideas", body:"Attendance tracker for SSIT students.\nCGPA calculator with semester history.", color:"#a7f3d0", pinned:false, date:"21 Dec"},
+  {id:3, title:"SSIT timetable", body:"Mon: DBMS, OS lab\nTue: DSA, Maths\nWed: Web dev project review", color:"#bfdbfe", pinned:false, date:"20 Dec"},
+  {id:4, title:"Placement prep", body:"Resume ✓\nGitHub profile ✓\nMock aptitude test — Sunday", color:"#fbcfe8", pinned:false, date:"19 Dec"},
+  {id:5, title:"Android Compose tips", body:"remember + mutableStateOf for state.\nLazyColumn for lists, Room for offline data.", color:"#ddd6fe", pinned:false, date:"18 Dec"},
+  {id:6, title:"Books to read", body:"Clean Code — Robert C. Martin\nDesigning Data-Intensive Applications", color:"#fed7aa", pinned:false, date:"16 Dec"}
+];
+var nextNoteId = 7, noteFilter = "all", editingId = null, editorColor = NOTE_COLORS[0], editorPinned = false;
+var PIN_SVG = '<svg viewBox="0 0 24 24"><path d="M16 3a1 1 0 0 1 1 1v5.6l3.2 3.2a1 1 0 0 1-.7 1.7H13v6.5a1 1 0 0 1-2 0v-6.5H4.5a1 1 0 0 1-.7-1.7L7 9.6V4a1 1 0 0 1 1-1h8Z"/></svg>';
+
+function renderNotes(){
+  var q = $("#noteSearch").value.trim().toLowerCase();
+  var shown = notes.filter(function(n){
+    if (noteFilter === "pinned" && !n.pinned) return false;
+    if (q && (n.title + " " + n.body).toLowerCase().indexOf(q) === -1) return false;
+    return true;
+  }).sort(function(a,b){ return (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0); });
+  $("#notesGrid").innerHTML = shown.length ? shown.map(function(n){
+    return '<div class="note-card" role="button" tabindex="0" data-note="' + n.id + '" style="background:' + n.color + '" aria-label="Open note ' + esc(n.title) + '">' +
+      '<button class="pin-btn' + (n.pinned ? " pinned" : "") + '" data-pin="' + n.id + '" aria-label="' + (n.pinned ? "Unpin" : "Pin") + ' note">' + PIN_SVG + '</button>' +
+      '<h5>' + esc(n.title) + '</h5><p>' + esc(n.body) + '</p>' +
+      '<div class="n-date">' + esc(n.date) + '</div></div>';
+  }).join("") : '<div class="empty" style="grid-column:1/-1">No notes found.<br>Tap + to create one.</div>';
+
+  $$("#notesGrid [data-note]").forEach(function(card){
+    card.addEventListener("click", function(){ openEditor(+card.getAttribute("data-note")); });
+    card.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openEditor(+card.getAttribute("data-note")); }
+    });
+  });
+  $$("#notesGrid [data-pin]").forEach(function(b){
+    b.addEventListener("click", function(e){
+      e.stopPropagation();
+      var n = notes.filter(function(x){ return x.id === +b.getAttribute("data-pin"); })[0];
+      if (n){ n.pinned = !n.pinned; renderNotes(); }
+    });
+  });
+}
+$("#noteSearch").addEventListener("input", renderNotes);
+$$(".m-chips button").forEach(function(b){
+  b.addEventListener("click", function(){
+    noteFilter = b.getAttribute("data-note-filter");
+    $$(".m-chips button").forEach(function(x){ x.classList.toggle("active", x === b); });
+    renderNotes();
+  });
+});
+function renderSwatches(){
+  var row = $("#colorRow");
+  row.innerHTML = "<span>Color</span>" + NOTE_COLORS.map(function(c){
+    return '<button type="button" class="swatch' + (c === editorColor ? " sel" : "") +
+      '" data-color="' + c + '" style="background:' + c + '" aria-label="Note color ' + c + '"></button>';
+  }).join("");
+  $$("#colorRow .swatch").forEach(function(s){
+    s.addEventListener("click", function(){ editorColor = s.getAttribute("data-color"); renderSwatches(); });
+  });
+}
+function openEditor(id){
+  editingId = id;
+  var n = id ? notes.filter(function(x){ return x.id === id; })[0] : null;
+  $("#editorLabel").textContent = n ? "Edit note" : "New note";
+  $("#editorTitle").value = n ? n.title : "";
+  $("#editorBody").value = n ? n.body : "";
+  editorColor = n ? n.color : NOTE_COLORS[Math.floor(Math.random() * NOTE_COLORS.length)];
+  editorPinned = n ? n.pinned : false;
+  $("#editorPin").style.background = editorPinned ? "#c9bfff" : "";
+  $("#editorPin").style.color = editorPinned ? "#2a1e6e" : "";
+  $("#editorDelete").style.display = n ? "" : "none";
+  renderSwatches();
+  $("#editor").classList.add("show");
+  if (!n) setTimeout(function(){ $("#editorTitle").focus(); }, 120);
+}
+function closeEditor(){ $("#editor").classList.remove("show"); editingId = null; }
+$("#fab").addEventListener("click", function(){ openEditor(null); });
+$("#editorBack").addEventListener("click", closeEditor);
+$("#editorPin").addEventListener("click", function(){
+  editorPinned = !editorPinned;
+  this.style.background = editorPinned ? "#c9bfff" : "";
+  this.style.color = editorPinned ? "#2a1e6e" : "";
+});
+$("#editorSave").addEventListener("click", function(){
+  var title = $("#editorTitle").value.trim() || "Untitled note";
+  var body = $("#editorBody").value.trim();
+  if (editingId){
+    var n = notes.filter(function(x){ return x.id === editingId; })[0];
+    if (n){ n.title = title; n.body = body; n.color = editorColor; n.pinned = editorPinned; n.date = "Edited just now"; }
+  } else {
+    notes.unshift({id: nextNoteId++, title: title, body: body, color: editorColor, pinned: editorPinned, date: "Just now"});
+  }
+  closeEditor(); renderNotes();
+});
+$("#editorDelete").addEventListener("click", function(){
+  notes = notes.filter(function(x){ return x.id !== editingId; });
+  closeEditor(); renderNotes();
+});
+renderNotes();
+
+/* ================= DSA ================= */
+var TOPICS = [
+  {name:"All topics", icon:"∑", color:"#2dd4bf"},
+  {name:"Arrays", icon:"[]", color:"#38bdf8"},
+  {name:"Strings", icon:"Aa", color:"#f5b544"},
+  {name:"Linked List", icon:"→", color:"#8b7cf6"},
+  {name:"Trees", icon:"⑂", color:"#34d399"},
+  {name:"DP", icon:"ƒx", color:"#fb7185"}
+];
+var PROBLEMS = [
+{title:"Two Sum", topic:"Arrays", diff:"Easy", pattern:"HashMap pattern", file:"arrays/TwoSum.java", time:"O(n)", space:"O(n)",
+ approach:"Store each value and its index in a HashMap as you scan. For every number, check whether its complement (target − num) was already seen — if yes, you have the pair. One pass, no nested loops.",
+ code:"public int[] twoSum(int[] nums, int target) {\n    Map<Integer, Integer> seen = new HashMap<>();\n    for (int i = 0; i < nums.length; i++) {\n        int complement = target - nums[i];\n        if (seen.containsKey(complement)) {\n            return new int[] { seen.get(complement), i };\n        }\n        seen.put(nums[i], i);\n    }\n    return new int[] {};\n}"},
+{title:"Maximum Subarray (Kadane)", topic:"Arrays", diff:"Medium", pattern:"Kadane's algorithm", file:"arrays/MaxSubarray.java", time:"O(n)", space:"O(1)",
+ approach:"Track the best subarray ending at the current index. Either extend the previous subarray or restart from here — whichever is larger. The answer is the maximum seen along the way.",
+ code:"public int maxSubArray(int[] nums) {\n    int current = nums[0];\n    int best = nums[0];\n    for (int i = 1; i < nums.length; i++) {\n        current = Math.max(nums[i], current + nums[i]);\n        best = Math.max(best, current);\n    }\n    return best;\n}"},
+{title:"Move Zeroes", topic:"Arrays", diff:"Easy", pattern:"Two pointers", file:"arrays/MoveZeroes.java", time:"O(n)", space:"O(1)",
+ approach:"One pointer writes non-zero values to the front in order; afterwards fill the remaining tail with zeroes. Relative order of non-zero elements is preserved, in place.",
+ code:"public void moveZeroes(int[] nums) {\n    int write = 0;\n    for (int read = 0; read < nums.length; read++) {\n        if (nums[read] != 0) {\n            nums[write++] = nums[read];\n        }\n    }\n    while (write < nums.length) {\n        nums[write++] = 0;\n    }\n}"},
+{title:"Valid Anagram", topic:"Strings", diff:"Easy", pattern:"Frequency counting", file:"strings/ValidAnagram.java", time:"O(n)", space:"O(1)",
+ approach:"Count letter frequencies of the first string in a 26-slot array, subtract for the second. If every count returns to zero, the strings are anagrams.",
+ code:"public boolean isAnagram(String s, String t) {\n    if (s.length() != t.length()) return false;\n    int[] count = new int[26];\n    for (int i = 0; i < s.length(); i++) {\n        count[s.charAt(i) - 'a']++;\n        count[t.charAt(i) - 'a']--;\n    }\n    for (int c : count) {\n        if (c != 0) return false;\n    }\n    return true;\n}"},
+{title:"Reverse Words in a String", topic:"Strings", diff:"Medium", pattern:"Split & reverse", file:"strings/ReverseWords.java", time:"O(n)", space:"O(n)",
+ approach:"Trim and split on runs of whitespace to get clean words, then join them back in reverse order with single spaces.",
+ code:"public String reverseWords(String s) {\n    String[] words = s.trim().split(\"\\\\s+\");\n    StringBuilder sb = new StringBuilder();\n    for (int i = words.length - 1; i >= 0; i--) {\n        sb.append(words[i]);\n        if (i > 0) sb.append(\" \");\n    }\n    return sb.toString();\n}"},
+{title:"Reverse Linked List", topic:"Linked List", diff:"Easy", pattern:"Iterative pointer flip", file:"linkedlist/ReverseList.java", time:"O(n)", space:"O(1)",
+ approach:"Walk the list once, flipping each node's next pointer to the previous node. Keep prev, curr and next so nothing is lost during the flip.",
+ code:"public ListNode reverseList(ListNode head) {\n    ListNode prev = null;\n    ListNode curr = head;\n    while (curr != null) {\n        ListNode next = curr.next;\n        curr.next = prev;\n        prev = curr;\n        curr = next;\n    }\n    return prev;\n}"},
+{title:"Linked List Cycle", topic:"Linked List", diff:"Easy", pattern:"Floyd's tortoise & hare", file:"linkedlist/HasCycle.java", time:"O(n)", space:"O(1)",
+ approach:"Move one pointer one step and another two steps at a time. If there is a cycle, the fast pointer eventually laps the slow one; if it reaches null, there is none.",
+ code:"public boolean hasCycle(ListNode head) {\n    ListNode slow = head;\n    ListNode fast = head;\n    while (fast != null && fast.next != null) {\n        slow = slow.next;\n        fast = fast.next.next;\n        if (slow == fast) return true;\n    }\n    return false;\n}"},
+{title:"Maximum Depth of Binary Tree", topic:"Trees", diff:"Easy", pattern:"DFS recursion", file:"trees/MaxDepth.java", time:"O(n)", space:"O(h)",
+ approach:"The depth of a tree is 1 plus the deeper of its two subtrees. Base case: an empty tree has depth 0. Recursion does the rest.",
+ code:"public int maxDepth(TreeNode root) {\n    if (root == null) return 0;\n    int left = maxDepth(root.left);\n    int right = maxDepth(root.right);\n    return 1 + Math.max(left, right);\n}"},
+{title:"Binary Tree Inorder Traversal", topic:"Trees", diff:"Easy", pattern:"DFS — left, root, right", file:"trees/InorderTraversal.java", time:"O(n)", space:"O(n)",
+ approach:"Visit the left subtree, then the node, then the right subtree. On a binary search tree this yields values in sorted order.",
+ code:"public List<Integer> inorderTraversal(TreeNode root) {\n    List<Integer> result = new ArrayList<>();\n    inorder(root, result);\n    return result;\n}\n\nprivate void inorder(TreeNode node, List<Integer> out) {\n    if (node == null) return;\n    inorder(node.left, out);\n    out.add(node.val);\n    inorder(node.right, out);\n}"},
+{title:"Climbing Stairs", topic:"DP", diff:"Easy", pattern:"1D dynamic programming", file:"dp/ClimbingStairs.java", time:"O(n)", space:"O(1)",
+ approach:"Ways to reach step n = ways to reach n−1 plus ways to reach n−2 (Fibonacci). Keep only the last two values instead of a full table.",
+ code:"public int climbStairs(int n) {\n    if (n <= 2) return n;\n    int prev2 = 1; // ways to step 1\n    int prev1 = 2; // ways to step 2\n    for (int i = 3; i <= n; i++) {\n        int curr = prev1 + prev2;\n        prev2 = prev1;\n        prev1 = curr;\n    }\n    return prev1;\n}"},
+{title:"House Robber", topic:"DP", diff:"Medium", pattern:"1D dynamic programming", file:"dp/HouseRobber.java", time:"O(n)", space:"O(1)",
+ approach:"At each house choose: rob it (its value + best up to two houses ago) or skip it (best up to the previous house). Track the running optimum with two variables.",
+ code:"public int rob(int[] nums) {\n    int prev2 = 0; // best up to i - 2\n    int prev1 = 0; // best up to i - 1\n    for (int money : nums) {\n        int curr = Math.max(prev1, prev2 + money);\n        prev2 = prev1;\n        prev1 = curr;\n    }\n    return prev1;\n}"}
+];
+var activeTopic = "All topics", activeProblem = PROBLEMS[0];
+
+function highlight(line){
+  var s = esc(line);
+  return s.replace(/(\/\/.*$)|("(?:[^"]*)")|('(?:[^']*)')|\b(public|private|static|void|int|boolean|char|new|return|if|else|for|while|class|null|true|false)\b|\b(Map|HashMap|List|ArrayList|String|StringBuilder|ListNode|TreeNode|Integer|Math)\b|\b(\d+)\b/g,
+    function(m, comment, str, chr, kw, ty, num){
+      if (comment) return '<span class="cm">' + comment + '</span>';
+      if (str || chr) return '<span class="str">' + (str || chr) + '</span>';
+      if (kw) return '<span class="kw">' + kw + '</span>';
+      if (ty) return '<span class="ty">' + ty + '</span>';
+      if (num) return '<span class="num">' + num + '</span>';
+      return m;
+    });
+}
+function renderTopics(){
+  $("#topicList").innerHTML = TOPICS.map(function(t){
+    var count = t.name === "All topics" ? PROBLEMS.length
+      : PROBLEMS.filter(function(p){ return p.topic === t.name; }).length;
+    return '<button class="topic-btn' + (t.name === activeTopic ? " active" : "") + '" data-topic="' + esc(t.name) + '">' +
+      '<span class="t-ic" style="background:' + t.color + '22;color:' + t.color + '">' + t.icon + '</span>' +
+      esc(t.name) + '<span class="cnt">' + count + '</span></button>';
+  }).join("");
+  $$("#topicList [data-topic]").forEach(function(b){
+    b.addEventListener("click", function(){
+      activeTopic = b.getAttribute("data-topic");
+      var first = PROBLEMS.filter(function(p){ return activeTopic === "All topics" || p.topic === activeTopic; })[0];
+      if (first) activeProblem = first;
+      renderTopics(); renderProblems(); renderProblem();
+    });
+  });
+}
+function renderProblems(){
+  var list = PROBLEMS.filter(function(p){ return activeTopic === "All topics" || p.topic === activeTopic; });
+  $("#probList").innerHTML = list.map(function(p){
+    return '<button class="prob-btn' + (p === activeProblem ? " active" : "") + '" data-prob="' + esc(p.title) + '">' +
+      '<span class="check">✓</span>' + esc(p.title) +
+      '<span class="diff ' + p.diff.toLowerCase() + '">' + p.diff + '</span></button>';
+  }).join("");
+  $$("#probList [data-prob]").forEach(function(b){
+    b.addEventListener("click", function(){
+      activeProblem = PROBLEMS.filter(function(p){ return p.title === b.getAttribute("data-prob"); })[0];
+      renderProblems(); renderProblem();
+    });
+  });
+}
+function renderProblem(){
+  var p = activeProblem;
+  $("#probTitle").textContent = p.title;
+  $("#probMeta").textContent = p.topic + " · " + p.pattern;
+  $("#probBadges").innerHTML =
+    '<span class="badge ' + (p.diff === "Easy" ? "" : "a") + '">' + p.diff + '</span>' +
+    '<span class="badge">Time ' + p.time + '</span>' +
+    '<span class="badge v">Space ' + p.space + '</span>';
+  $("#codeFile").textContent = p.file;
+  $("#probApproach").textContent = p.approach;
+  $("#codeBlock").innerHTML = p.code.split("\n").map(function(line, i){
+    return '<div class="code-line"><span class="ln">' + (i + 1) + '</span><code>' + (highlight(line) || " ") + '</code></div>';
+  }).join("");
+  var btn = $("#copyCode"); btn.textContent = "Copy code";
+}
+$("#copyCode").addEventListener("click", function(){
+  var btn = this;
+  function done(){ btn.textContent = "Copied ✓"; setTimeout(function(){ btn.textContent = "Copy code"; }, 1600); }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(activeProblem.code).then(done, done);
+  } else done();
+});
+renderTopics(); renderProblems(); renderProblem();
+
+/* ---------- visualizer ---------- */
+var VIZ = {
+  twosum: {
+    arr: [2, 7, 11, 15],
+    steps: [
+      {cur:-1, range:[], hit:[], info:"Find two numbers that add up to target = 9. Brute force checks every pair — O(n²). The HashMap way does it in one pass.", vars:[["target","9"],["map","{ }"]]},
+      {cur:0, range:[], hit:[], info:"i = 0 → nums[0] = 2. Complement needed: 9 − 2 = 7. Is 7 in the map? No — store 2 → index 0 and move on.", vars:[["i","0"],["complement","7"],["map","{ 2 → 0 }"]]},
+      {cur:1, range:[], hit:[0,1], info:"i = 1 → nums[1] = 7. Complement: 9 − 7 = 2. Yes — 2 is in the map at index 0. Pair found: return [0, 1].", vars:[["i","1"],["complement","2"],["answer","[0, 1] ✓"]]},
+      {cur:-1, range:[], hit:[0,1], info:"Done in a single pass — O(n) time, O(n) space. We never even look at 11 and 15.", vars:[["time","O(n)"],["space","O(n)"]]}
+    ]
+  },
+  kadane: {
+    arr: [-2, 1, -3, 4, -1, 2, 1, -5, 4],
+    steps: [
+      {cur:-1, range:[], hit:[], info:"Find the contiguous subarray with the largest sum. Kadane's idea: at each index, either extend the current subarray or restart here.", vars:[["current","—"],["best","—"]]},
+      {cur:0, range:[0,0], hit:[], info:"Start: current = best = −2.", vars:[["current","−2"],["best","−2"]]},
+      {cur:1, range:[1,1], hit:[], info:"1 is better alone than −2 + 1 = −1, so restart: current = 1. New best = 1.", vars:[["current","1"],["best","1"]]},
+      {cur:2, range:[1,2], hit:[], info:"Extend: 1 + (−3) = −2. Best stays 1.", vars:[["current","−2"],["best","1"]]},
+      {cur:3, range:[3,3], hit:[], info:"4 alone beats −2 + 4 = 2, so restart: current = 4. New best = 4.", vars:[["current","4"],["best","4"]]},
+      {cur:4, range:[3,4], hit:[], info:"Extend: 4 + (−1) = 3. Still worth carrying — a dip, not a dead end.", vars:[["current","3"],["best","4"]]},
+      {cur:5, range:[3,5], hit:[], info:"Extend: 3 + 2 = 5. New best = 5.", vars:[["current","5"],["best","5"]]},
+      {cur:6, range:[3,6], hit:[3,4,5,6], info:"Extend: 5 + 1 = 6. New best = 6 — subarray [4, −1, 2, 1].", vars:[["current","6"],["best","6"]]},
+      {cur:7, range:[3,7], hit:[], info:"Extend: 6 + (−5) = 1. Best stays 6.", vars:[["current","1"],["best","6"]]},
+      {cur:8, range:[3,8], hit:[3,4,5,6], info:"Extend: 1 + 4 = 5. Final answer: maximum subarray sum = 6, from [4, −1, 2, 1]. O(n) time, O(1) space.", vars:[["current","5"],["best","6 ✓"]]}
+    ]
+  }
+};
+var vizMode = "twosum", vizStep = 0, vizTimer = null;
+function renderViz(){
+  var v = VIZ[vizMode], s = v.steps[vizStep];
+  $("#vizArray").innerHTML = v.arr.map(function(n, i){
+    var cls = "cell";
+    if (s.hit.indexOf(i) !== -1) cls += " hit";
+    else if (i === s.cur) cls += " cur";
+    else if (s.range.length && i >= s.range[0] && i <= s.range[1]) cls += " inrange";
+    return '<div class="' + cls + '">' + n + '<small>[' + i + ']</small></div>';
+  }).join("");
+  $("#vizInfo").textContent = s.info;
+  $("#vizVars").innerHTML = s.vars.map(function(pair){
+    return "<span>" + esc(pair[0]) + " = <b>" + esc(pair[1]) + "</b></span>";
+  }).join("");
+  $("#vizStep").textContent = "Step " + (vizStep + 1) + " of " + v.steps.length;
+  $("#vizPrev").disabled = vizStep === 0;
+  $("#vizNext").disabled = vizStep === v.steps.length - 1;
+  $("#vizPrev").style.opacity = vizStep === 0 ? .45 : 1;
+  $("#vizNext").style.opacity = vizStep === v.steps.length - 1 ? .45 : 1;
+}
+function stopPlay(){
+  if (vizTimer){ clearInterval(vizTimer); vizTimer = null; $("#vizPlay").textContent = "▶ Play"; }
+}
+$$(".viz-tabs button").forEach(function(b){
+  b.addEventListener("click", function(){
+    stopPlay();
+    vizMode = b.getAttribute("data-viz"); vizStep = 0;
+    $$(".viz-tabs button").forEach(function(x){ x.classList.toggle("active", x === b); });
+    renderViz();
+  });
+});
+$("#vizNext").addEventListener("click", function(){
+  stopPlay();
+  if (vizStep < VIZ[vizMode].steps.length - 1){ vizStep++; renderViz(); }
+});
+$("#vizPrev").addEventListener("click", function(){
+  stopPlay();
+  if (vizStep > 0){ vizStep--; renderViz(); }
+});
+$("#vizReset").addEventListener("click", function(){ stopPlay(); vizStep = 0; renderViz(); });
+$("#vizPlay").addEventListener("click", function(){
+  if (vizTimer){ stopPlay(); return; }
+  if (vizStep >= VIZ[vizMode].steps.length - 1) vizStep = 0;
+  this.textContent = "❚❚ Pause";
+  renderViz();
+  vizTimer = setInterval(function(){
+    if (vizStep >= VIZ[vizMode].steps.length - 1){ stopPlay(); return; }
+    vizStep++; renderViz();
+    if (vizStep >= VIZ[vizMode].steps.length - 1) stopPlay();
+  }, 1700);
+});
+renderViz();
+</script>
+</body>
+</html>

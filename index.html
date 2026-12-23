@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tirth Darji — Computer Engineering Student & Developer</title>
+<meta name="description" content="Portfolio of Tirth Darji, Computer Engineering student at Shree Swaminarayan Institute of Technology. Full-stack, web, Android and software development."/>
+<!-- No external dependencies: runs offline, anywhere, no compiler/build step -->
+<style>
+:root{--bg:#0a0f1e;--card:#111827;--line:#1f2937;--text:#e5e7eb;--muted:#9ca3af;--accent:#38bdf8;--accent2:#818cf8}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;background:rgba(10,15,30,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-weight:800;font-size:20px;color:var(--text)}.logo span{color:var(--accent)}
+nav ul{display:flex;gap:26px;list-style:none}nav ul a{color:var(--muted);font-size:15px;font-weight:500}nav ul a:hover{color:var(--text);text-decoration:none}
+.hero{padding:96px 0 72px;background:radial-gradient(700px 380px at 20% 0%,rgba(56,189,248,.14),transparent),radial-gradient(600px 340px at 85% 10%,rgba(129,140,248,.14),transparent)}
+.eyebrow{font-family:ui-monospace,Consolas,monospace;color:var(--accent);font-size:14px;margin-bottom:14px}
+h1{font-size:clamp(38px,6vw,62px);line-height:1.08;font-weight:800;letter-spacing:-.02em}
+h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:19px;max-width:680px;margin:20px 0 32px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 24px;border-radius:10px;font-weight:600;font-size:15px}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#0a0f1e}.btn.primary:hover{text-decoration:none;opacity:.92}
+.btn.ghost{border:1px solid var(--line);color:var(--text)}.btn.ghost:hover{border-color:var(--accent);text-decoration:none}
+section{padding:64px 0}h2{font-size:30px;font-weight:800;margin-bottom:8px}h2 span{color:var(--accent)}
+.lead{color:var(--muted);margin-bottom:32px;max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;transition:.2s}
+.card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.card h3{font-size:17px;margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:13px;font-family:ui-monospace,Consolas,monospace;background:#0a0f1e;border:1px solid var(--line);padding:4px 10px;border-radius:999px;color:var(--muted)}
+.proj p{color:var(--muted);font-size:15px;margin:8px 0 16px}
+.proj .links{font-size:14px;font-weight:600}
+.edu{display:flex;gap:18px;align-items:flex-start}
+.edu .icon{font-size:30px}.edu p{color:var(--muted)}
+.contact{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:48px 24px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px;text-align:center}
+@media(max-width:640px){nav ul{display:none}.hero{padding:64px 0 48px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="#">Tirth<span>.</span>dev</a>
+<ul><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
+
+<header class="hero"><div class="wrap">
+<p class="eyebrow">Hi, my name is</p>
+<h1>Tirth Darji.<br/><span class="grad">I build software for web &amp; mobile.</span></h1>
+<p class="sub">Computer Engineering student at Shree Swaminarayan Institute of Technology, focused on full-stack development, Android apps, and strong computer-science fundamentals — DSA, OOP, DBMS, OS and networks.</p>
+<div class="btns"><a class="btn primary" href="#projects">View Projects</a><a class="btn ghost" href="https://github.com/tirthxoxo" target="_blank" rel="noopener">GitHub ↗</a></div>
+</div></header>
+
+<section id="about"><div class="wrap">
+<h2><span>01.</span> About Me</h2>
+<p class="lead">I'm a computer engineering student who learns by building. My interests span the full stack — clean frontends with React, APIs and databases on the backend, and native Android development with Kotlin. I care about writing code that's readable, structured, and actually ships. Currently sharpening problem-solving through Data Structures &amp; Algorithms and building projects that turn classroom concepts into real products.</p>
+</div></section>
+
+<section id="skills"><div class="wrap">
+<h2><span>02.</span> Skills</h2><p class="lead">Languages, frameworks and tools I work with.</p>
+<div class="grid">
+<div class="card"><h3>💻 Languages</h3><div class="tags"><span class="tag">C</span><span class="tag">C++</span><span class="tag">Java</span><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">Kotlin</span><span class="tag">SQL</span><span class="tag">HTML5</span><span class="tag">CSS3</span></div></div>
+<div class="card"><h3>🌐 Web &amp; Full-Stack</h3><div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">Vite</span><span class="tag">Tailwind CSS</span><span class="tag">REST APIs</span></div></div>
+<div class="card"><h3>📱 Android</h3><div class="tags"><span class="tag">Android Studio</span><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">Firebase</span></div></div>
+<div class="card"><h3>🗄️ Databases</h3><div class="tags"><span class="tag">MongoDB</span><span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">SQLite</span></div></div>
+<div class="card"><h3>🧰 Tools</h3><div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">VS Code</span><span class="tag">Linux</span><span class="tag">Postman</span><span class="tag">Figma</span></div></div>
+<div class="card"><h3>📚 Core CS</h3><div class="tags"><span class="tag">DSA</span><span class="tag">OOP</span><span class="tag">DBMS</span><span class="tag">Operating Systems</span><span class="tag">Computer Networks</span><span class="tag">Software Engineering</span></div></div>
+</div></div></section>
+
+<section id="projects"><div class="wrap">
+<h2><span>03.</span> Projects</h2><p class="lead">Things I've built. More on my GitHub.</p>
+<div class="grid">
+<div class="card proj"><h3>🦇 Batcave Portfolio</h3><p>A Batman-inspired personal portfolio website with a dark, cinematic design — built to explore creative UI with React.</p><div class="tags"><span class="tag">React 19</span><span class="tag">Vite</span><span class="tag">CSS3</span></div><p class="links"><a href="https://github.com/tirthxoxo/BatcavePortfolio" target="_blank" rel="noopener">GitHub ↗</a></p></div>
+<div class="card proj"><h3>👨‍💻 This Portfolio</h3><p>My professional portfolio — fast, responsive, zero-dependency static site showcasing skills, projects and education.</p><div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Responsive</span></div><p class="links"><a href="https://github.com/tirthxoxo" target="_blank" rel="noopener">GitHub ↗</a></p></div>
+<div class="card proj"><h3>💰 Expense Tracker</h3><p>Full-stack expense tracker with JWT auth, per-user transactions and live balance.</p><div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">JWT</span></div><p class="links"><a href="demos/">Live Demo ↗</a> · <a href="https://github.com/tirthxoxo/expense-tracker-fullstack" target="_blank" rel="noopener">GitHub ↗</a></p></div>
+<div class="card proj"><h3>📱 Android Notes App</h3><p>Native Android notes app with search, pin and delete.</p><div class="tags"><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span></div><p class="links"><a href="demos/">Live Demo ↗</a> · <a href="https://github.com/tirthxoxo/android-notes-app" target="_blank" rel="noopener">GitHub ↗</a></p></div>
+<div class="card proj"><h3>🧩 DSA Solutions</h3><p>11 Java solutions organized by topic with complexity analysis.</p><div class="tags"><span class="tag">Java</span><span class="tag">DSA</span></div><p class="links"><a href="demos/">Live Demo ↗</a> · <a href="https://github.com/tirthxoxo/dsa-solutions" target="_blank" rel="noopener">GitHub ↗</a></p></div>
+<div class="card proj"><h3>🚀 Coming Soon</h3><p>Full-stack and Android projects in progress — authentication, databases, REST APIs and deployed live demos.</p><div class="tags"><span class="tag">Node.js</span><span class="tag">MongoDB</span><span class="tag">Kotlin</span></div><p class="links"><a href="https://github.com/tirthxoxo" target="_blank" rel="noopener">Follow on GitHub ↗</a></p></div>
+</div></div></section>
+
+<section id="education"><div class="wrap">
+<h2><span>04.</span> Education</h2><p class="lead"></p>
+<div class="card edu"><div class="icon">🎓</div><div>
+<h3>B.E. — Computer Engineering</h3>
+<p><strong style="color:var(--text)">Shree Swaminarayan Institute of Technology</strong></p>
+<p style="margin-top:14px"><strong style="color:var(--text)">Diploma in Computer Engineering</strong> — R.C. Technical Institute (completed)</p><p>Core coursework: Data Structures &amp; Algorithms, Object-Oriented Programming, Database Management Systems, Operating Systems, Computer Networks, Software Engineering, Compiler Design.</p>
+</div></div></div></section>
+
+<section id="contact"><div class="wrap"><div class="contact">
+<h2>Let's Connect</h2>
+<p class="lead" style="margin:12px auto 28px">Open to internships, collaborations, hackathons and interesting projects. Reach me by email, phone, or GitHub.</p>
+<div class="btns" style="justify-content:center"><a class="btn primary" href="mailto:darjitirth947@gmail.com">darjitirth947@gmail.com</a><a class="btn ghost" href="tel:+919104210825">+91 91042 10825</a><a class="btn ghost" href="https://github.com/tirthxoxo" target="_blank" rel="noopener">GitHub ↗</a></div>
+</div></div></section>
+
+<footer><div class="wrap">© 2026 Tirth Darji · Built with HTML &amp; CSS · Code. Build. Learn. Repeat. 🚀</div></footer>
+</body>
+</html>
