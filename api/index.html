@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>API Explorer — Tirth Darji</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f4f2; --paper:#ffffff; --ink:#111111; --muted:#6b6b66; --line:#111111; --hair:#d9d9d4;
+  --red:#e30613; --blue:#0038a8; --fill:#111111; --chip:#eeeeea;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#101010; --paper:#171717; --ink:#f2f2ee; --muted:#9a9a93; --line:#f2f2ee; --hair:#333330; --red:#ff3b30; --blue:#6f9dff; --fill:#f2f2ee; --chip:#222220; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Libre Franklin",Helvetica,Arial,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.mono{font-family:"IBM Plex Mono",monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 64px}
+
+/* masthead */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-bottom:3px solid var(--line);font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;flex-wrap:wrap}
+.topbar .dot{color:var(--red)}
+.topbar nav{display:flex;gap:20px;flex-wrap:wrap}
+.topbar nav a{text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}
+.topbar nav a:hover{border-color:var(--red)}
+h1{margin:28px 0 0;font-size:clamp(52px,11vw,132px);line-height:.9;font-weight:900;letter-spacing:-.035em;text-transform:uppercase}
+h1 .red{color:var(--red)}
+.lede{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:26px 0 0;padding-top:20px;border-top:1px solid var(--hair)}
+.lede p{margin:0;font-size:17px;line-height:1.55;max-width:52ch}
+.lede .meta{font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.9;text-transform:uppercase;letter-spacing:.04em}
+.lede .meta b{color:var(--red);font-weight:600}
+
+/* tabs */
+.tabs{display:grid;grid-template-columns:1fr 1fr;margin:40px 0 0;border:2px solid var(--line)}
+.tab{appearance:none;background:transparent;border:0;padding:20px;text-align:left;min-height:88px;display:flex;flex-direction:column;gap:4px}
+.tab + .tab{border-left:2px solid var(--line)}
+.tab .no{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em}
+.tab .name{font-size:clamp(22px,4vw,34px);font-weight:800;letter-spacing:-.02em;text-transform:uppercase;line-height:1}
+.tab .sub{font-size:13px;color:var(--muted)}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.tab[aria-selected="true"] .sub{color:var(--bg);opacity:.75}
+.tab[aria-selected="true"] .no{color:var(--red)}
+
+/* panel */
+.panel{display:none;background:var(--paper);border:2px solid var(--line);border-top:0;padding:28px}
+.panel.active{display:block}
+.searchrow{display:flex;gap:0;position:relative}
+.searchrow input{flex:1;min-width:0;height:56px;border:2px solid var(--line);border-right:0;background:transparent;padding:0 16px;font-size:17px;font-weight:600;outline:none;border-radius:0}
+.searchrow input:focus{background:var(--chip)}
+.searchrow button.go{height:56px;padding:0 26px;background:var(--red);color:#fff;border:2px solid var(--red);font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:14px}
+.searchrow button.go:active{transform:translateY(1px)}
+.suggest{position:absolute;left:0;right:0;top:58px;background:var(--paper);border:2px solid var(--line);z-index:20;display:none}
+.suggest.open{display:block}
+.suggest button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--hair);padding:14px 16px;min-height:48px;font-size:15px}
+.suggest button:last-child{border-bottom:0}
+.suggest button:hover{background:var(--chip)}
+.suggest .where{color:var(--muted);font-size:13px;text-align:right}
+.history{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.history .hlabel{font-family:"IBM Plex Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;min-height:36px;font-size:13px;font-weight:600}
+.chip:hover{background:var(--ink);color:var(--bg)}
+.endpoint{margin-top:16px;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);word-break:break-all;line-height:1.6}
+.endpoint b{color:var(--red);font-weight:600}
+
+.status{display:none;margin-top:24px;border:2px solid var(--line);padding:22px;font-size:15px;line-height:1.55}
+.status.show{display:block}
+.status.error{border-color:var(--red)}
+.status .big{font-size:22px;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:6px}
+.loader{display:flex;align-items:center;gap:14px}
+.bar{flex:1;height:6px;background:var(--chip);overflow:hidden}
+.bar i{display:block;height:100%;width:38%;background:var(--red);animation:slide 1s ease-in-out infinite alternate}
+@keyframes slide{from{transform:translateX(-60%)}to{transform:translateX(230%)}}
+@media (prefers-reduced-motion:reduce){.bar i{animation:none}}
+
+/* weather */
+.wx-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-top:32px;padding-top:24px;border-top:3px solid var(--line)}
+.wx-place{font-size:clamp(30px,5vw,48px);font-weight:900;letter-spacing:-.03em;line-height:1;text-transform:uppercase}
+.wx-where{color:var(--muted);margin-top:8px;font-size:15px}
+.wx-time{font-family:"IBM Plex Mono",monospace;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:right;line-height:1.8}
+.live{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:7px;vertical-align:1px}
+.wx-main{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center;margin-top:8px}
+.wx-temp{font-size:clamp(110px,24vw,220px);font-weight:900;letter-spacing:-.05em;line-height:.95}
+.wx-temp sup{font-size:.32em;font-weight:700;letter-spacing:0;vertical-align:super}
+.wx-cond{font-size:clamp(22px,4vw,34px);font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
+.wx-feels{color:var(--muted);margin-top:8px;font-size:16px;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--line);margin-top:28px}
+.stat{padding:18px;border-right:1px solid var(--hair)}
+.stat:last-child{border-right:0}
+.stat .k{font-family:"IBM Plex Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.stat .v{font-size:clamp(22px,3.4vw,32px);font-weight:800;margin-top:6px;letter-spacing:-.02em}
+.stat .u{font-size:13px;color:var(--muted);font-weight:600}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:40px 0 14px;border-bottom:2px solid var(--line);padding-bottom:10px;flex-wrap:wrap}
+.sec-head h2{margin:0;font-size:20px;font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+.sec-head span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.chart{width:100%;height:auto;display:block}
+.days{border-top:1px solid var(--hair)}
+.day{display:grid;grid-template-columns:110px 1fr 90px 150px;gap:16px;align-items:center;padding:14px 2px;border-bottom:1px solid var(--hair);font-size:15px}
+.day .dname{font-weight:800;text-transform:uppercase}
+.day .dcond{color:var(--muted)}
+.day .rain{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--blue)}
+.range{display:flex;align-items:center;gap:10px;font-weight:700}
+.range .track{flex:1;height:6px;background:var(--chip);position:relative;border-radius:3px}
+.range .fill{position:absolute;top:0;bottom:0;background:var(--red);border-radius:3px}
+
+/* github */
+.gh-head{display:flex;gap:26px;align-items:flex-start;margin-top:32px;padding-top:24px;border-top:3px solid var(--line);flex-wrap:wrap}
+.gh-head img{width:132px;height:132px;object-fit:cover;border:2px solid var(--line);background:var(--chip)}
+.gh-id{flex:1;min-width:min(320px,100%)}
+.gh-name{font-size:clamp(32px,5.5vw,54px);font-weight:900;letter-spacing:-.03em;line-height:1;text-transform:uppercase;overflow-wrap:anywhere}
+.gh-login{font-family:"IBM Plex Mono",monospace;color:var(--red);font-size:16px;margin-top:8px}
+.gh-bio{margin:14px 0 0;font-size:16px;line-height:1.55;max-width:58ch}
+.gh-facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:14px;color:var(--muted)}
+.gh-facts b{color:var(--ink);font-weight:700}
+.gh-facts a{color:var(--blue);text-decoration:none;font-weight:600;overflow-wrap:anywhere}
+.repos{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--line)}
+.repo{padding:20px;border-bottom:1px solid var(--hair);min-width:0}
+.repo:nth-child(odd){border-right:1px solid var(--hair)}
+.repo a.rname{font-size:18px;font-weight:800;text-decoration:none;overflow-wrap:anywhere}
+.repo a.rname:hover{color:var(--red)}
+.repo p{margin:8px 0 14px;color:var(--muted);font-size:14px;line-height:1.5}
+.repo .rmeta{display:flex;flex-wrap:wrap;gap:16px;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
+.repo .rmeta b{color:var(--ink)}
+.langdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.langrow{display:grid;grid-template-columns:150px 1fr 56px;gap:16px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--hair);font-size:15px}
+.langrow .lname{font-weight:700;overflow-wrap:anywhere}
+.langrow .ltrack{height:14px;background:var(--chip)}
+.langrow .lfill{height:100%;background:var(--ink)}
+.langrow:first-of-type .lfill{background:var(--red)}
+.langrow .lpct{font-family:"IBM Plex Mono",monospace;font-size:13px;text-align:right}
+.empty{padding:26px 2px;color:var(--muted);font-size:15px;line-height:1.55}
+
+footer{margin-top:56px;border-top:3px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer .fbig{font-size:clamp(24px,4vw,38px);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1.05}
+footer .fbig .red{color:var(--red)}
+footer nav{display:flex;flex-direction:column;gap:6px;font-family:"IBM Plex Mono",monospace;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+footer nav a{text-decoration:none;padding:7px 0;border-bottom:1px solid var(--hair)}
+footer nav a:hover{color:var(--red)}
+.fine{margin-top:28px;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);line-height:1.8;text-transform:uppercase;letter-spacing:.04em}
+
+@media (max-width:760px){
+  .lede{grid-template-columns:1fr}
+  .panel{padding:20px 16px}
+  .tab{padding:16px 14px;min-height:80px}
+  .wx-main{grid-template-columns:1fr;gap:6px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat{border-bottom:1px solid var(--hair)}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(3),.stat:nth-child(4){border-bottom:0}
+  .day{grid-template-columns:86px 1fr;row-gap:6px}
+  .day .rain{grid-column:2}
+  .day .range{grid-column:1 / -1}
+  .repos{grid-template-columns:1fr}
+  .repo:nth-child(odd){border-right:0}
+  .langrow{grid-template-columns:104px 1fr 48px;gap:10px}
+  .gh-head img{width:96px;height:96px}
+  .searchrow button.go{padding:0 16px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div>Tirth Darji <span class="dot">●</span> Tier 2 — Project 05</div>
+    <nav>
+      <a href="https://tirthxoxo.github.io/" target="_blank" rel="noopener">Portfolio ↗</a>
+      <a href="https://github.com/tirthxoxo" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+
+  <h1>API<br>Explorer<span class="red">.</span></h1>
+
+  <div class="lede">
+    <p>Two live public APIs, no key, no sign-up. Search any city for its weather right now and the week ahead — or look up any GitHub profile and read it like a report card.</p>
+    <div class="meta">
+      Source 01 — <b>Open-Meteo</b> · geocoding + forecast<br>
+      Source 02 — <b>GitHub REST</b> · users + repositories<br>
+      Auth — none · Cost — ₹0
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Choose an API">
+    <button class="tab" role="tab" id="tab-weather" aria-selected="true" aria-controls="panel-weather">
+      <span class="no">01 / OPEN-METEO</span>
+      <span class="name">Weather</span>
+      <span class="sub">Any city on Earth, live</span>
+    </button>
+    <button class="tab" role="tab" id="tab-github" aria-selected="false" aria-controls="panel-github">
+      <span class="no">02 / GITHUB REST</span>
+      <span class="name">GitHub</span>
+      <span class="sub">Any developer, profiled</span>
+    </button>
+  </div>
+
+  <!-- WEATHER -->
+  <section class="panel active" id="panel-weather" role="tabpanel" aria-labelledby="tab-weather">
+    <form class="searchrow" id="wx-form" autocomplete="off">
+      <input id="wx-input" type="text" placeholder="Search a city — try Tokyo, London, Ahmedabad…" aria-label="City name">
+      <button class="go" type="submit">Search</button>
+      <div class="suggest" id="wx-suggest" role="listbox" aria-label="City suggestions"></div>
+    </form>
+    <div class="history" id="wx-history"></div>
+    <div class="endpoint" id="wx-endpoint"><b>GET</b> geocoding-api.open-meteo.com/v1/search · api.open-meteo.com/v1/forecast</div>
+    <div class="status" id="wx-status" aria-live="polite"></div>
+    <div id="wx-result"></div>
+  </section>
+
+  <!-- GITHUB -->
+  <section class="panel" id="panel-github" role="tabpanel" aria-labelledby="tab-github">
+    <form class="searchrow" id="gh-form" autocomplete="off">
+      <input id="gh-input" type="text" placeholder="GitHub username — try torvalds, gaearon…" aria-label="GitHub username">
+      <button class="go" type="submit">Look up</button>
+    </form>
+    <div class="history" id="gh-history"></div>
+    <div class="endpoint" id="gh-endpoint"><b>GET</b> api.github.com/users/{username} · api.github.com/users/{username}/repos</div>
+    <div class="status" id="gh-status" aria-live="polite"></div>
+    <div id="gh-result"></div>
+  </section>
+
+  <footer>
+    <div class="fbig">Built by<br>Tirth Darji<span class="red">.</span></div>
+    <nav>
+      <a href="https://tirthxoxo.github.io/" target="_blank" rel="noopener">Portfolio — tirthxoxo.github.io ↗</a>
+      <a href="https://github.com/tirthxoxo" target="_blank" rel="noopener">GitHub — @tirthxoxo ↗</a>
+      <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo API ↗</a>
+      <a href="https://docs.github.com/en/rest" target="_blank" rel="noopener">GitHub REST API ↗</a>
+    </nav>
+  </footer>
+  <div class="fine">API Explorer · Tier 2 / Project 05 · Live data fetched in your browser at open · If a request fails, a clearly labelled offline sample is shown instead</div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function fmt(n){ return Number(n||0).toLocaleString("en-IN"); }
+
+/* tabs */
+var tabs=[["tab-weather","panel-weather"],["tab-github","panel-github"]];
+tabs.forEach(function(pair){
+  $(pair[0]).addEventListener("click",function(){
+    tabs.forEach(function(p){
+      $(p[0]).setAttribute("aria-selected", p[0]===pair[0] ? "true":"false");
+      $(p[1]).classList.toggle("active", p[0]===pair[0]);
+    });
+  });
+});
+
+/* history (this session only) */
+function renderHistory(el, items, onPick){
+  if(!items.length){ el.innerHTML=""; return; }
+  el.innerHTML='<span class="hlabel">Recent</span>'+items.map(function(it,i){
+    return '<button type="button" class="chip" data-i="'+i+'">'+esc(it.label)+'</button>';
+  }).join("");
+  Array.prototype.forEach.call(el.querySelectorAll(".chip"),function(btn){
+    btn.addEventListener("click",function(){ onPick(items[Number(btn.getAttribute("data-i"))]); });
+  });
+}
+function pushHistory(items,item){
+  var key=item.label.toLowerCase();
+  for(var i=items.length-1;i>=0;i--){ if(items[i].label.toLowerCase()===key) items.splice(i,1); }
+  items.unshift(item); if(items.length>6) items.length=6;
+}
+function showStatus(el, html, isError){
+  el.className="status show"+(isError?" error":""); el.innerHTML=html;
+}
+function hideStatus(el){ el.className="status"; el.innerHTML=""; }
+function loading(el,label){
+  showStatus(el,'<div class="loader"><div class="big" style="margin:0">'+esc(label)+'</div><div class="bar"><i></i></div></div>',false);
+}
+
+/* ================= WEATHER ================= */
+var WMO={0:"Clear sky",1:"Mainly clear",2:"Partly cloudy",3:"Overcast",45:"Fog",48:"Rime fog",51:"Light drizzle",53:"Drizzle",55:"Dense drizzle",56:"Freezing drizzle",57:"Freezing drizzle",61:"Light rain",63:"Rain",65:"Heavy rain",66:"Freezing rain",67:"Freezing rain",71:"Light snow",73:"Snow",75:"Heavy snow",77:"Snow grains",80:"Light showers",81:"Showers",82:"Violent showers",85:"Snow showers",86:"Snow showers",95:"Thunderstorm",96:"Thunderstorm, hail",99:"Thunderstorm, hail"};
+function cond(code){ return WMO[code]||"Unknown"; }
+var wxHistory=[];
+var wxStatus=$("wx-status"), wxResult=$("wx-result"), wxInput=$("wx-input"), wxSuggest=$("wx-suggest");
+
+function hourChart(times, temps){
+  var w=1040,h=240,padL=44,padR=14,padT=26,padB=34;
+  var min=Math.min.apply(null,temps), max=Math.max.apply(null,temps);
+  if(max-min<2){ max+=1; min-=1; }
+  var iw=w-padL-padR, ih=h-padT-padB;
+  function X(i){ return padL+iw*i/(temps.length-1); }
+  function Y(t){ return padT+ih*(1-(t-min)/(max-min)); }
+  var pts=temps.map(function(t,i){ return X(i).toFixed(1)+","+Y(t).toFixed(1); }).join(" ");
+  var area=padL+","+(padT+ih)+" "+pts+" "+(padL+iw)+","+(padT+ih);
+  var out='<svg class="chart" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Hourly temperature chart, from '+Math.round(min)+' to '+Math.round(max)+' degrees">';
+  [min,(min+max)/2,max].forEach(function(t){
+    out+='<line x1="'+padL+'" x2="'+(padL+iw)+'" y1="'+Y(t)+'" y2="'+Y(t)+'" stroke="var(--hair)" stroke-width="1"/>';
+    out+='<text x="'+(padL-8)+'" y="'+(Y(t)+4)+'" text-anchor="end" font-size="13" fill="var(--muted)" font-family="IBM Plex Mono,monospace">'+Math.round(t)+'°</text>';
+  });
+  out+='<polygon points="'+area+'" fill="var(--red)" opacity="0.10"/>';
+  out+='<polyline points="'+pts+'" fill="none" stroke="var(--red)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+  var maxI=temps.indexOf(Math.max.apply(null,temps)), minI=temps.indexOf(Math.min.apply(null,temps));
+  [maxI,minI].forEach(function(i){
+    out+='<circle cx="'+X(i)+'" cy="'+Y(temps[i])+'" r="5" fill="var(--paper)" stroke="var(--red)" stroke-width="3"/>';
+    out+='<text x="'+X(i)+'" y="'+(Y(temps[i])-12)+'" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">'+Math.round(temps[i])+'°</text>';
+  });
+  for(var i=0;i<times.length;i+=4){
+    var hh=times[i].slice(11,16);
+    out+='<text x="'+X(i)+'" y="'+(h-10)+'" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="IBM Plex Mono,monospace">'+hh+'</text>';
+  }
+  return out+"</svg>";
+}
+
+function renderWeather(place, data, isSample){
+  var cur=data.current, daily=data.daily, hourly=data.hourly;
+  var nowIdx=0;
+  for(var i=0;i<hourly.time.length;i++){ if(hourly.time[i]<=cur.time) nowIdx=i; }
+  var hTimes=hourly.time.slice(nowIdx,nowIdx+24), hTemps=hourly.temperature_2m.slice(nowIdx,nowIdx+24);
+  var weekMin=Math.min.apply(null,daily.temperature_2m_min), weekMax=Math.max.apply(null,daily.temperature_2m_max);
+  var span=Math.max(weekMax-weekMin,1);
+  var daysHtml=daily.time.map(function(d,i){
+    var date=new Date(d+"T12:00:00");
+    var name=i===0?"Today":date.toLocaleDateString("en-GB",{weekday:"short"});
+    var lo=daily.temperature_2m_min[i], hi=daily.temperature_2m_max[i];
+    var left=((lo-weekMin)/span*100).toFixed(1), width=Math.max((hi-lo)/span*100,3).toFixed(1);
+    var rain=daily.precipitation_probability_max?daily.precipitation_probability_max[i]:null;
+    return '<div class="day"><div class="dname">'+name+'</div><div class="dcond">'+esc(cond(daily.weather_code[i]))+'</div>'
+      +'<div class="rain">'+(rain==null?"—":"Rain "+rain+"%")+'</div>'
+      +'<div class="range"><span>'+Math.round(lo)+'°</span><span class="track"><span class="fill" style="left:'+left+'%;width:'+width+'%"></span></span><span>'+Math.round(hi)+'°</span></div></div>';
+  }).join("");
+  var localTime=cur.time.replace("T"," · ");
+  wxResult.innerHTML=
+    '<div class="wx-head"><div><div class="wx-place">'+esc(place.name)+'</div><div class="wx-where">'
+    +esc([place.admin1,place.country].filter(Boolean).join(", "))
+    +' &nbsp;·&nbsp; '+Number(place.latitude).toFixed(2)+'°, '+Number(place.longitude).toFixed(2)+'°</div></div>'
+    +'<div class="wx-time"><span class="live"></span>'+(isSample?"Offline sample":"Live · Open-Meteo")+'<br>'+esc(localTime)+' local</div></div>'
+    +'<div class="wx-main"><div class="wx-temp">'+Math.round(cur.temperature_2m)+'<sup>°C</sup></div>'
+    +'<div><div class="wx-cond">'+esc(cond(cur.weather_code))+'</div>'
+    +'<div class="wx-feels">Feels like '+Math.round(cur.apparent_temperature)+'°C · '
+    +(cur.is_day?"Daytime":"Night")+' in '+esc(place.name)+'.<br>Today: '+Math.round(daily.temperature_2m_min[0])+'° to '+Math.round(daily.temperature_2m_max[0])+'°C.</div></div></div>'
+    +'<div class="stats">'
+    +'<div class="stat"><div class="k">Humidity</div><div class="v">'+Math.round(cur.relative_humidity_2m)+'<span class="u"> %</span></div></div>'
+    +'<div class="stat"><div class="k">Wind</div><div class="v">'+Math.round(cur.wind_speed_10m)+'<span class="u"> km/h</span></div></div>'
+    +'<div class="stat"><div class="k">Sunrise</div><div class="v">'+esc((daily.sunrise[0]||"").slice(11,16))+'</div></div>'
+    +'<div class="stat"><div class="k">Sunset</div><div class="v">'+esc((daily.sunset[0]||"").slice(11,16))+'</div></div>'
+    +'</div>'
+    +'<div class="sec-head"><h2>Next 24 hours</h2><span>Temperature °C</span></div>'
+    +hourChart(hTimes,hTemps)
+    +'<div class="sec-head"><h2>7-day forecast</h2><span>Low — high °C</span></div>'
+    +'<div class="days">'+daysHtml+'</div>';
+}
+
+function wxSample(){
+  var now=new Date(); now.setMinutes(0,0,0);
+  function iso(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")+"T"+String(d.getHours()).padStart(2,"0")+":00"; }
+  var times=[],temps=[];
+  for(var i=-2;i<30;i++){ var d=new Date(now.getTime()+i*3600000); times.push(iso(d)); temps.push(29+6*Math.sin((d.getHours()-9)/24*2*Math.PI)); }
+  var dtimes=[],codes=[1,0,2,1,61,2,0],maxs=[36,37,35,36,32,34,36],mins=[24,24,23,24,23,23,24],rain=[0,0,10,0,60,20,0],sr=[],ss=[];
+  for(var j=0;j<7;j++){ var dd=new Date(now.getTime()+j*86400000); var ds=iso(dd).slice(0,10); dtimes.push(ds); sr.push(ds+"T06:58"); ss.push(ds+"T18:12"); }
+  return { place:{name:"Gandhinagar",admin1:"Gujarat",country:"India",latitude:23.22,longitude:72.65},
+    data:{ current:{time:iso(now),temperature_2m:33,relative_humidity_2m:41,apparent_temperature:35,is_day:1,weather_code:1,wind_speed_10m:11},
+      hourly:{time:times,temperature_2m:temps},
+      daily:{time:dtimes,weather_code:codes,temperature_2m_max:maxs,temperature_2m_min:mins,precipitation_probability_max:rain,sunrise:sr,sunset:ss} } };
+}
+
+function fetchWeather(place){
+  loading(wxStatus,"Fetching weather");
+  $("wx-endpoint").innerHTML='<b>GET</b> api.open-meteo.com/v1/forecast?latitude='+place.latitude+'&amp;longitude='+place.longitude+'&amp;current=…&amp;daily=…&amp;hourly=…';
+  var url="https://api.open-meteo.com/v1/forecast?latitude="+place.latitude+"&longitude="+place.longitude
+    +"&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m"
+    +"&hourly=temperature_2m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=auto";
+  fetch(url).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+  .then(function(data){
+    hideStatus(wxStatus); renderWeather(place,data,false);
+    pushHistory(wxHistory,{label:place.name,place:place});
+    renderHistory($("wx-history"),wxHistory,function(it){ wxInput.value=it.label; fetchWeather(it.place); });
+  })
+  .catch(function(){
+    var s=wxSample();
+    showStatus(wxStatus,'<div class="big">Could not reach Open-Meteo</div>Showing a labelled offline sample for Gandhinagar instead. Check your connection and search again for live data.',true);
+    renderWeather(s.place,s.data,true);
+  });
+}
+
+function geocode(name){
+  loading(wxStatus,"Searching cities");
+  $("wx-endpoint").innerHTML='<b>GET</b> geocoding-api.open-meteo.com/v1/search?name='+esc(encodeURIComponent(name))+'&amp;count=5';
+  return fetch("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(name)+"&count=5&language=en&format=json")
+    .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+    .then(function(j){ return j.results||[]; });
+}
+
+var suggestTimer=null;
+wxInput.addEventListener("input",function(){
+  clearTimeout(suggestTimer);
+  var q=wxInput.value.trim();
+  if(q.length<2){ wxSuggest.className="suggest"; wxSuggest.innerHTML=""; return; }
+  suggestTimer=setTimeout(function(){
+    fetch("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(q)+"&count=5&language=en&format=json")
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      var res=j.results||[];
+      if(!res.length || wxInput.value.trim()!==q){ wxSuggest.className="suggest"; return; }
+      wxSuggest.innerHTML=res.map(function(p,i){
+        return '<button type="button" data-i="'+i+'"><span><b>'+esc(p.name)+'</b></span><span class="where">'+esc([p.admin1,p.country].filter(Boolean).join(", "))+'</span></button>';
+      }).join("");
+      wxSuggest.className="suggest open";
+      Array.prototype.forEach.call(wxSuggest.querySelectorAll("button"),function(btn){
+        btn.addEventListener("click",function(){
+          var p=res[Number(btn.getAttribute("data-i"))];
+          wxInput.value=p.name; wxSuggest.className="suggest"; fetchWeather(p);
+        });
+      });
+    }).catch(function(){ wxSuggest.className="suggest"; });
+  },320);
+});
+document.addEventListener("click",function(e){ if(!wxSuggest.contains(e.target) && e.target!==wxInput) wxSuggest.className="suggest"; });
+
+$("wx-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var q=wxInput.value.trim(); if(!q) return;
+  wxSuggest.className="suggest";
+  geocode(q).then(function(res){
+    if(!res.length){
+      showStatus(wxStatus,'<div class="big">No city found</div>Nothing matched “'+esc(q)+'”. Check the spelling, or try a larger nearby city.',true);
+      return;
+    }
+    fetchWeather(res[0]);
+  }).catch(function(){
+    var s=wxSample();
+    showStatus(wxStatus,'<div class="big">Could not reach Open-Meteo</div>Showing a labelled offline sample for Gandhinagar instead. Check your connection and search again for live data.',true);
+    renderWeather(s.place,s.data,true);
+  });
+});
+
+/* ================= GITHUB ================= */
+var LANG_COLORS={JavaScript:"#f1e05a",TypeScript:"#3178c6",Python:"#3572A5",Java:"#b07219",HTML:"#e34c26",CSS:"#563d7c",Kotlin:"#A97BFF",C:"#555555","C++":"#f34b7d","C#":"#178600",Go:"#00ADD8",Rust:"#dea584",PHP:"#4F5D95",Ruby:"#701516",Swift:"#F05138",Shell:"#89e051",Dart:"#00B4AB",Vue:"#41b883"};
+var ghHistory=[];
+var ghStatus=$("gh-status"), ghResult=$("gh-result"), ghInput=$("gh-input");
+
+function renderGithub(user,repos,isSample){
+  var top=repos.slice().sort(function(a,b){ return b.stargazers_count-a.stargazers_count; }).slice(0,6);
+  var langCount={},langTotal=0;
+  repos.forEach(function(r){ if(r.language){ langCount[r.language]=(langCount[r.language]||0)+1; langTotal++; } });
+  var langs=Object.keys(langCount).map(function(k){ return {name:k,n:langCount[k]}; })
+    .sort(function(a,b){ return b.n-a.n; }).slice(0,6);
+  var joined=user.created_at?new Date(user.created_at).toLocaleDateString("en-GB",{month:"short",year:"numeric"}):"—";
+  var totalStars=repos.reduce(function(s,r){ return s+(r.stargazers_count||0); },0);
+
+  var facts="";
+  if(user.location) facts+='<span>Location <b>'+esc(user.location)+'</b></span>';
+  if(user.company) facts+='<span>Company <b>'+esc(user.company)+'</b></span>';
+  facts+='<span>Joined <b>'+esc(joined)+'</b></span>';
+  if(user.blog) facts+='<a href="'+esc(/^https?:\/\//.test(user.blog)?user.blog:"https://"+user.blog)+'" target="_blank" rel="noopener">'+esc(user.blog)+' ↗</a>';
+  facts+='<a href="'+esc(user.html_url)+'" target="_blank" rel="noopener">github.com/'+esc(user.login)+' ↗</a>';
+
+  var reposHtml=top.length? '<div class="repos">'+top.map(function(r){
+      var updated=new Date(r.updated_at).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+      return '<div class="repo"><a class="rname" href="'+esc(r.html_url)+'" target="_blank" rel="noopener">'+esc(r.name)+'</a>'
+        +'<p>'+esc(r.description||"No description provided.")+'</p>'
+        +'<div class="rmeta">'
+        +(r.language?'<span><span class="langdot" style="background:'+(LANG_COLORS[r.language]||"#999")+'"></span>'+esc(r.language)+'</span>':"")
+        +'<span>Stars <b>'+fmt(r.stargazers_count)+'</b></span><span>Forks <b>'+fmt(r.forks_count)+'</b></span>'
+        +'<span>Updated <b>'+esc(updated)+'</b></span></div></div>';
+    }).join("")+'</div>'
+    : '<div class="empty">This account has no public repositories yet.</div>';
+
+  var langsHtml=langs.length? langs.map(function(l){
+      var pct=Math.round(l.n/langTotal*100);
+      return '<div class="langrow"><div class="lname"><span class="langdot" style="background:'+(LANG_COLORS[l.name]||"#999")+'"></span>'+esc(l.name)+'</div>'
+        +'<div class="ltrack"><div class="lfill" style="width:'+pct+'%"></div></div><div class="lpct">'+pct+'%</div></div>';
+    }).join("")
+    : '<div class="empty">No language data — no public repositories with a detected language.</div>';
+
+  ghResult.innerHTML=
+    '<div class="gh-head"><img src="'+esc(user.avatar_url)+'" alt="GitHub avatar of '+esc(user.login)+'" width="132" height="132">'
+    +'<div class="gh-id"><div class="gh-name">'+esc(user.name||user.login)+'</div>'
+    +'<div class="gh-login">@'+esc(user.login)+(isSample?' · offline sample':"")+'</div>'
+    +(user.bio?'<p class="gh-bio">'+esc(user.bio)+'</p>':"")
+    +'<div class="gh-facts">'+facts+'</div></div></div>'
+    +'<div class="stats">'
+    +'<div class="stat"><div class="k">Repositories</div><div class="v">'+fmt(user.public_repos)+'</div></div>'
+    +'<div class="stat"><div class="k">Followers</div><div class="v">'+fmt(user.followers)+'</div></div>'
+    +'<div class="stat"><div class="k">Following</div><div class="v">'+fmt(user.following)+'</div></div>'
+    +'<div class="stat"><div class="k">Stars earned</div><div class="v">'+fmt(totalStars)+'</div></div>'
+    +'</div>'
+    +'<div class="sec-head"><h2>Top repositories</h2><span>By stars · '+repos.length+' public</span></div>'
+    +reposHtml
+    +'<div class="sec-head"><h2>Languages</h2><span>Share of repositories</span></div>'
+    +langsHtml;
+}
+
+function ghSample(){
+  var now=new Date().toISOString();
+  return { user:{login:"tirthxoxo",name:"Tirth Darji",avatar_url:"https://github.com/tirthxoxo.png",html_url:"https://github.com/tirthxoxo",
+      bio:"Offline sample profile — search again when connected for live GitHub data.",location:"Gandhinagar, Gujarat",company:"",blog:"tirthxoxo.github.io",
+      public_repos:0,followers:0,following:0,created_at:now},
+    repos:[{name:"sample-repository",html_url:"https://github.com/tirthxoxo",description:"Placeholder shown only when api.github.com cannot be reached.",language:"JavaScript",stargazers_count:0,forks_count:0,updated_at:now}] };
+}
+
+function fetchGithub(username){
+  loading(ghStatus,"Fetching profile");
+  $("gh-endpoint").innerHTML='<b>GET</b> api.github.com/users/'+esc(encodeURIComponent(username))+' · /users/'+esc(encodeURIComponent(username))+'/repos?per_page=100';
+  var u="https://api.github.com/users/"+encodeURIComponent(username);
+  fetch(u).then(function(r){
+    if(r.status===404) throw new Error("notfound");
+    if(r.status===403) throw new Error("ratelimit");
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    return r.json();
+  }).then(function(user){
+    return fetch(u+"/repos?per_page=100&sort=updated").then(function(r){ return r.ok?r.json():[]; })
+      .then(function(repos){ return {user:user,repos:Array.isArray(repos)?repos:[]}; });
+  }).then(function(out){
+    hideStatus(ghStatus); renderGithub(out.user,out.repos,false);
+    pushHistory(ghHistory,{label:"@"+out.user.login,username:out.user.login});
+    renderHistory($("gh-history"),ghHistory,function(it){ ghInput.value=it.username; fetchGithub(it.username); });
+  }).catch(function(err){
+    if(err && err.message==="notfound"){
+      showStatus(ghStatus,'<div class="big">User not found</div>No GitHub account named “'+esc(username)+'”. Check the spelling — usernames have no spaces.',true);
+      return;
+    }
+    if(err && err.message==="ratelimit"){
+      showStatus(ghStatus,'<div class="big">Rate limit reached</div>GitHub allows 60 unauthenticated requests per hour per network. Wait a little and try again.',true);
+      return;
+    }
+    var s=ghSample();
+    showStatus(ghStatus,'<div class="big">Could not reach GitHub</div>Showing a labelled offline sample instead. Check your connection and search again for live data.',true);
+    renderGithub(s.user,s.repos,true);
+  });
+}
+
+$("gh-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var q=ghInput.value.trim().replace(/^@/,""); if(!q) return;
+  fetchGithub(q);
+});
+
+/* first load: home city + own profile */
+wxInput.value="Gandhinagar";
+geocode("Gandhinagar").then(function(res){
+  if(res.length) fetchWeather(res[0]);
+  else fetchWeather({name:"Gandhinagar",admin1:"Gujarat",country:"India",latitude:23.2232,longitude:72.6497});
+}).catch(function(){
+  var s=wxSample();
+  showStatus(wxStatus,'<div class="big">Could not reach Open-Meteo</div>Showing a labelled offline sample for Gandhinagar instead. Check your connection and search again for live data.',true);
+  renderWeather(s.place,s.data,true);
+});
+ghInput.value="tirthxoxo";
+fetchGithub("tirthxoxo");
+})();
+</script>
+</body>
+</html>
