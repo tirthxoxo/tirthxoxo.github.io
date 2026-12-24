@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#0b1026" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="author" content="Tirth Darji" />
+<link rel="icon" href="data:," />
+<title>Bhootu Pet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+</style>
+<style>
+  :root{
+    --ink:#eef1ff; --muted:#aab3d9; --pink:#ff8fab; --pink2:#ff5d8f;
+    --gold:#ffd166; --mint:#7bf1c8; --violet:#9d8cff;
+    --glass:rgba(22,28,64,.55); --glass-line:rgba(180,190,255,.22);
+    --pet-size:158px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{margin:0;font-family:"Nunito",system-ui,sans-serif;color:var(--ink);overflow:hidden;background:#0b1026}
+  button{font-family:inherit;cursor:pointer}
+  button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+  /* ---------- night desktop scene ---------- */
+  .scene{position:relative;height:100dvh;min-height:520px;overflow:hidden;
+    background:
+      radial-gradient(900px 520px at 82% -10%, rgba(157,140,255,.35), transparent 60%),
+      radial-gradient(700px 500px at 8% 12%, rgba(64,110,255,.28), transparent 60%),
+      linear-gradient(180deg,#070b22 0%,#101842 46%,#1d2560 72%,#2a2a63 100%);}
+  .star{position:absolute;border-radius:50%;background:#fff;opacity:.8;animation:twinkle var(--d,3s) ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+  .moon{position:absolute;top:6%;right:7%;width:92px;height:92px;border-radius:50%;
+    background:radial-gradient(circle at 38% 34%,#fffbe8,#ffe9a8 58%,#f5cf7a);
+    box-shadow:0 0 42px 14px rgba(255,224,150,.35),0 0 120px 46px rgba(255,224,150,.14)}
+  .moon::before,.moon::after{content:"";position:absolute;border-radius:50%;background:rgba(214,178,96,.45)}
+  .moon::before{width:18px;height:18px;left:22px;top:30px}
+  .moon::after{width:12px;height:12px;left:52px;top:56px}
+  .cloud{position:absolute;width:170px;height:44px;border-radius:999px;background:rgba(190,200,255,.13);filter:blur(2px);animation:drift linear infinite}
+  .cloud::before{content:"";position:absolute;width:74px;height:74px;border-radius:50%;background:inherit;left:28px;top:-36px}
+  .cloud::after{content:"";position:absolute;width:52px;height:52px;border-radius:50%;background:inherit;right:26px;top:-24px}
+  @keyframes drift{from{transform:translateX(-240px)}to{transform:translateX(calc(100vw + 240px))}}
+  .hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:34%;pointer-events:none}
+  .mist{position:absolute;left:-10%;right:-10%;bottom:96px;height:70px;pointer-events:none;
+    background:radial-gradient(50% 100% at 30% 50%,rgba(210,220,255,.16),transparent 70%),
+               radial-gradient(50% 100% at 72% 50%,rgba(210,220,255,.13),transparent 70%);
+    animation:mistMove 14s ease-in-out infinite alternate}
+  @keyframes mistMove{from{transform:translateX(-2.5%)}to{transform:translateX(2.5%)}}
+  .firefly{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe89a;
+    box-shadow:0 0 10px 3px rgba(255,232,154,.75);animation:fly var(--d,9s) ease-in-out infinite alternate}
+  @keyframes fly{from{transform:translate(0,0);opacity:.35}50%{opacity:1}to{transform:translate(var(--x,60px),var(--y,-70px));opacity:.4}}
+
+  /* ---------- top bar ---------- */
+  .topbar{position:absolute;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;gap:10px;
+    padding:calc(12px + env(safe-area-inset-top,0px)) 14px 10px}
+  .status{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;
+    background:var(--glass);border:1px solid var(--glass-line);backdrop-filter:blur(12px);
+    font-family:"Baloo 2",cursive;font-weight:700;font-size:15px}
+  .status .dot{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint)}
+  .status.sleeping .dot{background:var(--violet);box-shadow:0 0 10px var(--violet)}
+  .topbar .spacer{flex:1}
+  .icon-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;color:var(--ink);
+    background:var(--glass);border:1px solid var(--glass-line);backdrop-filter:blur(12px);
+    font-weight:800;font-size:14px;transition:transform .15s,background .15s}
+  .icon-btn:hover{background:rgba(44,54,112,.65);transform:translateY(-1px)}
+  .icon-btn svg{width:17px;height:17px;flex:none}
+
+  /* ---------- desktop icons ---------- */
+  .desk-icons{position:absolute;left:16px;top:92px;z-index:10;display:flex;flex-direction:column;gap:18px}
+  .desk-icon{background:none;border:0;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:5px;
+    font-size:12px;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.6);padding:4px;border-radius:14px;transition:transform .15s}
+  .desk-icon:hover{transform:translateY(-2px) scale(1.05)}
+  .desk-icon .tile{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;
+    border:1px solid rgba(255,255,255,.28);box-shadow:0 8px 20px rgba(0,0,0,.35)}
+  .desk-icon svg{width:26px;height:26px}
+
+  /* ---------- ghost ---------- */
+  #ghostWrap{position:absolute;left:0;top:0;z-index:20;width:var(--pet-size);will-change:transform;
+    touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+  #ghostWrap.dragging{cursor:grabbing}
+  .bubble{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(calc(-50% + var(--bs,0px)),8px) scale(.92);
+    width:max-content;max-width:min(260px,72vw);padding:11px 15px;border-radius:18px;
+    background:#fff;color:#232946;font-weight:800;font-size:15.5px;line-height:1.35;text-align:center;
+    box-shadow:0 14px 34px rgba(3,6,30,.45);opacity:0;pointer-events:none;
+    transition:opacity .22s,transform .22s cubic-bezier(.34,1.56,.64,1)}
+  .bubble.show{opacity:1;transform:translate(calc(-50% + var(--bs,0px)),0) scale(1)}
+  .bubble::after{content:"";position:absolute;left:calc(50% - var(--bs,0px));bottom:-8px;transform:translateX(-50%) rotate(45deg);
+    width:16px;height:16px;background:#fff;border-radius:3px}
+  .ghost-body{position:relative;animation:bob 3.2s ease-in-out infinite;transform-origin:50% 85%}
+  #ghostWrap.sleeping .ghost-body{animation-duration:5.5s}
+  #ghostWrap.booing .ghost-body{animation:booPop .65s cubic-bezier(.34,1.8,.64,1)}
+  #ghostWrap.happy .ghost-body{animation:happyHop .55s cubic-bezier(.34,1.8,.64,1)}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-13px) rotate(1.2deg)}}
+  @keyframes booPop{0%{transform:scale(1)}35%{transform:scale(1.22) rotate(-3deg)}65%{transform:scale(1.12) rotate(3deg)}100%{transform:scale(1)}}
+  @keyframes happyHop{0%{transform:translateY(0) scale(1,1)}40%{transform:translateY(-22px) scale(.96,1.06)}75%{transform:translateY(2px) scale(1.05,.94)}100%{transform:translateY(0) scale(1,1)}}
+  .ghost-svg{width:100%;height:auto;display:block;overflow:visible;
+    filter:drop-shadow(0 0 18px rgba(190,225,255,.85)) drop-shadow(0 14px 22px rgba(10,16,60,.45))}
+  .facing{transition:transform .3s;transform-box:fill-box;transform-origin:center}
+  #ghostWrap.face-left .facing{transform:scaleX(-1)}
+  .arm-r{transform-box:fill-box;transform-origin:6% 50%}
+  #ghostWrap.waving .arm-r{animation:wave .42s ease-in-out 4 alternate}
+  #ghostWrap.booing .arm-r{transform:rotate(-64deg)}
+  #ghostWrap.booing .arm-l{transform:rotate(64deg)}
+  .arm-l{transform-box:fill-box;transform-origin:94% 50%;transition:transform .25s}
+  .arm-r{transition:transform .25s}
+  @keyframes wave{from{transform:rotate(-40deg)}to{transform:rotate(-72deg)}}
+  .eyes{transform-box:fill-box;transform-origin:center;transition:transform .09s}
+  #ghostWrap.blinking .eyes{transform:scaleY(.08)}
+  .eyes-closed,.mouth-o,.mouth-open{display:none}
+  #ghostWrap.sleeping .eyes-open{display:none}
+  #ghostWrap.sleeping .eyes-closed{display:block}
+  #ghostWrap.sleeping .mouth-smile{display:none}
+  #ghostWrap.booing .mouth-smile,#ghostWrap.booing .mouth-open{display:none}
+  #ghostWrap.booing .mouth-o{display:block}
+  #ghostWrap.talking .mouth-smile{display:none}
+  #ghostWrap.talking .mouth-open{display:block;animation:talk .28s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}
+  @keyframes talk{from{transform:scaleY(.55)}to{transform:scaleY(1.15)}}
+  .cheek{transition:opacity .3s}
+  #ghostWrap.happy .cheek,#ghostWrap.booing .cheek{opacity:1}
+  .zzz{position:absolute;top:-6px;right:-4px;font-family:"Baloo 2",cursive;font-weight:800;color:#cdd8ff;
+    opacity:0;pointer-events:none;text-shadow:0 0 12px rgba(157,140,255,.9)}
+  #ghostWrap.sleeping .zzz{animation:zzzFloat 2.6s ease-in-out infinite}
+  .zzz span{display:block;line-height:1}
+  .zzz span:nth-child(1){font-size:15px;margin-left:0}
+  .zzz span:nth-child(2){font-size:21px;margin-left:13px}
+  .zzz span:nth-child(3){font-size:28px;margin-left:28px}
+  @keyframes zzzFloat{0%{opacity:0;transform:translateY(8px)}30%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
+  .name-tag{position:absolute;left:50%;top:calc(100% + 4px);transform:translateX(-50%);
+    padding:3px 13px;border-radius:999px;background:rgba(16,22,56,.62);border:1px solid var(--glass-line);
+    font-family:"Baloo 2",cursive;font-weight:700;font-size:14px;white-space:nowrap;backdrop-filter:blur(8px)}
+  .ghost-shadow{position:absolute;left:50%;top:calc(100% + 34px);transform:translateX(-50%);
+    width:62%;height:16px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(4,6,26,.55),transparent 70%);
+    animation:shadowPulse 3.2s ease-in-out infinite}
+  @keyframes shadowPulse{0%,100%{transform:translateX(-50%) scale(1);opacity:.85}50%{transform:translateX(-50%) scale(.8);opacity:.55}}
+  .fx-layer{position:absolute;inset:0;z-index:25;pointer-events:none;overflow:hidden}
+  .fx{position:absolute;font-weight:800;pointer-events:none;will-change:transform,opacity}
+
+  /* ---------- action chips + dock ---------- */
+  .bottom-ui{position:absolute;left:0;right:0;bottom:0;z-index:30;display:flex;flex-direction:column;align-items:center;gap:11px;
+    padding:10px 12px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:96vw}
+  .chip{display:inline-flex;align-items:center;gap:7px;padding:9px 17px;border-radius:999px;border:1px solid var(--glass-line);
+    background:var(--glass);color:var(--ink);backdrop-filter:blur(14px);
+    font-family:"Baloo 2",cursive;font-weight:700;font-size:15px;transition:transform .15s,background .15s}
+  .chip:hover{transform:translateY(-2px);background:rgba(48,58,122,.7)}
+  .chip:active{transform:scale(.95)}
+  .chip svg{width:16px;height:16px}
+  .chip.primary{background:linear-gradient(135deg,var(--pink),var(--pink2));border-color:rgba(255,255,255,.35);color:#fff;
+    box-shadow:0 8px 22px rgba(255,93,143,.4)}
+  .dock{display:flex;align-items:flex-end;gap:6px;padding:9px 12px;border-radius:24px;
+    background:rgba(20,26,62,.5);border:1px solid var(--glass-line);backdrop-filter:blur(18px);
+    box-shadow:0 18px 40px rgba(2,4,24,.5)}
+  .dock-btn{position:relative;width:50px;height:50px;border:0;border-radius:15px;display:grid;place-items:center;color:#fff;
+    transition:transform .16s cubic-bezier(.34,1.56,.64,1);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px rgba(0,0,0,.3)}
+  .dock-btn:hover{transform:translateY(-9px) scale(1.14)}
+  .dock-btn svg{width:25px;height:25px}
+  .dock-btn::after{content:attr(data-label);position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(-50%) translateY(3px);
+    padding:4px 11px;border-radius:8px;background:rgba(10,14,40,.92);color:#fff;font-size:12px;font-weight:700;white-space:nowrap;
+    opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
+  .dock-btn:hover::after{opacity:1;transform:translateX(-50%) translateY(0)}
+  .dock-sep{width:1px;height:38px;background:rgba(200,210,255,.25);margin:0 3px;align-self:center}
+  .watermark{position:absolute;right:14px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:29;
+    font-size:11.5px;font-weight:700;letter-spacing:.04em;color:rgba(205,214,255,.62);text-shadow:0 1px 5px rgba(0,0,0,.6);pointer-events:none}
+  .hint{position:absolute;left:50%;top:78px;transform:translateX(-50%);z-index:15;white-space:nowrap;
+    padding:7px 16px;border-radius:999px;background:rgba(14,19,50,.5);border:1px solid var(--glass-line);
+    font-size:13px;font-weight:700;color:var(--muted);backdrop-filter:blur(10px);transition:opacity .6s}
+  .hint.gone{opacity:0}
+
+  /* ---------- panels ---------- */
+  .scrim{position:fixed;inset:0;z-index:40;background:rgba(4,6,24,.55);backdrop-filter:blur(3px);
+    opacity:0;pointer-events:none;transition:opacity .25s}
+  .scrim.open{opacity:1;pointer-events:auto}
+  .sheet{position:fixed;z-index:41;top:0;right:0;height:100dvh;width:min(360px,92vw);
+    background:linear-gradient(180deg,#171e4a,#11173c);border-left:1px solid var(--glass-line);
+    transform:translateX(105%);transition:transform .32s cubic-bezier(.32,.9,.3,1);
+    padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    overflow-y:auto;box-shadow:-24px 0 60px rgba(0,0,0,.5)}
+  .sheet.open{transform:translateX(0)}
+  .sheet h2,.modal h2{font-family:"Baloo 2",cursive;font-size:25px;margin:0 0 4px}
+  .sheet .sub,.modal .sub{color:var(--muted);font-size:13.5px;font-weight:600;margin:0 0 20px;line-height:1.45}
+  .field{margin-bottom:19px}
+  .field label{display:block;font-family:"Baloo 2",cursive;font-weight:700;font-size:15px;margin-bottom:7px}
+  .field .val{color:var(--gold)}
+  .field input[type="text"],.field textarea{width:100%;border-radius:13px;border:1px solid var(--glass-line);
+    background:rgba(8,12,36,.65);color:var(--ink);padding:11px 13px;font-family:inherit;font-size:15px;font-weight:600}
+  .field textarea{min-height:96px;resize:vertical;line-height:1.5}
+  .field input[type="range"]{width:100%;accent-color:var(--pink2);height:32px}
+  .field .note{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:5px;line-height:1.45}
+  .toggle-row{display:flex;gap:9px;flex-wrap:wrap}
+  .toggle{padding:9px 16px;border-radius:999px;border:1px solid var(--glass-line);background:rgba(8,12,36,.6);
+    color:var(--muted);font-weight:800;font-size:14px;transition:all .15s}
+  .toggle[aria-pressed="true"]{background:linear-gradient(135deg,var(--violet),#6d5df6);color:#fff;border-color:transparent}
+  .sheet .close-x,.modal .close-x{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));right:16px;width:36px;height:36px;
+    border-radius:50%;border:1px solid var(--glass-line);background:rgba(8,12,36,.6);color:var(--ink);
+    font-size:16px;font-weight:800;display:grid;place-items:center}
+  .sheet-foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--glass-line);
+    font-size:12.5px;color:var(--muted);font-weight:700;text-align:center}
+  .modal{position:fixed;z-index:41;left:50%;top:50%;width:min(520px,93vw);max-height:88dvh;overflow-y:auto;
+    transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;
+    background:linear-gradient(180deg,#1a2152,#12183f);border:1px solid var(--glass-line);border-radius:26px;
+    padding:26px 24px 22px;transition:opacity .25s,transform .25s;box-shadow:0 34px 80px rgba(0,0,0,.6)}
+  .modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+  .modal .close-x{top:16px}
+  .mode-card{background:rgba(8,12,36,.55);border:1px solid var(--glass-line);border-radius:18px;padding:16px 18px;margin-bottom:13px}
+  .mode-card h3{font-family:"Baloo 2",cursive;margin:0 0 8px;font-size:18px;display:flex;align-items:center;gap:9px}
+  .mode-card h3 svg{width:20px;height:20px;color:var(--gold)}
+  .mode-card ol{margin:0;padding-left:20px;color:#d6dcff;font-weight:600;font-size:14.5px;line-height:1.65}
+  .big-btn{display:block;width:100%;padding:14px;border:0;border-radius:16px;margin-top:6px;
+    background:linear-gradient(135deg,var(--pink),var(--pink2));color:#fff;
+    font-family:"Baloo 2",cursive;font-weight:800;font-size:17px;box-shadow:0 10px 26px rgba(255,93,143,.38);transition:transform .15s}
+  .big-btn:hover{transform:translateY(-2px)}
+
+  @media (max-width:640px){
+    :root{--pet-size:126px}
+    .moon{width:64px;height:64px;top:9%}
+    .desk-icons{display:none}
+    .hint{display:none}
+    .icon-btn .lbl{display:none}
+    .icon-btn{padding:9px 12px}
+    .status{font-size:13.5px;padding:7px 12px}
+    .dock-btn{width:43px;height:43px;border-radius:13px}
+    .dock-btn svg{width:22px;height:22px}
+    .chip{padding:8px 14px;font-size:14px}
+    .watermark{display:block;bottom:auto;top:calc(66px + env(safe-area-inset-top,0px));right:auto;left:16px;font-size:10.5px}
+    .bubble{font-size:14.5px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .ghost-body,.cloud,.mist,.star,.firefly,.ghost-shadow{animation:none!important}
+  }
+</style>
+</head>
+<body>
+<main class="scene" id="scene" aria-label="Bhootu, your cute ghost desktop pet">
+  <div class="moon" aria-hidden="true"></div>
+  <div class="cloud" style="top:12%;animation-duration:75s" aria-hidden="true"></div>
+  <div class="cloud" style="top:26%;animation-duration:105s;animation-delay:-40s;transform:scale(.7)" aria-hidden="true"></div>
+  <svg class="hills" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 210 Q 260 90 560 175 T 1120 150 T 1440 205 V420 H0 Z" fill="#141c4d"/>
+    <path d="M0 300 Q 320 205 700 275 T 1440 290 V420 H0 Z" fill="#0d1338"/>
+    <g fill="#0a0f2e">
+      <path d="M120 300 l16-58 16 58 z"/><path d="M150 308 l13-46 13 46 z"/>
+      <path d="M1255 295 l17-62 17 62 z"/><path d="M1292 305 l13-46 13 46 z"/>
+      <path d="M1085 322 l12-42 12 42 z"/><path d="M300 330 l12-42 12 42 z"/>
+    </g>
+  </svg>
+  <div class="mist" aria-hidden="true"></div>
+
+  <div class="topbar">
+    <span class="status" id="statusPill"><span class="dot"></span><span id="statusText">Bhootu is awake</span></span>
+    <span class="spacer"></span>
+    <button class="icon-btn" id="helpBtn" aria-label="Phone and laptop widget guide">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M9 21h6M12 17v4"/></svg>
+      <span class="lbl">Widget guide</span>
+    </button>
+    <button class="icon-btn" id="fsBtn" aria-label="Toggle fullscreen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/></svg>
+      <span class="lbl">Fullscreen</span>
+    </button>
+    <button class="icon-btn" id="settingsBtn" aria-label="Open settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>
+      <span class="lbl">Settings</span>
+    </button>
+  </div>
+
+  <p class="hint" id="hint">Tap Bhootu for hearts · double-tap to chat · drag to move</p>
+
+  <nav class="desk-icons" aria-label="Desktop shortcuts">
+    <button class="desk-icon" data-line="I checked your photos. The moon ones are my favourite.">
+      <span class="tile" style="background:linear-gradient(140deg,#ffb35c,#ff7a59)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="9" cy="10" r="1.8" fill="#fff"/><path d="M4 18l5.5-5 4 3.5L17 13l3 3.2"/></svg>
+      </span>Photos
+    </button>
+    <button class="desk-icon" data-line="Play something soft. Ghosts dance very quietly.">
+      <span class="tile" style="background:linear-gradient(140deg,#ff5d8f,#c44dff)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="16.5" cy="15" r="2.6"/></svg>
+      </span>Music
+    </button>
+    <button class="desk-icon" data-line="Your notes are safe. I guard them all night.">
+      <span class="tile" style="background:linear-gradient(140deg,#ffd166,#f5a623)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h5"/></svg>
+      </span>Notes
+    </button>
+    <button class="desk-icon" data-line="No spooky mail today. Only friendly ghosts.">
+      <span class="tile" style="background:linear-gradient(140deg,#4da3ff,#3563e9)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>
+      </span>Mail
+    </button>
+  </nav>
+
+  <!-- Bhootu -->
+  <div id="ghostWrap" role="button" tabindex="0" aria-label="Bhootu the ghost. Tap for hearts, double tap to chat, drag to move.">
+    <div class="bubble" id="bubble" role="status" aria-live="polite"></div>
+    <div class="zzz" aria-hidden="true"><span>z</span><span>z</span><span>Z</span></div>
+    <div class="ghost-body">
+      <svg class="ghost-svg" viewBox="0 0 200 212" aria-hidden="true">
+        <defs>
+          <radialGradient id="bodyGrad" cx="42%" cy="30%" r="85%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="55%" stop-color="#f2f6ff"/>
+            <stop offset="100%" stop-color="#c9d8ff"/>
+          </radialGradient>
+        </defs>
+        <g class="facing">
+          <g class="arm-l"><ellipse cx="34" cy="118" rx="17" ry="10.5" fill="url(#bodyGrad)" transform="rotate(24 34 118)"/></g>
+          <g class="arm-r"><ellipse cx="166" cy="118" rx="17" ry="10.5" fill="url(#bodyGrad)" transform="rotate(-24 166 118)"/></g>
+          <path d="M100 16 C56 16 36 56 36 104 L36 172 Q47 155 59 172 Q71 189 83 172 Q94 155 106 172 Q118 189 129 172 Q141 155 153 172 Q164 189 164 172 L164 104 C164 56 144 16 100 16 Z" fill="url(#bodyGrad)"/>
+          <path d="M62 52 Q74 30 100 27" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+          <!-- little crescent on the belly -->
+          <path d="M112 142 a13 13 0 1 0 8 22 a10.5 10.5 0 1 1 -8 -22 Z" fill="#c9bfff" opacity=".8"/>
+          <!-- gold star pin -->
+          <path d="M140 34 l3.4 7.4 8.1 1 -5.9 5.6 1.5 8 -7.1-3.9 -7.1 3.9 1.5-8 -5.9-5.6 8.1-1 Z" fill="#ffd166" stroke="#f0a93e" stroke-width="1.4" stroke-linejoin="round"/>
+          <ellipse class="cheek" cx="63" cy="114" rx="12.5" ry="7.5" fill="#ff9eb8" opacity=".75"/>
+          <ellipse class="cheek" cx="137" cy="114" rx="12.5" ry="7.5" fill="#ff9eb8" opacity=".75"/>
+          <g class="eyes">
+            <g class="eyes-open">
+              <ellipse cx="79" cy="96" rx="7.5" ry="11" fill="#232946"/>
+              <ellipse cx="121" cy="96" rx="7.5" ry="11" fill="#232946"/>
+              <circle cx="81.8" cy="91.5" r="2.7" fill="#fff"/>
+              <circle cx="123.8" cy="91.5" r="2.7" fill="#fff"/>
+              <circle cx="76.6" cy="100" r="1.4" fill="#fff" opacity=".8"/>
+              <circle cx="118.6" cy="100" r="1.4" fill="#fff" opacity=".8"/>
+            </g>
+            <g class="eyes-closed" fill="none" stroke="#232946" stroke-width="4" stroke-linecap="round">
+              <path d="M70 97 Q79 104 88 97"/>
+              <path d="M112 97 Q121 104 130 97"/>
+            </g>
+          </g>
+          <path class="mouth-smile" d="M89 116 Q100 126 111 116" fill="none" stroke="#232946" stroke-width="4.4" stroke-linecap="round"/>
+          <ellipse class="mouth-o" cx="100" cy="120" rx="8" ry="10.5" fill="#232946"/>
+          <path class="mouth-open" d="M88 113 Q100 131 112 113 Q100 119 88 113 Z" fill="#8c3a5b"/>
+        </g>
+      </svg>
+    </div>
+    <div class="ghost-shadow" aria-hidden="true"></div>
+    <div class="name-tag" id="nameTag">Bhootu</div>
+  </div>
+
+  <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+
+  <div class="bottom-ui">
+    <div class="actions">
+      <button class="chip primary" id="talkBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/></svg>
+        Talk
+      </button>
+      <button class="chip" id="waveBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 21v-8M7 13a2 2 0 0 1 4 0V6.5a1.8 1.8 0 0 1 3.6 0V13a2 2 0 0 1 4 0v3a7 7 0 0 1-7 7h-.4A6.6 6.6 0 0 1 5 16.4V11a2 2 0 0 1 4 0"/></svg>
+        Wave
+      </button>
+      <button class="chip" id="booBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3a7 7 0 0 1 7 7v9l-2.4-2L14 19l-2-2-2 2-2.6-2L5 19v-9a7 7 0 0 1 7-7Z"/><circle cx="9.5" cy="10.5" r=".6" fill="currentColor"/><circle cx="14.5" cy="10.5" r=".6" fill="currentColor"/></svg>
+        Boo!
+      </button>
+      <button class="chip" id="sleepBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+        <span id="sleepLbl">Sleep</span>
+      </button>
+      <button class="chip" id="heartsBtn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5S3.5 15.4 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 5.8-8.5 10.9-8.5 10.9Z"/></svg>
+        Hearts
+      </button>
+    </div>
+    <div class="dock" role="toolbar" aria-label="Bhootu dock">
+      <button class="dock-btn" data-act="talk" data-label="Chat" style="background:linear-gradient(145deg,#43d68a,#1fae62)" aria-label="Chat with Bhootu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="3"/></svg>
+      </button>
+      <button class="dock-btn" data-act="sparkle" data-label="Sparkles" style="background:linear-gradient(145deg,#ffb35c,#ff7a59)" aria-label="Sparkles">
+        <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4Z"/><path d="M18.5 15.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9Z"/></svg>
+      </button>
+      <button class="dock-btn" data-act="hearts" data-label="Hearts" style="background:linear-gradient(145deg,#ff8fab,#ff4d7e)" aria-label="Hearts">
+        <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 20.5S3.5 15.4 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 5.8-8.5 10.9-8.5 10.9Z"/></svg>
+      </button>
+      <button class="dock-btn" data-act="boo" data-label="Boo!" style="background:linear-gradient(145deg,#9d8cff,#6d5df6)" aria-label="Boo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M12 3a7 7 0 0 1 7 7v9l-2.4-2L14 19l-2-2-2 2-2.6-2L5 19v-9a7 7 0 0 1 7-7Z"/><circle cx="9.5" cy="10.5" r=".7" fill="#fff"/><circle cx="14.5" cy="10.5" r=".7" fill="#fff"/></svg>
+      </button>
+      <button class="dock-btn" data-act="sleep" data-label="Sleep" style="background:linear-gradient(145deg,#4da3ff,#3563e9)" aria-label="Sleep or wake">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+      </button>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <button class="dock-btn" data-act="fullscreen" data-label="Fullscreen" style="background:linear-gradient(145deg,#3ec6c6,#1e8fa3)" aria-label="Fullscreen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/></svg>
+      </button>
+      <button class="dock-btn" data-act="settings" data-label="Settings" style="background:linear-gradient(145deg,#8b95b8,#59638c)" aria-label="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="watermark">Bhootu by Tirth Darji</div>
+</main>
+
+<div class="scrim" id="scrim"></div>
+
+<aside class="sheet" id="settingsSheet" aria-label="Bhootu settings" aria-hidden="true">
+  <button class="close-x" data-close aria-label="Close settings">✕</button>
+  <h2>Make Bhootu yours</h2>
+  <p class="sub">Name your ghost, teach it your own lines, and set how fast and how big it floats.</p>
+
+  <div class="field">
+    <label for="nameInput">Pet name</label>
+    <input type="text" id="nameInput" value="Bhootu" maxlength="18" autocomplete="off">
+  </div>
+
+  <div class="field">
+    <label for="linesInput">Your lines</label>
+    <textarea id="linesInput" placeholder="One line per row, like:&#10;You are doing great today!&#10;Time for a little break."></textarea>
+    <p class="note">Your lines join Bhootu's own lines in the speech bubbles.</p>
+  </div>
+
+  <div class="field">
+    <label for="speedRange">Float speed <span class="val" id="speedVal"></span></label>
+    <input type="range" id="speedRange" min="15" max="140" step="5" value="55">
+  </div>
+
+  <div class="field">
+    <label for="sizeRange">Pet size <span class="val" id="sizeVal"></span></label>
+    <input type="range" id="sizeRange" min="92" max="228" step="4" value="158">
+  </div>
+
+  <div class="field">
+    <label>Behaviour</label>
+    <div class="toggle-row">
+      <button class="toggle" id="autoTalkToggle" aria-pressed="true">Auto chatter</button>
+      <button class="toggle" id="wanderToggle" aria-pressed="true">Wandering</button>
+      <button class="toggle" id="soundToggle" aria-pressed="true">Soft sounds</button>
+    </div>
+  </div>
+
+  <button class="big-btn" id="testLineBtn">Say something</button>
+  <p class="sheet-foot">Bhootu by Tirth Darji</p>
+</aside>
+
+<section class="modal" id="helpModal" aria-label="Phone and laptop widget guide" aria-hidden="true">
+  <button class="close-x" data-close aria-label="Close guide">✕</button>
+  <h2>Bhootu on phone &amp; laptop</h2>
+  <p class="sub">Two easy ways to keep your ghost beside you all day.</p>
+
+  <div class="mode-card">
+    <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>On your phone</h3>
+    <ol>
+      <li>Tap <strong>Fullscreen</strong> below — Bhootu fills the whole screen.</li>
+      <li>For an app feel, open this page in your browser menu and choose <strong>Add to Home screen</strong>.</li>
+      <li>Open Bhootu from your home screen any time, tap for hearts, drag it around.</li>
+    </ol>
+  </div>
+
+  <div class="mode-card">
+    <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="4" y="4.5" width="16" height="11" rx="2"/><path d="M2.5 19.5h19"/></svg>On your laptop, like a widget</h3>
+    <ol>
+      <li>Open Bhootu in a <strong>separate small browser window</strong> and drag its corner to shrink it.</li>
+      <li>Park the window in a screen corner — Bhootu keeps floating and chatting there.</li>
+      <li>Bookmark it or pin the tab so your ghost is one click away.</li>
+    </ol>
+  </div>
+
+  <button class="big-btn" id="helpFsBtn">Go fullscreen now</button>
+  <p class="sheet-foot">Bhootu by Tirth Darji</p>
+</section>
+
+<script>
+(function(){
+  "use strict";
+  var scene=document.getElementById("scene"),
+      wrap=document.getElementById("ghostWrap"),
+      bubble=document.getElementById("bubble"),
+      nameTag=document.getElementById("nameTag"),
+      fxLayer=document.getElementById("fxLayer"),
+      statusPill=document.getElementById("statusPill"),
+      statusText=document.getElementById("statusText"),
+      hint=document.getElementById("hint"),
+      scrim=document.getElementById("scrim"),
+      sheet=document.getElementById("settingsSheet"),
+      modal=document.getElementById("helpModal"),
+      reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* stars + fireflies */
+  var i,s;
+  for(i=0;i<110;i++){
+    s=document.createElement("span");s.className="star";
+    var sz=(Math.random()*2.2+1).toFixed(1);
+    s.style.cssText="left:"+(Math.random()*100)+"%;top:"+(Math.random()*62)+"%;width:"+sz+"px;height:"+sz+"px;--d:"+(2.2+Math.random()*3.4)+"s;animation-delay:"+(-Math.random()*4)+"s";
+    scene.insertBefore(s,scene.firstChild);
+  }
+  for(i=0;i<14;i++){
+    s=document.createElement("span");s.className="firefly";
+    s.style.cssText="left:"+(4+Math.random()*92)+"%;top:"+(52+Math.random()*30)+"%;--d:"+(7+Math.random()*7)+"s;--x:"+((Math.random()*140-70)|0)+"px;--y:"+(-(30+Math.random()*80)|0)+"px;animation-delay:"+(-Math.random()*8)+"s";
+    scene.appendChild(s);
+  }
+
+  var LINES=[
+    "Boo! Scared you? I am only a little bit spooky.",
+    "I float, therefore I am cute.",
+    "The moon told me you are doing great today.",
+    "Ghosts do not need sleep, but naps are lovely.",
+    "That creak in the night? That was me saying hello.",
+    "I practiced my scary face. This is it. Adorable, right?",
+    "You plus me equals the best haunting ever.",
+    "I guard your dreams. No nightmares allowed.",
+    "Floating is just walking, but fancier.",
+    "If you hear giggling at midnight, it is probably me.",
+    "I am not lost. I am exploring your screen.",
+    "Cookies disappear near me. A complete mystery.",
+    "Being see-through makes hide and seek very hard.",
+    "You are my favourite human. Do not tell the moon.",
+    "A little sparkle makes everything better.",
+    "I came, I saw, I floated away.",
+    "Homework is scarier than me, honestly.",
+    "Tap me again. I like the hearts.",
+    "Every great ghost needs a great friend. That is you.",
+    "Shhh... I am listening to the stars."
+  ];
+  var CLICK_LINES=["Hehe, that tickles!","More hearts, please!","You found my happy button.","Boop received. Boop returned."];
+  var BOO_LINES=["BOO! ...Was that scary? A little?","Boo! Okay, now hug.","Surprise! It is only me, your favourite ghost."];
+  var WAVE_LINES=["Hello hello! I see you!","Hi there, favourite human!","Waving with my whole ghost heart."];
+  var SLEEP_LINES=["Five more minutes... ghost minutes.","Dreaming of floating marshmallows.","Shhh, recharging my sparkle."];
+  var WAKE_LINES=["I am awake! Did you miss me?","Best nap ever. Now, adventures!","Yawn... hello again!"];
+
+  var petName="Bhootu", customLines=[], speed=55, sleeping=false,
+      autoTalk=true, wandering=true, soundOn=true,
+      x=0,y=0,targetX=null,pauseUntil=0,dragging=false,
+      bubbleTimer=null,lastLine=-1,audioCtx=null;
+
+  function petW(){return wrap.offsetWidth}
+  function petH(){return wrap.offsetHeight}
+  function groundY(){
+    var ui=document.querySelector(".bottom-ui");
+    var reserve=(ui?ui.offsetHeight:190)+52;
+    return Math.max(90,scene.clientHeight-reserve-petH());
+  }
+  function clampPos(){
+    x=Math.max(4,Math.min(scene.clientWidth-petW()-4,x));
+    y=Math.max(64,Math.min(groundY()+14,y));
+  }
+  function place(){
+    wrap.style.transform="translate("+x+"px,"+y+"px)";
+    var center=x+petW()/2,half=Math.min(138,scene.clientWidth/2-8);
+    var desired=Math.max(half,Math.min(scene.clientWidth-half,center));
+    bubble.style.setProperty("--bs",(desired-center)+"px");
+  }
+  function resetPos(){
+    x=Math.max(10,(scene.clientWidth-petW())/2);
+    y=groundY();
+    targetX=null;place();
+  }
+
+  /* soft pop sounds */
+  function tone(freq,dur,type,vol,slideTo){
+    if(!soundOn)return;
+    try{
+      if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+      if(audioCtx.state==="suspended")audioCtx.resume();
+      var o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime;
+      o.type=type||"sine";o.frequency.setValueAtTime(freq,t);
+      if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,t+dur);
+      g.gain.setValueAtTime(vol||0.06,t);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+      o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+dur+0.02);
+    }catch(e){}
+  }
+
+  function pickLine(pool){
+    var all=pool||LINES.concat(customLines);
+    if(!all.length)return "";
+    var n;
+    do{n=(Math.random()*all.length)|0}while(all.length>1&&n===lastLine);
+    lastLine=n;return all[n];
+  }
+  function say(text,ms){
+    if(!text)return;
+    bubble.textContent=text;
+    bubble.classList.add("show");
+    wrap.classList.add("talking");
+    clearTimeout(bubbleTimer);
+    bubbleTimer=setTimeout(function(){
+      bubble.classList.remove("show");
+      wrap.classList.remove("talking");
+    },ms||3600);
+  }
+  function setStatus(text,isSleep){
+    statusText.textContent=text;
+    statusPill.classList.toggle("sleeping",!!isSleep);
+  }
+
+  /* hearts + sparkles */
+  function burst(kind,count){
+    var rect=wrap.getBoundingClientRect(),srect=scene.getBoundingClientRect();
+    var cx=rect.left-srect.left+rect.width/2,cy=rect.top-srect.top+rect.height*0.42;
+    var glyphs=kind==="hearts"?["♥","♥","♡"]:["✦","✧","★"];
+    var colors=kind==="hearts"?["#ff5d8f","#ff8fab","#ffb3c9","#ff4d7e"]:["#ffd166","#fff3b0","#9d8cff","#7bf1c8"];
+    for(var j=0;j<(count||12);j++){
+      var el=document.createElement("span");
+      el.className="fx";
+      el.textContent=glyphs[(Math.random()*glyphs.length)|0];
+      el.style.left=cx+"px";el.style.top=cy+"px";
+      el.style.color=colors[(Math.random()*colors.length)|0];
+      el.style.fontSize=(14+Math.random()*20)+"px";
+      fxLayer.appendChild(el);
+      var dx=(Math.random()*2-1)*120,dy=-(50+Math.random()*130),rot=(Math.random()*2-1)*70;
+      var anim=el.animate([
+        {transform:"translate(-50%,-50%) scale(.4)",opacity:0},
+        {transform:"translate(calc(-50% + "+(dx*0.55)+"px),calc(-50% + "+(dy*0.6)+"px)) scale(1.15) rotate("+(rot*0.6)+"deg)",opacity:1,offset:0.35},
+        {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px)) scale(.8) rotate("+rot+"deg)",opacity:0}
+      ],{duration:1050+Math.random()*650,easing:"cubic-bezier(.22,.8,.36,1)"});
+      (function(node,a){a.onfinish=function(){node.remove()}})(el,anim);
+    }
+  }
+
+  function flashClass(cls,ms){
+    wrap.classList.remove(cls);
+    void wrap.offsetWidth;
+    wrap.classList.add(cls);
+    setTimeout(function(){wrap.classList.remove(cls)},ms);
+  }
+
+  /* actions */
+  function doTalk(line){ if(sleeping){wake();return;} say(line||pickLine()); tone(660,0.16,"sine",0.045,880); }
+  function doWave(){
+    if(sleeping){wake();return;}
+    flashClass("waving",1750);say(pickLine(WAVE_LINES));tone(880,0.18,"sine",0.05,1174);
+  }
+  function doBoo(){
+    if(sleeping){wake();return;}
+    flashClass("booing",900);say(pickLine(BOO_LINES));burst("sparkles",14);
+    tone(392,0.34,"triangle",0.08,784);
+  }
+  function doHearts(withLine){
+    if(sleeping){wake();return;}
+    flashClass("happy",600);burst("hearts",15);
+    if(withLine)say(pickLine(CLICK_LINES),2600);
+    tone(1046,0.14,"sine",0.05,1568);
+    setTimeout(function(){tone(1318,0.16,"sine",0.04,1760)},110);
+  }
+  function doSleepToggle(){ sleeping?wake():sleep(); }
+  function sleep(){
+    sleeping=true;wrap.classList.add("sleeping");targetX=null;
+    document.getElementById("sleepLbl").textContent="Wake";
+    setStatus(petName+" is sleeping",true);
+    say(pickLine(SLEEP_LINES),3000);tone(523,0.4,"sine",0.04,262);
+  }
+  function wake(){
+    sleeping=false;wrap.classList.remove("sleeping");
+    document.getElementById("sleepLbl").textContent="Sleep";
+    setStatus(petName+" is awake",false);
+    flashClass("happy",600);say(pickLine(WAKE_LINES));burst("sparkles",10);
+    tone(784,0.2,"sine",0.05,1046);
+    pauseUntil=performance.now()+600;
+  }
+
+  document.getElementById("talkBtn").addEventListener("click",function(){doTalk()});
+  document.getElementById("waveBtn").addEventListener("click",doWave);
+  document.getElementById("booBtn").addEventListener("click",doBoo);
+  document.getElementById("sleepBtn").addEventListener("click",doSleepToggle);
+  document.getElementById("heartsBtn").addEventListener("click",function(){doHearts(true)});
+
+  Array.prototype.forEach.call(document.querySelectorAll(".dock-btn"),function(btn){
+    btn.addEventListener("click",function(){
+      var act=btn.getAttribute("data-act");
+      if(act==="talk")doTalk();
+      else if(act==="sparkle"){if(sleeping)wake();else{burst("sparkles",16);flashClass("happy",600);tone(1568,0.16,"sine",0.045,2093);}}
+      else if(act==="hearts")doHearts(true);
+      else if(act==="boo")doBoo();
+      else if(act==="sleep")doSleepToggle();
+      else if(act==="fullscreen")toggleFullscreen();
+      else if(act==="settings")openPanel(sheet);
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".desk-icon"),function(btn){
+    btn.addEventListener("click",function(){
+      if(sleeping)wake();else doTalk(btn.getAttribute("data-line"));
+    });
+  });
+
+  /* drag + tap + double tap */
+  var dragOffX=0,dragOffY=0,downX=0,downY=0,downT=0,moved=false,lastTap=0;
+  wrap.addEventListener("pointerdown",function(e){
+    dragging=true;moved=false;
+    downX=e.clientX;downY=e.clientY;downT=performance.now();
+    dragOffX=e.clientX-x;dragOffY=e.clientY-y;
+    wrap.setPointerCapture(e.pointerId);
+    wrap.classList.add("dragging");
+    hint.classList.add("gone");
+  });
+  wrap.addEventListener("pointermove",function(e){
+    if(!dragging)return;
+    if(Math.abs(e.clientX-downX)+Math.abs(e.clientY-downY)>7)moved=true;
+    if(moved){
+      x=e.clientX-dragOffX;y=e.clientY-dragOffY;
+      clampPos();place();
+    }
+  });
+  function endDrag(e){
+    if(!dragging)return;
+    dragging=false;wrap.classList.remove("dragging");
+    var now=performance.now();
+    if(!moved&&now-downT<450){
+      if(now-lastTap<380){ lastTap=0; doTalk(); }
+      else{ lastTap=now; doHearts(true); }
+    }else if(moved){
+      pauseUntil=now+1400;targetX=null;
+      if(!sleeping&&Math.random()<0.6)say("Wheee! New spot, same cute ghost.",2400);
+    }
+  }
+  wrap.addEventListener("pointerup",endDrag);
+  wrap.addEventListener("pointercancel",function(){dragging=false;wrap.classList.remove("dragging")});
+  wrap.addEventListener("keydown",function(e){
+    if(e.key==="Enter"||e.key===" "){e.preventDefault();doHearts(true);}
+    if(e.key==="ArrowLeft"){x-=26;wrap.classList.add("face-left");clampPos();place();}
+    if(e.key==="ArrowRight"){x+=26;wrap.classList.remove("face-left");clampPos();place();}
+  });
+
+  /* wandering */
+  var lastFrame=performance.now();
+  function frame(now){
+    var dt=Math.min(0.05,(now-lastFrame)/1000);lastFrame=now;
+    if(!dragging&&!sleeping&&wandering&&!reduced&&now>pauseUntil){
+      if(targetX===null||Math.abs(targetX-x)<4){
+        if(targetX!==null&&Math.random()<0.55)pauseUntil=now+900+Math.random()*2200;
+        targetX=14+Math.random()*Math.max(20,scene.clientWidth-petW()-28);
+      }else{
+        var dir=targetX>x?1:-1;
+        x+=dir*speed*dt;
+        wrap.classList.toggle("face-left",dir<0);
+        var gy=groundY();
+        y+=(gy-y)*Math.min(1,dt*1.6);
+        clampPos();place();
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* blinking + auto chatter */
+  (function blink(){
+    setTimeout(function(){
+      if(!sleeping){wrap.classList.add("blinking");setTimeout(function(){wrap.classList.remove("blinking")},130);}
+      blink();
+    },2400+Math.random()*3200);
+  })();
+  (function chatter(){
+    setTimeout(function(){
+      if(autoTalk&&!sleeping&&!dragging&&!bubble.classList.contains("show")&&!sheet.classList.contains("open")&&!modal.classList.contains("open")){
+        say(pickLine());
+        if(Math.random()<0.3)burst("sparkles",6);
+      }
+      chatter();
+    },11000+Math.random()*7000);
+  })();
+
+  /* panels */
+  function openPanel(el){
+    closePanels();
+    el.classList.add("open");el.setAttribute("aria-hidden","false");
+    scrim.classList.add("open");
+  }
+  function closePanels(){
+    [sheet,modal].forEach(function(el){el.classList.remove("open");el.setAttribute("aria-hidden","true")});
+    scrim.classList.remove("open");
+  }
+  document.getElementById("settingsBtn").addEventListener("click",function(){openPanel(sheet)});
+  document.getElementById("helpBtn").addEventListener("click",function(){openPanel(modal)});
+  scrim.addEventListener("click",closePanels);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-close]"),function(b){
+    b.addEventListener("click",closePanels);
+  });
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closePanels()});
+
+  /* fullscreen */
+  function toggleFullscreen(){
+    var el=document.documentElement;
+    if(document.fullscreenElement){document.exitFullscreen().catch(function(){});}
+    else if(el.requestFullscreen){el.requestFullscreen().catch(function(){say("Fullscreen is not available here, but I still love this corner.",3200)});}
+    else say("Fullscreen is not available here, but I still love this corner.",3200);
+  }
+  document.getElementById("fsBtn").addEventListener("click",toggleFullscreen);
+  document.getElementById("helpFsBtn").addEventListener("click",function(){closePanels();toggleFullscreen();});
+
+  /* settings */
+  var nameInput=document.getElementById("nameInput"),
+      linesInput=document.getElementById("linesInput"),
+      speedRange=document.getElementById("speedRange"),
+      sizeRange=document.getElementById("sizeRange"),
+      speedVal=document.getElementById("speedVal"),
+      sizeVal=document.getElementById("sizeVal");
+  function speedLabel(v){return v<35?"· dreamy":v<75?"· gentle":v<110?"· zippy":"· zoomies"}
+  function sizeLabel(v){return v<120?"· pocket":v<175?"· classic":"· jumbo"}
+  function applySpeed(){speed=+speedRange.value;speedVal.textContent=speedLabel(speed)}
+  function applySize(){
+    document.documentElement.style.setProperty("--pet-size",sizeRange.value+"px");
+    sizeVal.textContent=sizeLabel(+sizeRange.value);
+    clampPos();place();
+  }
+  if(window.innerWidth<=640)sizeRange.value=126;
+  applySpeed();applySize();
+  nameInput.addEventListener("input",function(){
+    petName=nameInput.value.trim()||"Bhootu";
+    nameTag.textContent=petName;
+    setStatus(petName+(sleeping?" is sleeping":" is awake"),sleeping);
+  });
+  linesInput.addEventListener("input",function(){
+    customLines=linesInput.value.split("\n").map(function(l){return l.trim()}).filter(Boolean).slice(0,30);
+  });
+  speedRange.addEventListener("input",applySpeed);
+  sizeRange.addEventListener("input",applySize);
+  document.getElementById("testLineBtn").addEventListener("click",function(){
+    closePanels();setTimeout(function(){doTalk()},180);
+  });
+  function bindToggle(id,fn){
+    var b=document.getElementById(id);
+    b.addEventListener("click",function(){
+      var on=b.getAttribute("aria-pressed")!=="true";
+      b.setAttribute("aria-pressed",String(on));fn(on);
+    });
+  }
+  bindToggle("autoTalkToggle",function(on){autoTalk=on});
+  bindToggle("wanderToggle",function(on){wandering=on;targetX=null});
+  bindToggle("soundToggle",function(on){soundOn=on;if(on)tone(880,0.15,"sine",0.05,1174)});
+
+  window.addEventListener("resize",function(){clampPos();place()});
+  resetPos();
+  requestAnimationFrame(frame);
+  setTimeout(function(){say("Hello! I am Bhootu, your friendly ghost. Tap me!",4200);doWaveSilent();},650);
+  function doWaveSilent(){flashClass("waving",1750)}
+  setTimeout(function(){hint.classList.add("gone")},9000);
+})();
+</script>
+</body>
+</html>
