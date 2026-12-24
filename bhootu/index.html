@@ -32,11 +32,12 @@
   button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
   /* ---------- night desktop scene ---------- */
-  .scene{position:relative;height:100dvh;min-height:520px;overflow:hidden;
+  .scene{position:relative;height:100dvh;min-height:0;overflow:hidden;
     background:
       radial-gradient(900px 520px at 82% -10%, rgba(157,140,255,.35), transparent 60%),
       radial-gradient(700px 500px at 8% 12%, rgba(64,110,255,.28), transparent 60%),
       linear-gradient(180deg,#070b22 0%,#101842 46%,#1d2560 72%,#2a2a63 100%);}
+  .star,.moon,.cloud,.firefly{pointer-events:none}
   .star{position:absolute;border-radius:50%;background:#fff;opacity:.8;animation:twinkle var(--d,3s) ease-in-out infinite}
   @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
   .moon{position:absolute;top:6%;right:7%;width:92px;height:92px;border-radius:50%;
@@ -92,6 +93,8 @@
     background:#fff;color:#232946;font-weight:800;font-size:15.5px;line-height:1.35;text-align:center;
     box-shadow:0 14px 34px rgba(3,6,30,.45);opacity:0;pointer-events:none;
     transition:opacity .22s,transform .22s cubic-bezier(.34,1.56,.64,1)}
+  .bubble.below{bottom:auto;top:calc(100% + 34px)}
+  .bubble.below::after{bottom:auto;top:-8px}
   .bubble.show{opacity:1;transform:translate(calc(-50% + var(--bs,0px)),0) scale(1)}
   .bubble::after{content:"";position:absolute;left:calc(50% - var(--bs,0px));bottom:-8px;transform:translateX(-50%) rotate(45deg);
     width:16px;height:16px;background:#fff;border-radius:3px}
@@ -118,7 +121,7 @@
   .eyes-closed,.mouth-o,.mouth-open{display:none}
   #ghostWrap.sleeping .eyes-open{display:none}
   #ghostWrap.sleeping .eyes-closed{display:block}
-  #ghostWrap.sleeping .mouth-smile{display:none}
+  #ghostWrap.sleeping .mouth-smile,#ghostWrap.sleeping .mouth-open{display:none!important}
   #ghostWrap.booing .mouth-smile,#ghostWrap.booing .mouth-open{display:none}
   #ghostWrap.booing .mouth-o{display:block}
   #ghostWrap.talking .mouth-smile{display:none}
@@ -181,10 +184,10 @@
   .scrim.open{opacity:1;pointer-events:auto}
   .sheet{position:fixed;z-index:41;top:0;right:0;height:100dvh;width:min(360px,92vw);
     background:linear-gradient(180deg,#171e4a,#11173c);border-left:1px solid var(--glass-line);
-    transform:translateX(105%);transition:transform .32s cubic-bezier(.32,.9,.3,1);
+    transform:translateX(105%);visibility:hidden;transition:transform .32s cubic-bezier(.32,.9,.3,1),visibility 0s .32s;
     padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     overflow-y:auto;box-shadow:-24px 0 60px rgba(0,0,0,.5)}
-  .sheet.open{transform:translateX(0)}
+  .sheet.open{transform:translateX(0);visibility:visible;transition:transform .32s cubic-bezier(.32,.9,.3,1)}
   .sheet h2,.modal h2{font-family:"Baloo 2",cursive;font-size:25px;margin:0 0 4px}
   .sheet .sub,.modal .sub{color:var(--muted);font-size:13.5px;font-weight:600;margin:0 0 20px;line-height:1.45}
   .field{margin-bottom:19px}
@@ -205,14 +208,15 @@
   .sheet-foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--glass-line);
     font-size:12.5px;color:var(--muted);font-weight:700;text-align:center}
   .modal{position:fixed;z-index:41;left:50%;top:50%;width:min(520px,93vw);max-height:88dvh;overflow-y:auto;
-    transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;
+    transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;visibility:hidden;
     background:linear-gradient(180deg,#1a2152,#12183f);border:1px solid var(--glass-line);border-radius:26px;
     padding:26px 24px 22px;transition:opacity .25s,transform .25s;box-shadow:0 34px 80px rgba(0,0,0,.6)}
-  .modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+  .modal.open{opacity:1;pointer-events:auto;visibility:visible;transform:translate(-50%,-50%) scale(1)}
   .modal .close-x{top:16px}
   .mode-card{background:rgba(8,12,36,.55);border:1px solid var(--glass-line);border-radius:18px;padding:16px 18px;margin-bottom:13px}
   .mode-card h3{font-family:"Baloo 2",cursive;margin:0 0 8px;font-size:18px;display:flex;align-items:center;gap:9px}
   .mode-card h3 svg{width:20px;height:20px;color:var(--gold)}
+  .mode-card p{margin:0 0 8px;color:#d6dcff;font-weight:600;font-size:14.5px;line-height:1.6}
   .mode-card ol{margin:0;padding-left:20px;color:#d6dcff;font-weight:600;font-size:14.5px;line-height:1.65}
   .big-btn{display:block;width:100%;padding:14px;border:0;border-radius:16px;margin-top:6px;
     background:linear-gradient(135deg,var(--pink),var(--pink2));color:#fff;
@@ -227,11 +231,23 @@
     .icon-btn .lbl{display:none}
     .icon-btn{padding:9px 12px}
     .status{font-size:13.5px;padding:7px 12px}
-    .dock-btn{width:43px;height:43px;border-radius:13px}
-    .dock-btn svg{width:22px;height:22px}
+    .topbar{gap:6px;padding-left:10px;padding-right:10px}
+    .status{max-width:42vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .status #statusText{overflow:hidden;text-overflow:ellipsis}
+    .dock{gap:4px;padding:8px;max-width:96vw}
+    .dock-btn{width:40px;height:40px;border-radius:12px}
+    .dock-btn svg{width:21px;height:21px}
+    .dock-sep{margin:0 1px}
     .chip{padding:8px 14px;font-size:14px}
     .watermark{display:block;bottom:auto;top:calc(66px + env(safe-area-inset-top,0px));right:auto;left:16px;font-size:10.5px}
     .bubble{font-size:14.5px}
+  }
+  @media (max-width:380px){
+    .dock-btn{width:36px;height:36px}
+    .dock-btn svg{width:19px;height:19px}
+    .chip{padding:7px 11px;font-size:13.5px;gap:5px}
+    .status{font-size:12.5px;padding:6px 10px}
+    .icon-btn{padding:8px 9px}
   }
   @media (prefers-reduced-motion:reduce){
     .ghost-body,.cloud,.mist,.star,.firefly,.ghost-shadow{animation:none!important}
@@ -461,6 +477,26 @@
     </ol>
   </div>
 
+  <div class="mode-card">
+    <h3>Windows laptop: always on top</h3>
+    <ol>
+      <li>In Edge or Chrome, open the <strong>… menu → Apps → Install this site as an app</strong> (or “Save and share → Install page as app”), then open Bhootu from your desktop or Start menu.</li>
+      <li>Shrink the Bhootu window and park it in a corner.</li>
+      <li>Install Microsoft <strong>PowerToys</strong>, turn on <strong>Always On Top</strong>, click the Bhootu window and press <strong>Win + Ctrl + T</strong> to pin it above other apps. Press it again to unpin.</li>
+    </ol>
+    <p>A browser or installed web-app window always has its own rectangular background — it cannot be truly transparent or click-through over your desktop. That needs a native desktop-pet app built for Windows; no web page can do it alone.</p>
+  </div>
+
+  <div class="mode-card">
+    <h3>Android phone: overlay options</h3>
+    <ol>
+      <li>For an app icon: browser menu → <strong>Add to Home screen / Install app</strong>, then open Bhootu fullscreen.</li>
+      <li>For floating over other apps on Samsung: open Bhootu, tap Recents, tap its icon → <strong>Open in pop-up view</strong>, then shrink and move the window. Other Android phones may offer split-screen instead.</li>
+      <li>A true transparent overlay pet needs a native Android app with the <strong>“Draw over other apps”</strong> permission (Settings → Apps → Special access). Only grant that to apps you fully trust.</li>
+    </ol>
+    <p>A browser tab cannot float over other apps — Android and Windows both block web pages from drawing outside their own window. That is an operating-system limit, not a Bhootu bug.</p>
+  </div>
+
   <button class="big-btn" id="helpFsBtn">Go fullscreen now</button>
   <p class="sheet-foot">Bhootu by Tirth Darji</p>
 </section>
@@ -523,10 +559,21 @@
   var SLEEP_LINES=["Five more minutes... ghost minutes.","Dreaming of floating marshmallows.","Shhh, recharging my sparkle."];
   var WAKE_LINES=["I am awake! Did you miss me?","Best nap ever. Now, adventures!","Yawn... hello again!"];
 
-  var petName="Bhootu", customLines=[], speed=55, sleeping=false,
-      autoTalk=true, wandering=true, soundOn=true,
+  var saved={};
+  try{saved=JSON.parse(localStorage.getItem("bhootu-settings")||"{}")||{}}catch(e){saved={}}
+  function saveSettings(){
+    try{localStorage.setItem("bhootu-settings",JSON.stringify({
+      name:petName,lines:customLines,speed:speed,
+      size:+document.getElementById("sizeRange").value,
+      autoTalk:autoTalk,wandering:wandering,soundOn:soundOn
+    }))}catch(e){}
+  }
+  var petName=(typeof saved.name==="string"&&saved.name.trim())?saved.name.trim().slice(0,18):"Bhootu",
+      customLines=Array.isArray(saved.lines)?saved.lines.filter(function(l){return typeof l==="string"&&l.trim()}).slice(0,30):[],
+      speed=(+saved.speed>=15&&+saved.speed<=140)?+saved.speed:55, sleeping=false,
+      autoTalk=saved.autoTalk!==false, wandering=saved.wandering!==false, soundOn=saved.soundOn!==false,
       x=0,y=0,targetX=null,pauseUntil=0,dragging=false,
-      bubbleTimer=null,lastLine=-1,audioCtx=null;
+      bubbleTimer=null,lastLineText="",audioCtx=null,flashTimers={};
 
   function petW(){return wrap.offsetWidth}
   function petH(){return wrap.offsetHeight}
@@ -537,13 +584,14 @@
   }
   function clampPos(){
     x=Math.max(4,Math.min(scene.clientWidth-petW()-4,x));
-    y=Math.max(64,Math.min(groundY()+14,y));
+    y=Math.max(70,Math.min(Math.max(70,groundY()),y));
   }
   function place(){
     wrap.style.transform="translate("+x+"px,"+y+"px)";
     var center=x+petW()/2,half=Math.min(138,scene.clientWidth/2-8);
     var desired=Math.max(half,Math.min(scene.clientWidth-half,center));
     bubble.style.setProperty("--bs",(desired-center)+"px");
+    bubble.classList.toggle("below",y<150);
   }
   function resetPos(){
     x=Math.max(10,(scene.clientWidth-petW())/2);
@@ -569,15 +617,15 @@
   function pickLine(pool){
     var all=pool||LINES.concat(customLines);
     if(!all.length)return "";
-    var n;
-    do{n=(Math.random()*all.length)|0}while(all.length>1&&n===lastLine);
-    lastLine=n;return all[n];
+    var n,tries=0;
+    do{n=(Math.random()*all.length)|0;tries++}while(all.length>1&&all[n]===lastLineText&&tries<12);
+    lastLineText=all[n];return all[n];
   }
   function say(text,ms){
     if(!text)return;
     bubble.textContent=text;
     bubble.classList.add("show");
-    wrap.classList.add("talking");
+    if(!sleeping)wrap.classList.add("talking");
     clearTimeout(bubbleTimer);
     bubbleTimer=setTimeout(function(){
       bubble.classList.remove("show");
@@ -617,7 +665,8 @@
     wrap.classList.remove(cls);
     void wrap.offsetWidth;
     wrap.classList.add(cls);
-    setTimeout(function(){wrap.classList.remove(cls)},ms);
+    clearTimeout(flashTimers[cls]);
+    flashTimers[cls]=setTimeout(function(){wrap.classList.remove(cls)},ms);
   }
 
   /* actions */
@@ -679,12 +728,13 @@
   });
 
   /* drag + tap + double tap */
-  var dragOffX=0,dragOffY=0,downX=0,downY=0,downT=0,moved=false,lastTap=0;
+  var dragOffX=0,dragOffY=0,downX=0,downY=0,downT=0,moved=false,lastTap=0,tapTimer=null;
   wrap.addEventListener("pointerdown",function(e){
     dragging=true;moved=false;
     downX=e.clientX;downY=e.clientY;downT=performance.now();
-    dragOffX=e.clientX-x;dragOffY=e.clientY-y;
-    wrap.setPointerCapture(e.pointerId);
+    var sr=scene.getBoundingClientRect();
+    dragOffX=(e.clientX-sr.left)-x;dragOffY=(e.clientY-sr.top)-y;
+    try{wrap.setPointerCapture(e.pointerId)}catch(err){}
     wrap.classList.add("dragging");
     hint.classList.add("gone");
   });
@@ -692,7 +742,8 @@
     if(!dragging)return;
     if(Math.abs(e.clientX-downX)+Math.abs(e.clientY-downY)>7)moved=true;
     if(moved){
-      x=e.clientX-dragOffX;y=e.clientY-dragOffY;
+      var sr=scene.getBoundingClientRect();
+      x=(e.clientX-sr.left)-dragOffX;y=(e.clientY-sr.top)-dragOffY;
       clampPos();place();
     }
   });
@@ -701,8 +752,8 @@
     dragging=false;wrap.classList.remove("dragging");
     var now=performance.now();
     if(!moved&&now-downT<450){
-      if(now-lastTap<380){ lastTap=0; doTalk(); }
-      else{ lastTap=now; doHearts(true); }
+      if(now-lastTap<380){ lastTap=0; clearTimeout(tapTimer); doTalk(); }
+      else{ lastTap=now; clearTimeout(tapTimer); tapTimer=setTimeout(function(){doHearts(true)},300); }
     }else if(moved){
       pauseUntil=now+1400;targetX=null;
       if(!sleeping&&Math.random()<0.6)say("Wheee! New spot, same cute ghost.",2400);
@@ -712,8 +763,8 @@
   wrap.addEventListener("pointercancel",function(){dragging=false;wrap.classList.remove("dragging")});
   wrap.addEventListener("keydown",function(e){
     if(e.key==="Enter"||e.key===" "){e.preventDefault();doHearts(true);}
-    if(e.key==="ArrowLeft"){x-=26;wrap.classList.add("face-left");clampPos();place();}
-    if(e.key==="ArrowRight"){x+=26;wrap.classList.remove("face-left");clampPos();place();}
+    if(e.key==="ArrowLeft"){e.preventDefault();x-=26;wrap.classList.add("face-left");clampPos();place();}
+    if(e.key==="ArrowRight"){e.preventDefault();x+=26;wrap.classList.remove("face-left");clampPos();place();}
   });
 
   /* wandering */
@@ -754,14 +805,19 @@
   })();
 
   /* panels */
+  var lastFocus=null;
   function openPanel(el){
+    lastFocus=document.activeElement;
     closePanels();
     el.classList.add("open");el.setAttribute("aria-hidden","false");
     scrim.classList.add("open");
+    var c=el.querySelector("[data-close]");if(c)c.focus();
   }
   function closePanels(){
     [sheet,modal].forEach(function(el){el.classList.remove("open");el.setAttribute("aria-hidden","true")});
     scrim.classList.remove("open");
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+    lastFocus=null;
   }
   document.getElementById("settingsBtn").addEventListener("click",function(){openPanel(sheet)});
   document.getElementById("helpBtn").addEventListener("click",function(){openPanel(modal)});
@@ -796,18 +852,29 @@
     sizeVal.textContent=sizeLabel(+sizeRange.value);
     clampPos();place();
   }
-  if(window.innerWidth<=640)sizeRange.value=126;
+  nameInput.value=petName;nameTag.textContent=petName;
+  linesInput.value=customLines.join("\n");
+  speedRange.value=speed;
+  if(+saved.size>=92&&+saved.size<=228)sizeRange.value=+saved.size;
+  else if(window.innerWidth<=640)sizeRange.value=126;
+  document.getElementById("autoTalkToggle").setAttribute("aria-pressed",String(autoTalk));
+  document.getElementById("wanderToggle").setAttribute("aria-pressed",String(wandering));
+  document.getElementById("soundToggle").setAttribute("aria-pressed",String(soundOn));
+  setStatus(petName+" is awake",false);
   applySpeed();applySize();
   nameInput.addEventListener("input",function(){
     petName=nameInput.value.trim()||"Bhootu";
     nameTag.textContent=petName;
     setStatus(petName+(sleeping?" is sleeping":" is awake"),sleeping);
+    saveSettings();
   });
+  nameInput.addEventListener("blur",function(){nameInput.value=petName});
   linesInput.addEventListener("input",function(){
     customLines=linesInput.value.split("\n").map(function(l){return l.trim()}).filter(Boolean).slice(0,30);
+    saveSettings();
   });
-  speedRange.addEventListener("input",applySpeed);
-  sizeRange.addEventListener("input",applySize);
+  speedRange.addEventListener("input",function(){applySpeed();saveSettings()});
+  sizeRange.addEventListener("input",function(){applySize();saveSettings()});
   document.getElementById("testLineBtn").addEventListener("click",function(){
     closePanels();setTimeout(function(){doTalk()},180);
   });
@@ -815,7 +882,7 @@
     var b=document.getElementById(id);
     b.addEventListener("click",function(){
       var on=b.getAttribute("aria-pressed")!=="true";
-      b.setAttribute("aria-pressed",String(on));fn(on);
+      b.setAttribute("aria-pressed",String(on));fn(on);saveSettings();
     });
   }
   bindToggle("autoTalkToggle",function(on){autoTalk=on});
@@ -823,9 +890,10 @@
   bindToggle("soundToggle",function(on){soundOn=on;if(on)tone(880,0.15,"sine",0.05,1174)});
 
   window.addEventListener("resize",function(){clampPos();place()});
+  document.addEventListener("fullscreenchange",function(){setTimeout(function(){clampPos();place()},60)});
   resetPos();
   requestAnimationFrame(frame);
-  setTimeout(function(){say("Hello! I am Bhootu, your friendly ghost. Tap me!",4200);doWaveSilent();},650);
+  setTimeout(function(){say("Hello! I am "+petName+", your friendly ghost. Tap me!",4200);doWaveSilent();},650);
   function doWaveSilent(){flashClass("waving",1750)}
   setTimeout(function(){hint.classList.add("gone")},9000);
 })();
