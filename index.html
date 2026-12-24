@@ -28,7 +28,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#eef6f0; --bg2:#e3f0e6; --cream:#fbfaf3;
@@ -557,9 +557,175 @@
   html[data-theme="dark"] .process .step-no{background:#067a53}
   html[data-theme="dark"] .p-visual{background:#0d2016}
   html[data-theme="dark"] .btn-hire{background:#e9f4ed;color:#0a241a}
+
+  /* ===== 10/10 premium editorial + glass layer ===== */
+  :root{
+    --bg:#f1efe6;--bg2:#e9efe7;--cream:#faf8f1;
+    --glass:rgba(255,255,255,.78);
+    --ink:#0e1512;--ink2:#3d4a43;--dim:#718078;
+    --line:rgba(14,21,18,.10);
+    --emerald:#059669;--emerald-dark:#046c4e;--emerald-soft:#dcf2e7;
+    --gold:#b98a2f;--gold-dark:#8f6a1d;--gold-soft:#f4e8cd;
+    --shadow:0 24px 60px rgba(20,42,32,.09),0 2px 10px rgba(20,42,32,.05);
+    --shadow-sm:0 10px 28px rgba(20,42,32,.07);
+    --r:28px;
+    --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  }
+  body{background:
+    radial-gradient(980px 560px at 92% -10%,rgba(5,150,105,.16) 0%,rgba(5,150,105,0) 62%),
+    radial-gradient(780px 520px at -8% 30%,rgba(185,138,47,.13) 0%,rgba(185,138,47,0) 58%),
+    radial-gradient(860px 620px at 58% 112%,rgba(4,108,78,.12) 0%,rgba(4,108,78,0) 58%),
+    linear-gradient(165deg,var(--cream),var(--bg) 46%,var(--bg2));
+    background-attachment:fixed}
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:95;
+    background:linear-gradient(90deg,var(--emerald),var(--gold));border-radius:0 99px 99px 0}
+  .shell{max-width:1280px;padding:34px 36px 142px}
+  section{margin-bottom:38px;scroll-margin-top:30px}
+  .topbar{padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:30px}
+  .crumb{letter-spacing:.18em;font-size:.74rem}
+  .crumb b{color:var(--gold-dark)}
+  .card{border:1px solid var(--line);box-shadow:var(--shadow);
+    backdrop-filter:blur(18px) saturate(1.35);-webkit-backdrop-filter:blur(18px) saturate(1.35)}
+  .eyebrow{color:var(--gold-dark);letter-spacing:.2em}
+  .eyebrow::before{content:"— "}
+  section>.card-head{margin-bottom:24px;align-items:flex-end}
+  section>.card-head h2{font-size:clamp(2.15rem,4.6vw,3.45rem)!important;line-height:1.02;
+    letter-spacing:-.035em;font-weight:800;margin-top:8px}
+  section>.card-head .sub{font-family:var(--mono);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase}
+  .reveal{transform:translateY(22px);transition:transform .85s cubic-bezier(.22,1,.36,1),box-shadow .45s ease,border-color .45s ease}
+  .reveal.in{transform:none}
+  .project,.service,.why,.post,.skill-card,.stat{transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s ease,border-color .5s ease}
+  .project:hover,.service:hover,.why:hover,.post:hover,.skill-card:hover,.stat:hover{
+    transform:translateY(-6px);border-color:rgba(185,138,47,.38);
+    box-shadow:0 34px 70px rgba(20,42,32,.15),0 4px 14px rgba(20,42,32,.07)}
+  /* Hero */
+  .hero-grid{gap:26px}
+  .hero-main{padding:58px 56px}
+  .hero-main::after{background:radial-gradient(circle,rgba(5,150,105,.20),rgba(185,138,47,.08) 45%,rgba(5,150,105,0) 70%)}
+  .avail-badge{background:rgba(255,255,255,.72);border:1px solid rgba(185,138,47,.35);color:var(--ink)}
+  .hero-main h1{font-size:clamp(3.3rem,7.4vw,6.1rem);line-height:.98;letter-spacing:-.04em;margin:20px 0 14px}
+  .hero-main h1 .grad{font-family:var(--serif);font-style:italic;font-weight:560;letter-spacing:-.02em;
+    background:linear-gradient(94deg,#046c4e,#059669 52%,#0d9488);-webkit-background-clip:text;background-clip:text}
+  .hero-role{font-family:var(--mono);font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dark)}
+  .hero-lead{font-size:1.09rem;line-height:1.72;max-width:640px;margin-bottom:34px}
+  .btn{padding:15px 29px;font-size:.97rem}
+  .btn-solid{background:linear-gradient(145deg,#07956b,#046c4e);box-shadow:0 16px 32px rgba(4,108,78,.30)}
+  .btn-hire{background:#0e1512;color:#f0d084;box-shadow:0 16px 32px rgba(14,21,18,.26)}
+  .btn-hire:hover{background:#16241d}
+  .btn-ghost{background:rgba(255,255,255,.62);border-color:rgba(14,21,18,.16)}
+  .role-chips span{background:transparent;border:1px solid var(--line);color:var(--ink2)}
+  .role-chips span:nth-child(2),.role-chips span:nth-child(3),.role-chips span:nth-child(4){background:transparent;color:var(--ink2)}
+  .profile-card{padding:30px}
+  .profile-photo{border:1px solid var(--line);border-radius:22px;box-shadow:14px 14px 0 rgba(185,138,47,.18)}
+  .profile-id h2{font-size:1.55rem;letter-spacing:-.02em}
+  .fact{padding:15px 0}
+  /* Marquee */
+  .marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:16px 0;margin:-8px 0 38px;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  .marquee-track{display:flex;width:max-content;animation:marquee 30s linear infinite}
+  .marquee-track span{font-family:var(--mono);font-size:.8rem;font-weight:700;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--ink2);white-space:nowrap;padding-right:14px}
+  .marquee-track b{color:var(--gold);font-weight:700}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+  /* Stats + content */
+  .stats{gap:22px}
+  .stat{padding:30px}
+  .stat .num{font-size:3.3rem;letter-spacing:-.04em}
+  .stat .ic{border-radius:999px}
+  .about-card p:first-of-type{font-family:var(--serif);font-style:italic;font-weight:560;font-size:1.42rem;line-height:1.45}
+  .service{padding:34px}
+  .service h3{font-size:1.72rem;letter-spacing:-.025em}
+  .skill-card{padding:30px}
+  .chips li{background:rgba(255,255,255,.62)}
+  .project{padding:16px}
+  .p-visual{border-radius:20px}
+  .p-visual img{transition:transform .7s cubic-bezier(.22,1,.36,1)}
+  .project:hover .p-visual img{transform:scale(1.045)}
+  .project h3{font-size:1.5rem;letter-spacing:-.025em}
+  .project.featured h3{font-size:1.78rem}
+  .badge.style{background:#0e1512;color:#f0d084}
+  .case{border-radius:18px;background:rgba(250,248,241,.72)}
+  .why{padding:30px}
+  .why .big{font-family:var(--serif);font-style:italic;font-weight:560;font-size:2.55rem;letter-spacing:-.02em}
+  .process .step-no{background:#0e1512;color:#f0d084}
+  .gh-num{font-size:2.7rem}
+  .lang-fill{background:linear-gradient(90deg,#046c4e,#b98a2f)}
+  .post{padding:30px}
+  .post h3{font-size:1.38rem}
+  .t-item h3{font-size:1.5rem;letter-spacing:-.02em}
+  .contact-card{background:
+    radial-gradient(560px 340px at 92% -12%,rgba(185,138,47,.30) 0%,rgba(185,138,47,0) 62%),
+    radial-gradient(520px 380px at -10% 112%,rgba(5,150,105,.34) 0%,rgba(5,150,105,0) 60%),
+    linear-gradient(155deg,#0b2419,#05150e 64%,#030d08);
+    border-color:rgba(240,208,132,.22);padding:38px}
+  .contact-card h2{font-size:clamp(2.2rem,3.6vw,3rem);letter-spacing:-.03em}
+  .contact-card h2 em{font-family:var(--serif);font-style:italic;font-weight:560;color:#f0d084}
+  footer{border-top:1px solid var(--line);padding-top:24px}
+  .glass-nav{background:linear-gradient(160deg,rgba(16,38,28,.84),rgba(4,16,11,.88));
+    border-color:rgba(240,208,132,.30)}
+  .glass-nav .lens{background:linear-gradient(145deg,#d9f99d,#34d399 58%,#059669)}
+  /* Rich black-emerald dark */
+  html[data-theme="dark"]{
+    --bg:#05130d;--bg2:#030d08;--cream:#071a11;
+    --glass:rgba(13,32,23,.74);
+    --ink:#f2f0e4;--ink2:#c4d3c8;--dim:#94a99b;
+    --line:rgba(255,255,255,.10);
+    --emerald:#34d399;--emerald-dark:#6ee7b7;--emerald-soft:rgba(52,211,153,.16);
+    --gold:#d9b45c;--gold-dark:#e6c87a;--gold-soft:rgba(217,180,92,.18);
+    --shadow:0 24px 60px rgba(0,0,0,.5),0 2px 10px rgba(0,0,0,.35);
+    --shadow-sm:0 10px 28px rgba(0,0,0,.4)}
+  html[data-theme="dark"] body{background:
+    radial-gradient(980px 560px at 92% -10%,rgba(5,150,105,.30) 0%,rgba(5,150,105,0) 62%),
+    radial-gradient(780px 520px at -8% 30%,rgba(185,138,47,.16) 0%,rgba(185,138,47,0) 58%),
+    radial-gradient(860px 620px at 58% 112%,rgba(4,108,78,.24) 0%,rgba(4,108,78,0) 58%),
+    linear-gradient(165deg,#071a11,#05130d 46%,#030d08);background-attachment:fixed}
+  html[data-theme="dark"] .card{border-color:rgba(255,255,255,.10)}
+  html[data-theme="dark"] .avail-badge{background:rgba(255,255,255,.07);color:var(--ink)}
+  html[data-theme="dark"] .hero-main h1 .grad{background:linear-gradient(94deg,#6ee7b7,#34d399 52%,#2dd4bf);
+    -webkit-background-clip:text;background-clip:text}
+  html[data-theme="dark"] .btn-hire{background:#e6c87a;color:#14200f}
+  html[data-theme="dark"] .btn-ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18)}
+  html[data-theme="dark"] .role-chips span{color:var(--ink2)}
+  html[data-theme="dark"] .role-chips span:nth-child(2),html[data-theme="dark"] .role-chips span:nth-child(3),
+  html[data-theme="dark"] .role-chips span:nth-child(4){color:var(--ink2)}
+  html[data-theme="dark"] .case{background:rgba(255,255,255,.045)}
+  html[data-theme="dark"] .profile-photo{box-shadow:14px 14px 0 rgba(217,180,92,.14)}
+  html[data-theme="dark"] .project:hover,html[data-theme="dark"] .service:hover,html[data-theme="dark"] .why:hover,
+  html[data-theme="dark"] .post:hover,html[data-theme="dark"] .skill-card:hover,html[data-theme="dark"] .stat:hover{
+    border-color:rgba(217,180,92,.42);box-shadow:0 34px 70px rgba(0,0,0,.58)}
+  @media (max-width:1180px){.hero-main{padding:46px 42px}}
+  @media (max-width:820px){
+    .shell{padding:20px 16px 120px}
+    section{margin-bottom:28px}
+    .topbar{margin-bottom:22px;padding-bottom:16px}
+    .hero-main{padding:36px 26px}
+    .hero-main h1{font-size:clamp(2.9rem,12.5vw,4.2rem)}
+    .hero-lead{font-size:1.02rem}
+    .profile-card{padding:24px 20px}
+    .marquee{margin-bottom:28px}
+    .contact-card{padding:30px 24px}
+    .service,.why,.post,.skill-card{padding:26px 22px}
+  }
+  @media (max-width:560px){
+    .status-pill{display:none}
+    .stats{gap:12px}
+    .stat{padding:20px 16px}
+    .stat .num{font-size:2.25rem}
+    .hero-main .btn-row .btn{flex:1 1 40%;justify-content:center;padding:14px 16px}
+    section>.card-head h2{font-size:2.05rem!important}
+    .project.featured h3{font-size:1.5rem}
+    .why .big{font-size:2.1rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .marquee-track{animation:none}
+    .reveal,.project,.service,.why,.post,.skill-card,.stat,.p-visual img{transition:none}
+    .project:hover,.service:hover,.why:hover,.post:hover,.skill-card:hover,.stat:hover{transform:none}
+  }
 </style>
 </head>
 <body>
+<div id="progress" aria-hidden="true"></div>
 
 <nav class="glass-nav" id="glassNav" aria-label="Portfolio navigation">
   <span class="lens" id="navLens" aria-hidden="true"></span>
@@ -644,6 +810,11 @@
       </div>
     </div>
   </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track">
+    <span>Full-Stack <b>✦</b> Android <b>✦</b> Orbit AI <b>✦</b> REST APIs <b>✦</b> React <b>✦</b> Kotlin <b>✦</b> DSA in Java <b>✦</b> Open to Internships &amp; Freelance <b>✦</b>&nbsp;</span>
+    <span>Full-Stack <b>✦</b> Android <b>✦</b> Orbit AI <b>✦</b> REST APIs <b>✦</b> React <b>✦</b> Kotlin <b>✦</b> DSA in Java <b>✦</b> Open to Internships &amp; Freelance <b>✦</b>&nbsp;</span>
+  </div></div>
 
   <section aria-label="At a glance">
     <div class="stats">
@@ -1443,6 +1614,18 @@
       }).join("") || '<p class="gh-empty">No public repositories yet.</p>';
     }).catch(ghFail);
   } else { ghFail(); }
+
+  /* Scroll progress */
+  var prog = document.getElementById("progress"), progTick = false;
+  function paintProgress(){
+    progTick = false;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = (max > 0 ? Math.min(window.scrollY / max, 1) * 100 : 0) + "%";
+  }
+  window.addEventListener("scroll", function(){
+    if (!progTick) { progTick = true; requestAnimationFrame(paintProgress); }
+  }, { passive: true });
+  paintProgress();
 
 })();
 </script>
