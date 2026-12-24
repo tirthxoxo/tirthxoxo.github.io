@@ -249,8 +249,37 @@
     .status{font-size:12.5px;padding:6px 10px}
     .icon-btn{padding:8px 9px}
   }
+  /* fullscreen + immersive fallback (when the Fullscreen API is blocked, e.g. inside an app webview) */
+  html:fullscreen,html:fullscreen body{height:100%}
+  html:fullscreen .scene{height:100%}
+  html.immersive .scene{position:fixed;inset:0;height:100dvh;z-index:35}
+  html.immersive .hint,html.immersive .desk-icons{display:none}
+  .status .dot{animation:dotPulse 2.4s ease-in-out infinite}
+  @keyframes dotPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.75}}
+  .bubble{will-change:transform,opacity}
+  .sheet.open,.modal.open{will-change:transform,opacity}
+  .sheet,.modal{overscroll-behavior:contain}
+  .field input[type="text"],.field textarea{font-size:16px}
+  .dock-btn:active{transform:scale(.92)}
+  /* touch devices: no stuck hover lift / tooltip after a tap (the stuck "Fullscreen" label) */
+  @media (hover:none){
+    .icon-btn:hover,.desk-icon:hover,.chip:hover,.big-btn:hover{transform:none}
+    .dock-btn:hover{transform:none}
+    .dock-btn:hover::after{opacity:0}
+  }
+  /* short landscape screens (phone fullscreen sideways): dock only, pet gets the room */
+  @media (max-height:520px){
+    .actions{display:none}
+    .hint{display:none}
+    .desk-icons{display:none}
+    .moon{width:52px;height:52px;top:12%}
+    .dock-btn{width:40px;height:40px}
+    .bottom-ui{gap:0;padding-top:6px}
+  }
   @media (prefers-reduced-motion:reduce){
-    .ghost-body,.cloud,.mist,.star,.firefly,.ghost-shadow{animation:none!important}
+    .ghost-body,.cloud,.mist,.star,.firefly,.ghost-shadow,.status .dot{animation:none!important}
+    .bubble,.sheet,.modal,.scrim,.chip,.dock-btn,.icon-btn,.desk-icon,.facing{transition:none!important}
+    #ghostWrap.waving .arm-r,#ghostWrap.talking .mouth-open,#ghostWrap.sleeping .zzz{animation:none!important}
   }
 </style>
 </head>
@@ -519,13 +548,13 @@
 
   /* stars + fireflies */
   var i,s;
-  for(i=0;i<110;i++){
+  for(i=0;i<80;i++){
     s=document.createElement("span");s.className="star";
     var sz=(Math.random()*2.2+1).toFixed(1);
     s.style.cssText="left:"+(Math.random()*100)+"%;top:"+(Math.random()*62)+"%;width:"+sz+"px;height:"+sz+"px;--d:"+(2.2+Math.random()*3.4)+"s;animation-delay:"+(-Math.random()*4)+"s";
     scene.insertBefore(s,scene.firstChild);
   }
-  for(i=0;i<14;i++){
+  for(i=0;i<10;i++){
     s=document.createElement("span");s.className="firefly";
     s.style.cssText="left:"+(4+Math.random()*92)+"%;top:"+(52+Math.random()*30)+"%;--d:"+(7+Math.random()*7)+"s;--x:"+((Math.random()*140-70)|0)+"px;--y:"+(-(30+Math.random()*80)|0)+"px;animation-delay:"+(-Math.random()*8)+"s";
     scene.appendChild(s);
@@ -572,31 +601,63 @@
       customLines=Array.isArray(saved.lines)?saved.lines.filter(function(l){return typeof l==="string"&&l.trim()}).slice(0,30):[],
       speed=(+saved.speed>=15&&+saved.speed<=140)?+saved.speed:55, sleeping=false,
       autoTalk=saved.autoTalk!==false, wandering=saved.wandering!==false, soundOn=saved.soundOn!==false,
-      x=0,y=0,targetX=null,pauseUntil=0,dragging=false,
-      bubbleTimer=null,lastLineText="",audioCtx=null,flashTimers={};
+      x=0,y=0,targetX=null,pauseUntil=0,dragging=false,vx=0,targetDeadline=0,
+      bubbleTimer=null,lastLineText="",audioCtx=null,flashTimers={},
+      sceneW=0,sceneH=0,cachedPetW=158,cachedPetH=170,bottomReserve=242,
+      lastBubbleShift=null,lastBubbleBelow=null;
 
-  function petW(){return wrap.offsetWidth}
-  function petH(){return wrap.offsetHeight}
-  function groundY(){
+  /* Cached measurements: the animation loop never reads layout, so it stays at 60fps. */
+  function measure(){
+    sceneW=scene.clientWidth;sceneH=scene.clientHeight;
+    cachedPetW=wrap.offsetWidth||cachedPetW;
+    cachedPetH=wrap.offsetHeight||cachedPetH;
     var ui=document.querySelector(".bottom-ui");
-    var reserve=(ui?ui.offsetHeight:190)+52;
-    return Math.max(90,scene.clientHeight-reserve-petH());
+    bottomReserve=(ui?ui.offsetHeight:190)+52;
   }
+  function petW(){return cachedPetW}
+  function petH(){return cachedPetH}
+  function groundY(){
+    return Math.max(64,sceneH-bottomReserve-petH());
+  }
+  function maxX(){return Math.max(4,sceneW-petW()-4)}
   function clampPos(){
-    x=Math.max(4,Math.min(scene.clientWidth-petW()-4,x));
-    y=Math.max(70,Math.min(Math.max(70,groundY()),y));
+    x=Math.max(4,Math.min(maxX(),x));
+    y=Math.max(64,Math.min(Math.max(64,groundY()),y));
+    /* A wander target left outside the new bounds (fullscreen/resize/rotation)
+       used to strand Bhootu pushing at the edge forever. Always re-clamp it. */
+    if(targetX!==null)targetX=Math.max(4,Math.min(maxX(),targetX));
   }
   function place(){
-    wrap.style.transform="translate("+x+"px,"+y+"px)";
-    var center=x+petW()/2,half=Math.min(138,scene.clientWidth/2-8);
-    var desired=Math.max(half,Math.min(scene.clientWidth-half,center));
-    bubble.style.setProperty("--bs",(desired-center)+"px");
-    bubble.classList.toggle("below",y<150);
+    wrap.style.transform="translate3d("+x.toFixed(1)+"px,"+y.toFixed(1)+"px,0)";
+    var center=x+petW()/2,half=Math.min(138,sceneW/2-8);
+    var desired=Math.max(half,Math.min(sceneW-half,center));
+    var shift=Math.round((desired-center)*2)/2;
+    if(shift!==lastBubbleShift){lastBubbleShift=shift;bubble.style.setProperty("--bs",shift+"px");}
+    var below=y<150;
+    if(below!==lastBubbleBelow){lastBubbleBelow=below;bubble.classList.toggle("below",below);}
+  }
+  function pickTarget(far){
+    var lo=14,hi=Math.max(lo+10,sceneW-petW()-28),t,tries=0;
+    do{t=lo+Math.random()*(hi-lo);tries++}
+    while(far&&hi-lo>180&&Math.abs(t-x)<130&&tries<14);
+    targetX=Math.max(4,Math.min(maxX(),t));
+    targetDeadline=performance.now()+Math.abs(targetX-x)/Math.max(18,speed)*1000+5000;
   }
   function resetPos(){
-    x=Math.max(10,(scene.clientWidth-petW())/2);
+    measure();
+    x=Math.max(10,(sceneW-petW())/2);
     y=groundY();
-    targetX=null;place();
+    targetX=null;vx=0;place();
+  }
+  /* Re-measure, re-clamp everything and make sure Bhootu visibly keeps moving.
+     Called on fullscreen enter/exit, resize, rotation and tab return. */
+  function recalcBounds(kick){
+    if(typeof applySize==="function")applySize();
+    measure();clampPos();
+    if(kick&&!sleeping&&wandering&&!reduced&&!dragging){
+      pauseUntil=0;pickTarget(true);
+    }
+    place();ensureLoop();
   }
 
   /* soft pop sounds */
@@ -604,7 +665,7 @@
     if(!soundOn)return;
     try{
       if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
-      if(audioCtx.state==="suspended")audioCtx.resume();
+      if(audioCtx.state==="suspended"){var rp=audioCtx.resume();if(rp&&rp.catch)rp.catch(function(){});}
       var o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime;
       o.type=type||"sine";o.frequency.setValueAtTime(freq,t);
       if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,t+dur);
@@ -639,6 +700,7 @@
 
   /* hearts + sparkles */
   function burst(kind,count){
+    if(reduced)count=Math.min(count||12,4);
     var rect=wrap.getBoundingClientRect(),srect=scene.getBoundingClientRect();
     var cx=rect.left-srect.left+rect.width/2,cy=rect.top-srect.top+rect.height*0.42;
     var glyphs=kind==="hearts"?["♥","♥","♡"]:["✦","✧","★"];
@@ -657,7 +719,12 @@
         {transform:"translate(calc(-50% + "+(dx*0.55)+"px),calc(-50% + "+(dy*0.6)+"px)) scale(1.15) rotate("+(rot*0.6)+"deg)",opacity:1,offset:0.35},
         {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px)) scale(.8) rotate("+rot+"deg)",opacity:0}
       ],{duration:1050+Math.random()*650,easing:"cubic-bezier(.22,.8,.36,1)"});
-      (function(node,a){a.onfinish=function(){node.remove()}})(el,anim);
+      (function(node,a){
+        var done=false;
+        function clean(){if(!done){done=true;node.remove();}}
+        a.onfinish=clean;a.oncancel=clean;
+        setTimeout(clean,2200); /* never leak particle nodes if WAAPI is interrupted */
+      })(el,anim);
     }
   }
 
@@ -689,7 +756,8 @@
   }
   function doSleepToggle(){ sleeping?wake():sleep(); }
   function sleep(){
-    sleeping=true;wrap.classList.add("sleeping");targetX=null;
+    sleeping=true;wrap.classList.add("sleeping");wrap.classList.remove("talking");
+    targetX=null;vx=0;
     document.getElementById("sleepLbl").textContent="Wake";
     setStatus(petName+" is sleeping",true);
     say(pickLine(SLEEP_LINES),3000);tone(523,0.4,"sine",0.04,262);
@@ -700,7 +768,7 @@
     setStatus(petName+" is awake",false);
     flashClass("happy",600);say(pickLine(WAKE_LINES));burst("sparkles",10);
     tone(784,0.2,"sine",0.05,1046);
-    pauseUntil=performance.now()+600;
+    pauseUntil=performance.now()+600;targetX=null;ensureLoop();
   }
 
   document.getElementById("talkBtn").addEventListener("click",function(){doTalk()});
@@ -728,9 +796,12 @@
   });
 
   /* drag + tap + double tap */
-  var dragOffX=0,dragOffY=0,downX=0,downY=0,downT=0,moved=false,lastTap=0,tapTimer=null;
+  var dragOffX=0,dragOffY=0,downX=0,downY=0,downT=0,moved=false,lastTap=0,tapTimer=null,activePointer=null;
+  wrap.addEventListener("contextmenu",function(e){e.preventDefault();});
   wrap.addEventListener("pointerdown",function(e){
-    dragging=true;moved=false;
+    if(activePointer!==null)return; /* ignore a second finger mid-drag */
+    activePointer=e.pointerId;
+    dragging=true;moved=false;vx=0;
     downX=e.clientX;downY=e.clientY;downT=performance.now();
     var sr=scene.getBoundingClientRect();
     dragOffX=(e.clientX-sr.left)-x;dragOffY=(e.clientY-sr.top)-y;
@@ -739,7 +810,7 @@
     hint.classList.add("gone");
   });
   wrap.addEventListener("pointermove",function(e){
-    if(!dragging)return;
+    if(!dragging||e.pointerId!==activePointer)return;
     if(Math.abs(e.clientX-downX)+Math.abs(e.clientY-downY)>7)moved=true;
     if(moved){
       var sr=scene.getBoundingClientRect();
@@ -748,8 +819,8 @@
     }
   });
   function endDrag(e){
-    if(!dragging)return;
-    dragging=false;wrap.classList.remove("dragging");
+    if(!dragging||e.pointerId!==activePointer)return;
+    dragging=false;activePointer=null;wrap.classList.remove("dragging");
     var now=performance.now();
     if(!moved&&now-downT<450){
       if(now-lastTap<380){ lastTap=0; clearTimeout(tapTimer); doTalk(); }
@@ -760,32 +831,63 @@
     }
   }
   wrap.addEventListener("pointerup",endDrag);
-  wrap.addEventListener("pointercancel",function(){dragging=false;wrap.classList.remove("dragging")});
+  wrap.addEventListener("pointercancel",function(e){
+    if(e.pointerId!==activePointer)return;
+    dragging=false;activePointer=null;wrap.classList.remove("dragging");
+    pauseUntil=performance.now()+800;targetX=null;ensureLoop();
+  });
   wrap.addEventListener("keydown",function(e){
     if(e.key==="Enter"||e.key===" "){e.preventDefault();doHearts(true);}
     if(e.key==="ArrowLeft"){e.preventDefault();x-=26;wrap.classList.add("face-left");clampPos();place();}
     if(e.key==="ArrowRight"){e.preventDefault();x+=26;wrap.classList.remove("face-left");clampPos();place();}
   });
 
-  /* wandering */
-  var lastFrame=performance.now();
-  function frame(now){
-    var dt=Math.min(0.05,(now-lastFrame)/1000);lastFrame=now;
-    if(!dragging&&!sleeping&&wandering&&!reduced&&now>pauseUntil){
-      if(targetX===null||Math.abs(targetX-x)<4){
-        if(targetX!==null&&Math.random()<0.55)pauseUntil=now+900+Math.random()*2200;
-        targetX=14+Math.random()*Math.max(20,scene.clientWidth-petW()-28);
-      }else{
-        var dir=targetX>x?1:-1;
-        x+=dir*speed*dt;
-        wrap.classList.toggle("face-left",dir<0);
-        var gy=groundY();
-        y+=(gy-y)*Math.min(1,dt*1.6);
-        clampPos();place();
-      }
-    }
-    requestAnimationFrame(frame);
+  /* wandering: one rAF loop, transform-only, velocity eased in/out so
+     starts, stops and turns are smooth instead of snapping. The next frame
+     is scheduled first, so an error can never kill the loop. */
+  var lastFrame=performance.now(),rafId=null,loopRunning=false,lastFrameWall=performance.now();
+  function ensureLoop(){
+    if(loopRunning)return;
+    loopRunning=true;lastFrame=performance.now();
+    rafId=requestAnimationFrame(frame);
   }
+  function frame(now){
+    rafId=requestAnimationFrame(frame);
+    lastFrameWall=performance.now();
+    var dt=(now-lastFrame)/1000;lastFrame=now;
+    if(!(dt>0))return;
+    if(dt>0.05)dt=0.05; /* tab was hidden / fullscreen switched: no teleport jump */
+    if(dragging||sleeping||!wandering||reduced)return;
+    if(now<pauseUntil){vx=0;return;}
+    if(targetX===null){pickTarget(false);return;}
+    var dist=targetX-x,adist=Math.abs(dist);
+    if(adist<5||now>targetDeadline){
+      /* arrived (or stalled against a bound): rest a moment, then wander on */
+      vx=0;targetX=null;
+      if(Math.random()<0.6)pauseUntil=now+900+Math.random()*2200;
+      return;
+    }
+    var dir=dist>0?1:-1;
+    /* ease out near the target, ease in from rest */
+    var desired=dir*speed*Math.max(0.22,Math.min(1,adist/110));
+    vx+=(desired-vx)*Math.min(1,dt*3.2);
+    x+=vx*dt;
+    if(Math.abs(vx)>8)wrap.classList.toggle("face-left",vx<0);
+    var gy=groundY();
+    y+=(gy-y)*Math.min(1,dt*2.1);
+    clampPos();place();
+  }
+  /* Watchdog: if rAF ever stalls while the page is visible (some mobile
+     webviews pause it across a fullscreen switch), restart the loop. */
+  setInterval(function(){
+    if(document.hidden)return;
+    if(performance.now()-lastFrameWall>1600){
+      if(rafId!==null)cancelAnimationFrame(rafId);
+      loopRunning=false;lastFrameWall=performance.now();
+      pauseUntil=0;if(targetX!==null)pickTarget(true);
+      ensureLoop();
+    }
+  },900);
 
   /* blinking + auto chatter */
   (function blink(){
@@ -807,16 +909,18 @@
   /* panels */
   var lastFocus=null;
   function openPanel(el){
-    lastFocus=document.activeElement;
+    var opener=document.activeElement;
     closePanels();
+    lastFocus=opener;
     el.classList.add("open");el.setAttribute("aria-hidden","false");
     scrim.classList.add("open");
     var c=el.querySelector("[data-close]");if(c)c.focus();
   }
   function closePanels(){
+    var wasOpen=sheet.classList.contains("open")||modal.classList.contains("open");
     [sheet,modal].forEach(function(el){el.classList.remove("open");el.setAttribute("aria-hidden","true")});
     scrim.classList.remove("open");
-    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+    if(wasOpen&&lastFocus&&lastFocus.focus)lastFocus.focus();
     lastFocus=null;
   }
   document.getElementById("settingsBtn").addEventListener("click",function(){openPanel(sheet)});
@@ -827,15 +931,64 @@
   });
   document.addEventListener("keydown",function(e){if(e.key==="Escape")closePanels()});
 
-  /* fullscreen */
-  function toggleFullscreen(){
-    var el=document.documentElement;
-    if(document.fullscreenElement){document.exitFullscreen().catch(function(){});}
-    else if(el.requestFullscreen){el.requestFullscreen().catch(function(){say("Fullscreen is not available here, but I still love this corner.",3200)});}
-    else say("Fullscreen is not available here, but I still love this corner.",3200);
+  /* fullscreen, with an immersive fallback for webviews/iframes that block
+     the Fullscreen API (the tap must never look dead, and Bhootu must keep
+     floating either way). Note: some browsers return undefined instead of a
+     Promise from requestFullscreen/exitFullscreen, so never chain .catch
+     blindly — that used to throw. */
+  var fsBtn=document.getElementById("fsBtn"),immersive=false,fsWanted=false;
+  function isFullscreen(){return !!(document.fullscreenElement||document.webkitFullscreenElement);}
+  function updateFsBtn(){
+    var on=isFullscreen()||immersive;
+    fsBtn.setAttribute("aria-pressed",String(on));
+    fsBtn.setAttribute("aria-label",on?"Exit fullscreen":"Toggle fullscreen");
+    var lbl=fsBtn.querySelector(".lbl");if(lbl)lbl.textContent=on?"Exit full":"Fullscreen";
   }
-  document.getElementById("fsBtn").addEventListener("click",toggleFullscreen);
+  function enterImmersive(){
+    if(immersive)return;
+    immersive=true;document.documentElement.classList.add("immersive");
+    updateFsBtn();
+    requestAnimationFrame(function(){recalcBounds(true);});
+    if(!sleeping)say("Fullscreen mode! Watch me float everywhere.",3000);
+  }
+  function exitImmersive(){
+    immersive=false;document.documentElement.classList.remove("immersive");
+    updateFsBtn();
+    requestAnimationFrame(function(){recalcBounds(true);});
+  }
+  function toggleFullscreen(){
+    if(immersive){exitImmersive();return;}
+    if(isFullscreen()){
+      fsWanted=false;
+      try{
+        var xp=(document.exitFullscreen||document.webkitExitFullscreen).call(document);
+        if(xp&&xp.catch)xp.catch(function(){});
+      }catch(e){}
+      return;
+    }
+    var el=document.documentElement;
+    var req=el.requestFullscreen||el.webkitRequestFullscreen;
+    if(!req||document.fullscreenEnabled===false){enterImmersive();return;}
+    fsWanted=true;
+    try{
+      var p=req.call(el);
+      if(p&&p.catch)p.catch(function(){if(fsWanted)enterImmersive();});
+    }catch(e){enterImmersive();return;}
+    /* Some webviews silently ignore the request: fall back if nothing happened. */
+    setTimeout(function(){if(fsWanted&&!isFullscreen()&&!immersive)enterImmersive();},650);
+  }
+  fsBtn.addEventListener("click",toggleFullscreen);
   document.getElementById("helpFsBtn").addEventListener("click",function(){closePanels();toggleFullscreen();});
+  function onFullscreenChange(){
+    fsWanted=isFullscreen();
+    updateFsBtn();
+    /* Bounds changed under Bhootu: re-measure, un-stick the target, keep moving. */
+    requestAnimationFrame(function(){recalcBounds(true);});
+    setTimeout(function(){recalcBounds(false);},280);
+    if(isFullscreen()&&!sleeping)say("Fullscreen! Now I can float everywhere.",3000);
+  }
+  document.addEventListener("fullscreenchange",onFullscreenChange);
+  document.addEventListener("webkitfullscreenchange",onFullscreenChange);
 
   /* settings */
   var nameInput=document.getElementById("nameInput"),
@@ -848,9 +1001,13 @@
   function sizeLabel(v){return v<120?"· pocket":v<175?"· classic":"· jumbo"}
   function applySpeed(){speed=+speedRange.value;speedVal.textContent=speedLabel(speed)}
   function applySize(){
-    document.documentElement.style.setProperty("--pet-size",sizeRange.value+"px");
-    sizeVal.textContent=sizeLabel(+sizeRange.value);
-    clampPos();place();
+    /* Cap the effective size on short screens so Bhootu never hides behind the dock. */
+    var wanted=+sizeRange.value,cap=wanted;
+    if(scene.clientHeight&&scene.clientHeight<560)
+      cap=Math.max(88,Math.min(wanted,Math.floor(scene.clientHeight*0.36)));
+    document.documentElement.style.setProperty("--pet-size",cap+"px");
+    sizeVal.textContent=sizeLabel(wanted);
+    measure();clampPos();place();
   }
   nameInput.value=petName;nameTag.textContent=petName;
   linesInput.value=customLines.join("\n");
@@ -886,13 +1043,38 @@
     });
   }
   bindToggle("autoTalkToggle",function(on){autoTalk=on});
-  bindToggle("wanderToggle",function(on){wandering=on;targetX=null});
+  bindToggle("wanderToggle",function(on){wandering=on;targetX=null;vx=0;if(on)recalcBounds(true);});
   bindToggle("soundToggle",function(on){soundOn=on;if(on)tone(880,0.15,"sine",0.05,1174)});
 
-  window.addEventListener("resize",function(){clampPos();place()});
-  document.addEventListener("fullscreenchange",function(){setTimeout(function(){clampPos();place()},60)});
+  /* Every size/visibility change re-measures, re-clamps and resumes motion. */
+  var resizeQueued=false;
+  function onResize(){
+    if(resizeQueued)return;resizeQueued=true;
+    requestAnimationFrame(function(){resizeQueued=false;recalcBounds(false);});
+  }
+  window.addEventListener("resize",onResize);
+  window.addEventListener("orientationchange",function(){setTimeout(function(){recalcBounds(true)},120);});
+  if(window.visualViewport)window.visualViewport.addEventListener("resize",onResize);
+  if(window.ResizeObserver){
+    var ro=new ResizeObserver(onResize);
+    ro.observe(scene);
+    var bu=document.querySelector(".bottom-ui");if(bu)ro.observe(bu);
+  }
+  document.addEventListener("visibilitychange",function(){
+    if(!document.hidden){pauseUntil=0;lastFrameWall=performance.now();recalcBounds(true);}
+  });
+  window.addEventListener("pageshow",function(){recalcBounds(true);});
+  window.addEventListener("focus",function(){ensureLoop();});
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&immersive)exitImmersive();
+  });
+  var motionQuery=window.matchMedia("(prefers-reduced-motion: reduce)");
+  function onMotionChange(){reduced=motionQuery.matches;if(!reduced)recalcBounds(true);}
+  if(motionQuery.addEventListener)motionQuery.addEventListener("change",onMotionChange);
+  window.addEventListener("load",function(){recalcBounds(false);});
+
   resetPos();
-  requestAnimationFrame(frame);
+  ensureLoop();
   setTimeout(function(){say("Hello! I am "+petName+", your friendly ghost. Tap me!",4200);doWaveSilent();},650);
   function doWaveSilent(){flashClass("waving",1750)}
   setTimeout(function(){hint.classList.add("gone")},9000);
