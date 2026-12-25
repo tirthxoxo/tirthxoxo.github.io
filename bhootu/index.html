@@ -232,7 +232,8 @@
     .icon-btn{padding:9px 12px}
     .status{font-size:13.5px;padding:7px 12px}
     .topbar{gap:6px;padding-left:10px;padding-right:10px}
-    .status{max-width:42vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .status{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden}
+    .icon-btn{flex:none}
     .status #statusText{overflow:hidden;text-overflow:ellipsis}
     .dock{gap:4px;padding:8px;max-width:96vw}
     .dock-btn{width:40px;height:40px;border-radius:12px}
@@ -256,7 +257,7 @@
   .chip{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 8px 20px rgba(2,4,24,.32)}
   .dock{background:linear-gradient(180deg,rgba(38,46,102,.55),rgba(16,21,54,.55))}
   .bubble{border:1px solid rgba(35,41,70,.08)}
-  .desk-icons{top:152px}
+  .desk-icons{top:188px}
   .mood{position:absolute;left:14px;top:calc(68px + env(safe-area-inset-top,0px));z-index:30;
     display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;
     background:var(--glass);border:1px solid var(--glass-line);backdrop-filter:blur(12px);
@@ -337,7 +338,7 @@
   @media (max-width:640px){
     .mood{left:10px;top:calc(64px + env(safe-area-inset-top,0px));padding:6px 11px;font-size:12.5px}
     .mood-track{width:46px}
-    .watermark{top:calc(106px + env(safe-area-inset-top,0px))}
+    .watermark{top:calc(168px + env(safe-area-inset-top,0px))}
   }
   @media (max-height:520px){ .mood{display:none} }
   /* fullscreen + immersive fallback (when the Fullscreen API is blocked, e.g. inside an app webview) */
@@ -373,6 +374,98 @@
     #ghostWrap.waving .arm-r,#ghostWrap.talking .mouth-open,#ghostWrap.sleeping .zzz{animation:none!important}
   }
 </style>
+
+<style>
+  /* ----- desktop-pet life layer ----- */
+  .life-panel{position:absolute;left:14px;top:calc(112px + env(safe-area-inset-top,0px));z-index:29;
+    max-width:230px;padding:9px 14px;border-radius:16px;background:var(--glass);border:1px solid var(--glass-line);
+    backdrop-filter:blur(12px);font-weight:700;font-size:13px;line-height:1.4}
+  .life-panel b{font-family:"Baloo 2",cursive;font-size:14.5px;display:block}
+  .life-panel span{color:var(--muted)}
+  body.day .life-panel span{color:#46507a}
+  .blanket{position:absolute;left:5%;right:5%;bottom:2%;height:36%;z-index:3;border-radius:46% 46% 18px 18px/70% 70% 18px 18px;
+    background:repeating-linear-gradient(115deg,#9d8cff 0 16px,#8b7bff 16px 32px,#ff8fab 32px 40px);
+    box-shadow:inset 0 6px 0 rgba(255,255,255,.45),0 10px 20px rgba(10,16,60,.35);
+    opacity:0;transform:translateY(16px) scale(.94);transition:opacity .45s,transform .45s cubic-bezier(.34,1.4,.64,1);pointer-events:none}
+  #ghostWrap.blanket-on .blanket{opacity:1;transform:translateY(0) scale(1)}
+  #ghostWrap.dancing .ghost-body{animation:danceBounce .46s ease-in-out infinite alternate}
+  @keyframes danceBounce{from{transform:translateY(0) rotate(-6deg) scale(1.03,.96)}to{transform:translateY(-20px) rotate(6deg) scale(.97,1.05)}}
+  #ghostWrap.dancing .arm-r{animation:wave .34s ease-in-out infinite alternate}
+  #ghostWrap.dancing .arm-l{animation:waveL .34s ease-in-out infinite alternate}
+  @keyframes waveL{from{transform:rotate(40deg)}to{transform:rotate(74deg)}}
+  #ghostWrap.sitting .ghost-svg{transform:scale(1.04,.94);transform-origin:50% 92%}
+  .ghost-svg{transition:transform .4s}
+  #ghostWrap.inspecting .ghost-svg{transform:rotate(-5deg)}
+  #ghostWrap.peeking .ghost-svg{transform:rotate(4deg)}
+  .snow-layer{position:absolute;inset:0;z-index:28;pointer-events:none;overflow:hidden;display:none}
+  body.snowing .snow-layer{display:block}
+  .flake{position:absolute;top:-4%;border-radius:50%;background:#fff;opacity:.9;
+    box-shadow:0 0 7px rgba(255,255,255,.9);animation:snowFall linear infinite}
+  @keyframes snowFall{from{transform:translate(0,-5vh)}to{transform:translate(var(--sway,30px),108vh)}}
+  .snowman{position:absolute;bottom:172px;z-index:6;width:64px;height:92px;pointer-events:none;display:none}
+  body.snowing .snowman{display:block}
+  .snowman i{position:absolute;left:50%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 36% 30%,#fff,#dbe9ff);display:block}
+  .snowman .b1{width:62px;height:62px;bottom:0}.snowman .b2{width:44px;height:44px;bottom:48px}
+  .snowman .scarf{position:absolute;left:50%;bottom:76px;width:40px;height:10px;border-radius:6px;background:#ff5d8f;transform:translateX(-50%) rotate(-4deg)}
+  .snowman .eye{position:absolute;top:14px;width:5px;height:5px;border-radius:50%;background:#232946}
+  .snowman .carrot{position:absolute;left:50%;top:21px;width:16px;height:5px;background:#ff8c42;clip-path:polygon(0 0,100% 50%,0 100%)}
+  .paper{position:absolute;left:0;top:0;z-index:27;width:26px;height:34px;border-radius:3px;background:#fff;
+    box-shadow:0 6px 14px rgba(2,4,24,.35);pointer-events:none}
+  .paper::after{content:"";position:absolute;left:5px;right:5px;top:8px;height:3px;border-radius:2px;background:#c9d8ff;
+    box-shadow:0 7px 0 #e3ebff,0 14px 0 #c9d8ff}
+  /* side menu */
+  .side-menu{position:fixed;z-index:42;top:0;left:0;height:100dvh;width:min(370px,94vw);
+    background:linear-gradient(180deg,#171e4a,#10163a);border-right:1px solid var(--glass-line);
+    transform:translateX(-106%);visibility:hidden;transition:transform .32s cubic-bezier(.32,.9,.3,1),visibility 0s .32s;
+    padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    overflow-y:auto;overscroll-behavior:contain;box-shadow:24px 0 60px rgba(0,0,0,.5);color:var(--ink)}
+  .side-menu.open{transform:translateX(0);visibility:visible;transition:transform .32s cubic-bezier(.32,.9,.3,1)}
+  .side-menu h2{font-family:"Baloo 2",cursive;font-size:25px;margin:0 40px 2px 0}
+  .side-menu .sub{color:var(--muted);font-size:13.5px;font-weight:600;margin:0 0 14px}
+  .menu-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+  .menu-tab{padding:8px 13px;border-radius:999px;border:1px solid var(--glass-line);background:rgba(8,12,36,.6);
+    color:var(--muted);font-family:"Baloo 2",cursive;font-weight:700;font-size:14px}
+  .menu-tab[aria-selected="true"]{background:linear-gradient(135deg,var(--pink),var(--pink2));color:#fff;border-color:transparent}
+  .menu-pane{display:none}.menu-pane.active{display:block}
+  .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .menu-act{padding:13px 10px;border-radius:16px;border:1px solid var(--glass-line);background:rgba(8,12,36,.55);
+    color:var(--ink);font-family:"Baloo 2",cursive;font-weight:700;font-size:15px;transition:transform .15s,background .15s}
+  .menu-act:hover{background:rgba(48,58,122,.7);transform:translateY(-2px)}
+  .menu-act.wide{grid-column:1/-1}
+  .menu-act[aria-pressed="true"]{background:linear-gradient(135deg,var(--violet),#6d5df6);color:#fff}
+  .menu-note{color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.55}
+  .day-card{background:rgba(8,12,36,.55);border:1px solid var(--glass-line);border-radius:18px;padding:15px 17px;margin-bottom:12px}
+  .day-card b{font-family:"Baloo 2",cursive;font-size:17px;display:block;margin-bottom:3px}
+  .day-card span{color:var(--muted);font-weight:600;font-size:14px;line-height:1.5}
+  .memory-list,.task-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .memory-list li{background:rgba(8,12,36,.55);border:1px solid var(--glass-line);border-radius:14px;padding:10px 13px;
+    font-weight:600;font-size:14px;line-height:1.45}
+  .memory-list time{display:block;color:var(--gold);font-size:12px;font-weight:800;margin-bottom:2px}
+  .task-form{display:flex;gap:8px;margin-bottom:12px}
+  .task-form input{flex:1;min-width:0;border-radius:13px;border:1px solid var(--glass-line);background:rgba(8,12,36,.65);
+    color:var(--ink);padding:11px 13px;font-family:inherit;font-size:16px;font-weight:600}
+  .task-form button{padding:11px 17px;border:0;border-radius:13px;background:linear-gradient(135deg,var(--pink),var(--pink2));
+    color:#fff;font-family:"Baloo 2",cursive;font-weight:800;font-size:15px}
+  .task-list li{display:flex;align-items:center;gap:10px;background:rgba(8,12,36,.55);border:1px solid var(--glass-line);
+    border-radius:14px;padding:10px 12px;font-weight:700;font-size:14.5px}
+  .task-list input[type="checkbox"]{width:21px;height:21px;accent-color:var(--pink2);flex:none}
+  .task-list .t-text{flex:1;overflow-wrap:anywhere}
+  .task-list li.done .t-text{text-decoration:line-through;color:var(--muted)}
+  .task-del{border:0;background:none;color:var(--muted);font-size:16px;font-weight:800;padding:4px 6px}
+  .side-menu .close-x{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));right:16px;width:36px;height:36px;
+    border-radius:50%;border:1px solid var(--glass-line);background:rgba(8,12,36,.6);color:var(--ink);font-weight:800;display:grid;place-items:center}
+  @media (max-width:640px){
+    #helpBtn{display:none}
+    .life-panel{left:10px;top:calc(104px + env(safe-area-inset-top,0px));max-width:188px;padding:7px 11px;font-size:12px}
+    .life-panel b{font-size:13px}
+    .snowman{bottom:218px;transform:scale(.78)}
+  }
+  @media (max-height:520px){.life-panel{display:none}}
+  @media (prefers-reduced-motion:reduce){
+    #ghostWrap.dancing .ghost-body,#ghostWrap.dancing .arm-r,#ghostWrap.dancing .arm-l,.flake{animation:none!important}
+    .side-menu,.blanket{transition:none!important}
+  }
+</style>
 </head>
 <body>
 <main class="scene" id="scene" aria-label="Bhootu, your cute ghost desktop pet">
@@ -391,6 +484,10 @@
   <div class="mist" aria-hidden="true"></div>
 
   <div class="topbar">
+    <button class="icon-btn" id="menuBtn" aria-label="Open Bhootu menu" aria-haspopup="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      <span class="lbl">Menu</span>
+    </button>
     <span class="status" id="statusPill"><span class="dot"></span><span id="statusText">Bhootu is awake</span></span>
     <span class="spacer"></span>
     <button class="icon-btn" id="themeBtn" aria-label="Switch to day scene" aria-pressed="false">
@@ -417,7 +514,9 @@
     <span id="moodText">Happy</span>
   </span>
 
-  <p class="hint" id="hint">Tap Bhootu for hearts · feed, play, drag · Bhootu watches your cursor</p>
+  <div class="life-panel" id="lifePanel" role="status"><b id="lifeMood">Feeling happy</b><span id="lifeActivity">Watching you work</span></div>
+
+  <p class="hint" id="hint">Tap Bhootu for hearts · open Menu for diary, tasks and dance · drag to move</p>
 
   <nav class="desk-icons" aria-label="Desktop shortcuts">
     <button class="desk-icon" data-line="I checked your photos. The moon ones are my favourite.">
@@ -439,6 +538,11 @@
       <span class="tile" style="background:linear-gradient(140deg,#4da3ff,#3563e9)">
         <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>
       </span>Mail
+    </button>
+    <button class="desk-icon" id="folderIcon" data-line="Your files are tidy. I only played with one folder.">
+      <span class="tile" style="background:linear-gradient(140deg,#7bf1c8,#1fae8a)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8A2 2 0 0 1 21 9.5v8A2 2 0 0 1 19 19.5H5A2 2 0 0 1 3 17.5z"/></svg>
+      </span>Files
     </button>
   </nav>
 
@@ -518,9 +622,14 @@
         </g>
       </svg>
     </div>
+    <div class="blanket" aria-hidden="true"></div>
     <div class="ghost-shadow" aria-hidden="true"></div>
     <div class="name-tag" id="nameTag">Bhootu</div>
   </div>
+
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+  <div class="snowman" style="left:4%" aria-hidden="true"><i class="b1"></i><i class="b2"><span class="eye" style="left:13px"></span><span class="eye" style="right:13px"></span><span class="carrot"></span></i><span class="scarf"></span></div>
+  <div class="snowman" style="right:4%;transform:scale(.82)" aria-hidden="true"><i class="b1"></i><i class="b2"><span class="eye" style="left:13px"></span><span class="eye" style="right:13px"></span><span class="carrot"></span></i><span class="scarf" style="background:#6d5df6"></span></div>
 
   <button id="ball" aria-label="Play ball. Tap it to bounce."><span class="score" id="ballScore">0</span></button>
   <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
@@ -555,6 +664,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a15 15 0 0 1 0 18M3.5 9h17M3.5 15h17"/></svg>
         Play
       </button>
+      <button class="chip" id="danceBtn" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="16.5" cy="15" r="2.6"/></svg>
+        Dance
+      </button>
       <button class="chip" id="cardBtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.4"/><path d="M8.5 6l1.4-2.4h4.2L15.5 6"/></svg>
         Card
@@ -587,6 +700,96 @@
   </div>
   <div class="watermark">Bhootu by Tirth Darji</div>
 </main>
+
+
+<aside class="side-menu" id="sideMenu" aria-label="Bhootu menu" aria-hidden="true">
+  <button class="close-x" data-close aria-label="Close menu">✕</button>
+  <h2 id="menuTitle">Bhootu's corner</h2>
+  <p class="sub" id="menuSub">Feeling happy · watching you work</p>
+  <div class="menu-tabs" role="tablist" aria-label="Menu sections">
+    <button class="menu-tab" role="tab" data-pane="talk" aria-selected="true">Talk</button>
+    <button class="menu-tab" role="tab" data-pane="day" aria-selected="false">My Day</button>
+    <button class="menu-tab" role="tab" data-pane="memory" aria-selected="false">Memory</button>
+    <button class="menu-tab" role="tab" data-pane="tasks" aria-selected="false">Tasks</button>
+    <button class="menu-tab" role="tab" data-pane="behaviour" aria-selected="false">Behaviour</button>
+    <button class="menu-tab" role="tab" data-pane="senses" aria-selected="false">Senses</button>
+    <button class="menu-tab" role="tab" data-pane="settings" aria-selected="false">Settings</button>
+  </div>
+
+  <section class="menu-pane active" data-pane="talk">
+    <div class="menu-grid">
+      <button class="menu-act" data-menu-act="talk">Talk to me</button>
+      <button class="menu-act" data-menu-act="wave">Wave</button>
+      <button class="menu-act" data-menu-act="boo">Boo!</button>
+      <button class="menu-act" data-menu-act="hearts">Hearts</button>
+      <button class="menu-act" data-menu-act="feed">Feed candy</button>
+      <button class="menu-act" data-menu-act="play">Play ball</button>
+      <button class="menu-act wide" data-menu-act="dance">Dance to music</button>
+    </div>
+    <p class="menu-note">Double-tap Bhootu to chat, tap once for hearts, or drag your ghost anywhere on the screen.</p>
+  </section>
+
+  <section class="menu-pane" data-pane="day">
+    <div class="day-card"><b id="dayDate">Today</b><span id="dayMood">Feeling happy. Watching you work.</span></div>
+    <div class="day-card"><b>Focus break</b><span id="focusText">Bhootu naps under a blanket for 5 minutes, then wakes you gently. Rest your eyes too.</span></div>
+    <div class="menu-grid">
+      <button class="menu-act wide" id="focusBtn">Start 5-minute break</button>
+      <button class="menu-act" id="snowBtn" aria-pressed="false">Snow day</button>
+      <button class="menu-act" id="annoyBtn" aria-pressed="false">Annoy mode</button>
+    </div>
+    <p class="menu-note">Annoy mode is gentle: a little poke and a silly line now and then, never anything mean.</p>
+  </section>
+
+  <section class="menu-pane" data-pane="memory">
+    <p class="menu-note">Bhootu's diary of your time together, kept on this device.</p>
+    <ul class="memory-list" id="memoryList"></ul>
+    <p class="menu-note" id="memoryEmpty">No memories yet. Feed, play or dance with Bhootu and it will write them here.</p>
+    <button class="menu-act wide" id="memoryClear" style="width:100%;margin-top:10px">Clear diary</button>
+  </section>
+
+  <section class="menu-pane" data-pane="tasks">
+    <form class="task-form" id="taskForm">
+      <input type="text" id="taskInput" maxlength="80" placeholder="Add a task for today" autocomplete="off" aria-label="New task">
+      <button type="submit">Add</button>
+    </form>
+    <ul class="task-list" id="taskList"></ul>
+    <p class="menu-note" id="taskEmpty">No tasks yet. Add one and Bhootu will cheer when you finish it.</p>
+  </section>
+
+  <section class="menu-pane" data-pane="behaviour">
+    <div class="menu-grid">
+      <button class="menu-act" id="livelyBtn" aria-pressed="true">Lively brain</button>
+      <button class="menu-act" id="chaseBtn" aria-pressed="false">Chase cursor</button>
+      <button class="menu-act" data-menu-act="watch">Sit and watch</button>
+      <button class="menu-act" data-menu-act="perch">Perch up high</button>
+      <button class="menu-act" data-menu-act="peek">Peek and hide</button>
+      <button class="menu-act" data-menu-act="inspect">Inspect screen</button>
+      <button class="menu-act" data-menu-act="files">Play with files</button>
+      <button class="menu-act" data-menu-act="wander">Wander off</button>
+    </div>
+    <p class="menu-note">With the lively brain on, Bhootu chooses on its own: wandering, perching on the dock, peeking from the edge, inspecting your icons, or sitting to watch you work.</p>
+  </section>
+
+  <section class="menu-pane" data-pane="senses">
+    <div class="menu-grid">
+      <button class="menu-act" data-menu-act="theme">Day / night</button>
+      <button class="menu-act" data-menu-act="snow">Snow day</button>
+      <button class="menu-act" data-menu-act="dance">Music dance</button>
+      <button class="menu-act" data-menu-act="sparkle">Sparkles</button>
+    </div>
+    <p class="menu-note">Bhootu's eyes follow your cursor or finger, it blinks, and it hears soft pops when sound is on in Settings.</p>
+  </section>
+
+  <section class="menu-pane" data-pane="settings">
+    <div class="menu-grid">
+      <button class="menu-act wide" data-menu-act="settings">Name, lines, size and speed</button>
+      <button class="menu-act wide" data-menu-act="card">Save a Bhootu card</button>
+      <button class="menu-act wide" data-menu-act="guide">Phone and laptop guide</button>
+    </div>
+    <p class="menu-note">Accessories, reminders, auto chatter and sound live in Settings too.</p>
+  </section>
+  <p class="sheet-foot">Bhootu by Tirth Darji</p>
+</aside>
 
 <div class="scrim" id="scrim"></div>
 
@@ -708,7 +911,7 @@
       statusText=document.getElementById("statusText"),
       hint=document.getElementById("hint"),
       scrim=document.getElementById("scrim"),
-      sheet=document.getElementById("settingsSheet"),
+      sheet=document.getElementById("settingsSheet"),sideMenu=document.getElementById("sideMenu"),
       modal=document.getElementById("helpModal"),
       reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -789,7 +992,8 @@
       name:petName,lines:customLines,speed:speed,
       size:+document.getElementById("sizeRange").value,
       autoTalk:autoTalk,wandering:wandering,soundOn:soundOn,
-      mood:mood,accessory:accessory,day:themeDay,water:waterOn,breaks:breakOn
+      mood:mood,accessory:accessory,day:themeDay,water:waterOn,breaks:breakOn,
+      snow:snowOn,annoy:annoyOn,chase:chaseOn,lively:livelyOn,tasks:tasks,memory:memoryLog
     }))}catch(e){}
   }
   var petName=(typeof saved.name==="string"&&saved.name.trim())?saved.name.trim().slice(0,18):"Bhootu",
@@ -826,7 +1030,7 @@
     if(targetX!==null)targetX=Math.max(4,Math.min(maxX(),targetX));
   }
   function place(){
-    wrap.style.transform="translate3d("+x.toFixed(1)+"px,"+y.toFixed(1)+"px,0)";
+    wrap.style.transform="translate3d("+(x+(typeof peekOffset==="number"?peekOffset:0)).toFixed(1)+"px,"+y.toFixed(1)+"px,0)";
     var center=x+petW()/2,half=Math.min(138,sceneW/2-8);
     var desired=Math.max(half,Math.min(sceneW-half,center));
     var shift=Math.round((desired-center)*2)/2;
@@ -955,6 +1159,7 @@
     var label=mood>=85?"Loved":mood>=65?"Happy":mood>=45?"Content":mood>=30?"Sleepy":"Needs love";
     moodText.textContent=label;
     moodPill.setAttribute("aria-label",petName+" mood: "+label+", "+mood+" percent");
+    if(typeof updateLifePanel==="function")updateLifePanel();
   }
   function addMood(d){mood+=d;renderMood();saveSettings();}
   setInterval(function(){addMood(sleeping?3:-1);},60000);
@@ -1253,19 +1458,22 @@
   }
   function doSleepToggle(){ sleeping?wake():sleep(); }
   function sleep(){
-    sleeping=true;wrap.classList.add("sleeping");wrap.classList.remove("talking");setExpression("sleepy",0);
+    sleeping=true;wrap.classList.add("sleeping");wrap.classList.add("blanket-on");wrap.classList.remove("dancing","sitting","inspecting","peeking");if(typeof stopDance==="function")stopDance(true);wrap.classList.remove("talking");setExpression("sleepy",0);
     targetX=null;vx=0;
     document.getElementById("sleepLbl").textContent="Wake";
     setStatus(petName+" is sleeping",true);
     say(pickLine(SLEEP_LINES),3000);tone(523,0.4,"sine",0.04,262);
+    if(typeof setActivity==="function")setActivity("Sleeping under a blanket");
   }
   function wake(){
-    sleeping=false;wrap.classList.remove("sleeping");setExpression("happy",2000);addMood(4);
+    if(typeof cancelFocus==="function"&&!focusEnding)cancelFocus(false);
+    sleeping=false;wrap.classList.remove("sleeping");wrap.classList.remove("blanket-on");setExpression("happy",2000);addMood(4);
     document.getElementById("sleepLbl").textContent="Sleep";
     setStatus(petName+" is awake",false);
     flashClass("happy",600);say(pickLine(WAKE_LINES));burst("sparkles",10);
     tone(784,0.2,"sine",0.05,1046);
     pauseUntil=performance.now()+600;targetX=null;ensureLoop();
+    if(typeof setActivity==="function")setActivity("Watching you work");
   }
 
   document.getElementById("talkBtn").addEventListener("click",function(){doTalk()});
@@ -1287,6 +1495,7 @@
     });
   });
   Array.prototype.forEach.call(document.querySelectorAll(".desk-icon"),function(btn){
+    if(btn.id==="folderIcon")return;
     btn.addEventListener("click",function(){
       if(sleeping)wake();else doTalk(btn.getAttribute("data-line"));
     });
@@ -1354,11 +1563,25 @@
     var dt=(now-lastFrame)/1000;lastFrame=now;
     if(!(dt>0))return;
     if(dt>0.05)dt=0.05; /* tab was hidden / fullscreen switched: no teleport jump */
-    if(dragging||sleeping||!wandering||reduced)return;
+    if(dragging||sleeping||reduced)return;
+    if(typeof peekOffset==="number"&&peekOffset!==peekTarget){
+      peekOffset+=(peekTarget-peekOffset)*Math.min(1,dt*3.4);
+      if(Math.abs(peekTarget-peekOffset)<0.6)peekOffset=peekTarget;
+      place();
+    }
+    if(state==="chase"&&now<stateUntil&&lastPointerT){
+      targetX=Math.max(4,Math.min(maxX(),pointerX-petW()/2));
+      targetY=Math.max(64,Math.min(groundY(),pointerY-petH()*0.55));
+      targetDeadline=now+4000;
+    }
+    if(state!=="wander"&&state!=="dance"&&now>=stateUntil&&typeof backToWander==="function"){backToWander("Floating around your screen");return;}
+    if((state==="watch"||state==="dance"||state==="inspectHold")&&now<stateUntil){vx=0;return;}
+    if(!wandering&&state!=="chase"&&state!=="perch"&&state!=="inspect"&&state!=="files")return;
     if(now<pauseUntil){vx=0;return;}
     if(targetX===null){pickTarget(false);return;}
     var dist=targetX-x,adist=Math.abs(dist);
-    if(adist<5||now>targetDeadline){
+    var distY=(targetY===null?groundY():targetY)-y;
+    if((adist<5&&Math.abs(distY)<7)||now>targetDeadline){
       /* arrived (or stalled against a bound): rest a moment, then wander on */
       vx=0;targetX=null;
       if(Math.random()<0.6)pauseUntil=now+900+Math.random()*2200;
@@ -1366,12 +1589,12 @@
     }
     var dir=dist>0?1:-1;
     /* ease out near the target, ease in from rest */
-    var desired=dir*speed*Math.max(0.22,Math.min(1,adist/110));
+    var desired=dir*speed*(state==="chase"?2.1:state==="files"?1.4:1)*Math.max(0.22,Math.min(1,adist/110));
     vx+=(desired-vx)*Math.min(1,dt*3.2);
     x+=vx*dt;
     if(Math.abs(vx)>8)wrap.classList.toggle("face-left",vx<0);
-    var gy=groundY();
-    y+=(gy-y)*Math.min(1,dt*2.1);
+    var gy=targetY===null?groundY():targetY;
+    y+=(gy-y)*Math.min(1,dt*(state==="chase"?3.4:2.1));
     clampPos();place();
   }
   /* Watchdog: if rAF ever stalls while the page is visible (some mobile
@@ -1395,7 +1618,7 @@
   })();
   (function chatter(){
     setTimeout(function(){
-      if(autoTalk&&!sleeping&&!dragging&&!bubble.classList.contains("show")&&!sheet.classList.contains("open")&&!modal.classList.contains("open")){
+      if(autoTalk&&!sleeping&&!dragging&&!bubble.classList.contains("show")&&!sheet.classList.contains("open")&&!modal.classList.contains("open")&&!sideMenu.classList.contains("open")&&state!=="dance"){
         say(pickLine());
         if(Math.random()<0.3)burst("sparkles",6);
       }
@@ -1414,8 +1637,8 @@
     var c=el.querySelector("[data-close]");if(c)c.focus();
   }
   function closePanels(){
-    var wasOpen=sheet.classList.contains("open")||modal.classList.contains("open");
-    [sheet,modal].forEach(function(el){el.classList.remove("open");el.setAttribute("aria-hidden","true")});
+    var wasOpen=sheet.classList.contains("open")||modal.classList.contains("open")||sideMenu.classList.contains("open");
+    [sheet,modal,sideMenu].forEach(function(el){el.classList.remove("open");el.setAttribute("aria-hidden","true")});
     scrim.classList.remove("open");
     if(wasOpen&&lastFocus&&lastFocus.focus)lastFocus.focus();
     lastFocus=null;
@@ -1569,6 +1792,457 @@
   function onMotionChange(){reduced=motionQuery.matches;if(!reduced)recalcBounds(true);}
   if(motionQuery.addEventListener)motionQuery.addEventListener("change",onMotionChange);
   window.addEventListener("load",function(){recalcBounds(false);});
+
+  /* ================= desktop-pet life: state machine, menu, diary =================
+     Bhootu decides on its own like a real desktop pet: wander, sit and watch,
+     perch on edges, peek and hide, chase your cursor, inspect the screen,
+     play with files, dance, and nap under a blanket on a focus break. */
+  var state="wander",stateUntil=0,activityText="Watching you work",
+      targetY=null,peekOffset=0,peekTarget=0,
+      pointerX=0,pointerY=0,lastPointerT=0,
+      snowOn=saved.snow===true,annoyOn=saved.annoy===true,
+      chaseOn=saved.chase===true,livelyOn=saved.lively!==false,
+      danceOn=false,danceTimer=null,noteTimer=null,melodyTimer=null,
+      focusUntil=0,focusTick=null,focusEnding=false,
+      tasks=Array.isArray(saved.tasks)?saved.tasks.filter(function(t){return t&&typeof t.text==="string"}).slice(0,30):[],
+      memoryLog=Array.isArray(saved.memory)?saved.memory.filter(function(m){return m&&typeof m.text==="string"}).slice(0,40):[],
+      lastAnnoy=0,lastMemoryAt=0;
+
+  var WATCH_LINES=["I will sit here and watch you work. You are doing well.","Watching you work is my favourite show.","Take your time. I am happily watching.","You type, I float. Perfect teamwork."];
+  var PERCH_LINES=["Best seat in the house. I can see everything from here.","Perching is just floating with confidence.","Look at me, king of the dock."];
+  var PEEK_LINES=["Peekaboo. You almost lost me.","Hiding... but not very well. I glow.","Can you still see me? I can see you."];
+  var INSPECT_LINES=["Inspecting your screen. Everything looks friendly.","Checking the icons. All present and correct.","Hmm, interesting. Very tidy work, human.","Inspection complete: you are doing great."];
+  var CHASE_LINES=["Got you! Almost. Come back here!","Chasing your cursor is my favourite sport.","You are fast, but I float faster."];
+  var DANCE_LINES=["Music mode! Dance with me!","Wiggle wiggle. Ghosts have the best moves.","This beat was made for floating."];
+  var FILE_LINES=["One folder, two folders... I tidied nothing, but I had fun.","Your files wanted to play. I said yes.","Paper plane practice. Do not tell anyone."];
+  var ANNOY_LINES=["Poke. Still here.","Hello. Hello. Hello. Okay, one hello was enough.","Gentle poke delivery, just for you.","Are we working, or are we poking ghosts?","Boop. That is all. Carry on."];
+  var SNOW_LINES=["Snow day! I built snow friends for us.","Brrr. Even ghosts love snow days.","Catch a snowflake on your tongue. I will watch."];
+
+  function moodLabel(){return mood>=85?"loved":mood>=65?"happy":mood>=45?"content":mood>=30?"sleepy":"in need of love";}
+  function updateLifePanel(){
+    var lm=document.getElementById("lifeMood"),la=document.getElementById("lifeActivity"),
+        ms=document.getElementById("menuSub"),dm=document.getElementById("dayMood");
+    var feel="Feeling "+moodLabel();
+    var act=(typeof activityText==="string"&&activityText)?activityText:"Watching you work";
+    if(lm)lm.textContent=feel;
+    if(la)la.textContent=act;
+    if(ms)ms.textContent=feel+" · "+act.toLowerCase();
+    if(dm)dm.textContent=feel+". "+act+". Mood "+mood+"%.";
+    var mt=document.getElementById("menuTitle");if(mt)mt.textContent=petName+"'s corner";
+  }
+  function setActivity(text){activityText=text;updateLifePanel();}
+
+  /* memory diary */
+  function renderMemory(){
+    var list=document.getElementById("memoryList"),empty=document.getElementById("memoryEmpty");
+    if(!list)return;
+    list.innerHTML="";
+    memoryLog.slice().reverse().forEach(function(m){
+      var li=document.createElement("li"),t=document.createElement("time");
+      t.textContent=m.when||"";li.appendChild(t);
+      li.appendChild(document.createTextNode(m.text));
+      list.appendChild(li);
+    });
+    if(empty)empty.style.display=memoryLog.length?"none":"block";
+  }
+  function logMemory(text){
+    var now=Date.now();
+    if(now-lastMemoryAt<2500&&memoryLog.length&&memoryLog[memoryLog.length-1].text===text)return;
+    lastMemoryAt=now;
+    var d=new Date();
+    memoryLog.push({when:d.toLocaleDateString([],{month:"short",day:"numeric"})+" · "+
+      d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}),text:text});
+    if(memoryLog.length>40)memoryLog=memoryLog.slice(-40);
+    renderMemory();saveSettings();
+  }
+  document.getElementById("memoryClear").addEventListener("click",function(){
+    memoryLog=[];renderMemory();saveSettings();
+    if(!sleeping)say("Diary cleared. Let us make new memories.",3000);
+  });
+
+  /* tasks */
+  function renderTasks(){
+    var list=document.getElementById("taskList"),empty=document.getElementById("taskEmpty");
+    list.innerHTML="";
+    tasks.forEach(function(t,idx){
+      var li=document.createElement("li");if(t.done)li.className="done";
+      var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!t.done;
+      cb.setAttribute("aria-label","Mark done: "+t.text);
+      cb.addEventListener("change",function(){
+        t.done=cb.checked;renderTasks();saveSettings();
+        if(t.done){logMemory("Finished a task together: "+t.text);
+          if(!sleeping){setExpression("love",2000);burst("hearts",12);say("Task done! I knew you could do it.",3200);addMood(4);}}
+      });
+      var sp=document.createElement("span");sp.className="t-text";sp.textContent=t.text;
+      var del=document.createElement("button");del.className="task-del";del.textContent="✕";
+      del.setAttribute("aria-label","Delete task: "+t.text);
+      del.addEventListener("click",function(){tasks.splice(idx,1);renderTasks();saveSettings();});
+      li.appendChild(cb);li.appendChild(sp);li.appendChild(del);list.appendChild(li);
+    });
+    empty.style.display=tasks.length?"none":"block";
+  }
+  document.getElementById("taskForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var inp=document.getElementById("taskInput"),v=inp.value.trim();
+    if(!v)return;
+    tasks.push({text:v.slice(0,80),done:false});inp.value="";
+    renderTasks();saveSettings();logMemory("Added a task: "+v.slice(0,80));
+    if(!sleeping)say("Task noted. I will cheer you on.",3000);
+  });
+
+  /* pointer tracking for chase + watch */
+  scene.addEventListener("pointermove",function(e){
+    var sr=scene.getBoundingClientRect();
+    pointerX=e.clientX-sr.left;pointerY=e.clientY-sr.top;lastPointerT=performance.now();
+    if(chaseOn&&!sleeping&&!dragging&&state!=="dance"&&!focusUntil){
+      if(state!=="chase")startChase(60000,true);
+      else stateUntil=performance.now()+60000;
+    }
+  },{passive:true});
+
+  function clearStateClasses(){
+    wrap.classList.remove("sitting","inspecting","peeking");
+    peekTarget=0;
+  }
+  function setState(name,durMs,activity){
+    state=name;stateUntil=performance.now()+(durMs||6000);
+    if(activity)setActivity(activity);
+    ensureLoop();
+  }
+  function goTo(tx,ty){
+    targetX=Math.max(4,Math.min(maxX(),tx));
+    targetY=(ty===null||ty===undefined)?null:Math.max(64,Math.min(groundY(),ty));
+    targetDeadline=performance.now()+9000;pauseUntil=0;ensureLoop();
+  }
+  function backToWander(activity){
+    clearStateClasses();targetY=null;
+    setState("wander",0,activity||"Floating around your screen");
+    pauseUntil=performance.now()+700;targetX=null;
+  }
+
+  function startWatch(announce){
+    if(sleeping)return;
+    clearStateClasses();wrap.classList.add("sitting");
+    targetX=x;targetY=y;vx=0;
+    if(lastPointerT)wrap.classList.toggle("face-left",pointerX<x+petW()/2);
+    setState("watch",9000+Math.random()*6000,"Watching you work");
+    setExpression("happy",2200);
+    if(announce!==false&&Math.random()<0.75)say(pickLine(WATCH_LINES),3600);
+  }
+  function startPerch(announce){
+    if(sleeping)return;
+    clearStateClasses();measure();
+    var spots=[
+      {x:sceneW*0.5-petW()/2+(Math.random()*2-1)*sceneW*0.22,y:sceneH-bottomReserve-petH()+62,what:"Perched on the dock edge"},
+      {x:Math.min(sceneW-petW()-16,190),y:96,what:"Perched by the mood card"},
+      {x:sceneW-petW()-26,y:150,what:"Perched near the moon"}
+    ];
+    if(sceneW>640)spots.push({x:86,y:150,what:"Perched on the desktop icons"});
+    var s=spots[(Math.random()*spots.length)|0];
+    goTo(s.x,s.y);
+    setState("perch",11000,s.what);
+    if(announce!==false&&Math.random()<0.7)say(pickLine(PERCH_LINES),3400);
+  }
+  function startPeek(announce){
+    if(sleeping)return;
+    clearStateClasses();wrap.classList.add("peeking");
+    var left=Math.random()<0.5;
+    goTo(left?4:maxX(),groundY()-40-Math.random()*90);
+    peekTarget=left?-petW()*0.52:petW()*0.52;
+    wrap.classList.toggle("face-left",!left);
+    setState("peek",6500,"Peeking from the edge");
+    if(announce!==false)say(pickLine(PEEK_LINES),3400);
+    setTimeout(function(){if(state==="peek")backToWander("Floating around your screen");},6600);
+  }
+  function startInspect(announce){
+    if(sleeping)return;
+    clearStateClasses();wrap.classList.add("inspecting");measure();
+    var spots=sceneW>640?
+      [{x:96,y:210},{x:96,y:330},{x:sceneW-petW()-70,y:130},{x:sceneW*0.55,y:110}]:
+      [{x:24,y:190},{x:sceneW-petW()-24,y:170},{x:sceneW*0.4,y:120}];
+    var s=spots[(Math.random()*spots.length)|0];
+    goTo(s.x,s.y);
+    setState("inspect",8000,"Inspecting your screen");
+    setExpression("surprised",1400);
+    if(announce!==false)say(pickLine(INSPECT_LINES),3800);
+    setTimeout(function(){
+      if(state==="inspect"){setState("inspectHold",2600,"Inspecting your screen");burst("sparkles",7);}
+    },4200);
+  }
+  function startChase(durMs,quiet){
+    if(sleeping)return;
+    clearStateClasses();
+    setState("chase",durMs||8000,"Chasing your cursor");
+    setExpression("happy",1800);
+    if(!quiet)say(pickLine(CHASE_LINES),3200);
+  }
+  function playWithFiles(announce){
+    if(sleeping){wake();return;}
+    clearStateClasses();measure();
+    var fx=sceneW>640?86:Math.max(16,sceneW*0.14),fy=sceneW>640?400:groundY()-30;
+    goTo(fx,fy);
+    setState("files",7000,"Playing with your files");
+    setExpression("happy",2200);flashClass("happy",600);
+    if(announce!==false)say(pickLine(FILE_LINES),3600);
+    logMemory("Played with the files and folders.");
+    var sx=sceneW>640?70:sceneW*0.16,sy=sceneW>640?430:sceneH-bottomReserve+10;
+    for(var j=0;j<(reduced?3:8);j++){
+      (function(j){
+        setTimeout(function(){
+          var pg=document.createElement("div");pg.className="paper";scene.appendChild(pg);
+          var dx=(Math.random()*2-1)*220,dy=-(90+Math.random()*190),rot=(Math.random()*2-1)*160;
+          var a=pg.animate([
+            {transform:"translate("+sx+"px,"+sy+"px) rotate(0deg)",opacity:0},
+            {transform:"translate("+(sx+dx*0.6)+"px,"+(sy+dy)+"px) rotate("+(rot*0.6)+"deg)",opacity:1,offset:.55},
+            {transform:"translate("+(sx+dx)+"px,"+(sy+dy*0.25)+"px) rotate("+rot+"deg)",opacity:0}
+          ],{duration:1500+Math.random()*700,easing:"cubic-bezier(.25,.7,.35,1)"});
+          var done=false;function clean(){if(!done){done=true;pg.remove();}}
+          a.onfinish=clean;a.oncancel=clean;setTimeout(clean,2600);
+        },j*150);
+      })(j);
+    }
+    tone(740,0.16,"sine",0.04,1108);
+  }
+
+  /* music dance */
+  function noteBurst(){
+    var rect=wrap.getBoundingClientRect(),srect=scene.getBoundingClientRect();
+    var cx=rect.left-srect.left+rect.width/2,cy=rect.top-srect.top+rect.height*0.3;
+    ["♪","♫","♩"].forEach(function(g,i){
+      var el=document.createElement("span");el.className="fx";el.textContent=g;
+      el.style.left=cx+"px";el.style.top=cy+"px";
+      el.style.color=["#ffd166","#ff8fab","#7bf1c8"][i];
+      el.style.fontSize=(20+Math.random()*14)+"px";
+      fxLayer.appendChild(el);
+      var dx=(Math.random()*2-1)*130,dy=-(80+Math.random()*90);
+      var a=el.animate([
+        {transform:"translate(-50%,-50%) scale(.5)",opacity:0},
+        {transform:"translate(calc(-50% + "+dx*0.6+"px),calc(-50% + "+dy*0.65+"px)) scale(1.2) rotate(12deg)",opacity:1,offset:.4},
+        {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px)) scale(.9) rotate(-10deg)",opacity:0}
+      ],{duration:1500,easing:"ease-out"});
+      var done=false;function clean(){if(!done){done=true;el.remove();}}
+      a.onfinish=clean;a.oncancel=clean;setTimeout(clean,2000);
+    });
+  }
+  var MELODY=[523,587,659,784,659,587,523,587,659,880,784,659,587,523];
+  function playMelody(step){
+    if(!danceOn)return;
+    tone(MELODY[step%MELODY.length],0.34,"triangle",0.055);
+    if(step%2===0)tone(MELODY[step%MELODY.length]/2,0.4,"sine",0.03);
+    melodyTimer=setTimeout(function(){playMelody(step+1);},340);
+  }
+  function startDance(){
+    if(sleeping){wake();return;}
+    if(danceOn){stopDance(false);return;}
+    clearStateClasses();danceOn=true;
+    wrap.classList.add("dancing");
+    document.getElementById("danceBtn").setAttribute("aria-pressed","true");
+    targetX=x;targetY=y;vx=0;
+    setState("dance",18000,"Dancing to music");
+    setExpression("love",2600);burst("sparkles",14);noteBurst();
+    say(soundOn?pickLine(DANCE_LINES):"Silent dance party. The beat is in my heart.",3600);
+    addMood(6);logMemory("Had a little dance party.");
+    noteTimer=setInterval(noteBurst,reduced?1600:780);
+    playMelody(0);
+    danceTimer=setTimeout(function(){stopDance(false);},18000);
+  }
+  function stopDance(quiet){
+    if(!danceOn)return;
+    danceOn=false;wrap.classList.remove("dancing");
+    document.getElementById("danceBtn").setAttribute("aria-pressed","false");
+    clearTimeout(danceTimer);clearInterval(noteTimer);clearTimeout(melodyTimer);
+    if(state==="dance")backToWander("Floating around your screen");
+    if(!quiet&&!sleeping)say("What a dance. My glow is out of breath.",3200);
+  }
+  document.getElementById("danceBtn").addEventListener("click",startDance);
+
+  /* snow day */
+  function applySnow(announce){
+    document.body.classList.toggle("snowing",snowOn);
+    var layer=document.getElementById("snowLayer");
+    layer.innerHTML="";
+    if(snowOn){
+      var n=reduced?24:70;
+      for(var j=0;j<n;j++){
+        var f=document.createElement("span");f.className="flake";
+        var sz=3+Math.random()*6;
+        f.style.cssText="left:"+(Math.random()*100)+"%;width:"+sz+"px;height:"+sz+"px;opacity:"+(0.5+Math.random()*0.5)+
+          ";--sway:"+((Math.random()*2-1)*70)+"px;animation-duration:"+(5+Math.random()*7)+"s;animation-delay:"+(-Math.random()*10)+"s";
+        layer.appendChild(f);
+      }
+    }
+    document.getElementById("snowBtn").setAttribute("aria-pressed",String(snowOn));
+    if(announce&&!sleeping){
+      setExpression("happy",2000);
+      say(snowOn?pickLine(SNOW_LINES):"Snow day over. The snow friends say goodbye.",3600);
+      if(snowOn){addMood(4);logMemory("Made it snow and built snow friends.");}
+    }
+  }
+  function toggleSnow(){snowOn=!snowOn;applySnow(true);saveSettings();}
+  document.getElementById("snowBtn").addEventListener("click",toggleSnow);
+
+  /* gentle annoy mode */
+  function annoyPoke(){
+    if(sleeping||dragging||danceOn)return;
+    clearStateClasses();measure();
+    goTo(sceneW/2-petW()/2+(Math.random()*2-1)*sceneW*0.18,groundY()-30);
+    setState("annoy",6000,"Gently poking you");
+    flashClass("happy",600);setExpression("happy",1800);
+    say(pickLine(ANNOY_LINES),3400);tone(988,0.14,"sine",0.04,1318);
+    lastAnnoy=performance.now();
+  }
+  var annoyBtn=document.getElementById("annoyBtn");
+  annoyBtn.setAttribute("aria-pressed",String(annoyOn));
+  annoyBtn.addEventListener("click",function(){
+    annoyOn=!annoyOn;annoyBtn.setAttribute("aria-pressed",String(annoyOn));saveSettings();
+    if(annoyOn){lastAnnoy=performance.now()-20000;logMemory("Turned on gentle annoy mode.");
+      if(!sleeping)say("Annoy mode on. Expect gentle pokes.",3200);}
+    else if(!sleeping)say("Annoy mode off. I shall behave. Mostly.",3200);
+  });
+
+  /* focus break: blanket nap for 5 minutes, then a gentle wake */
+  function fmtClock(ms){
+    var s=Math.max(0,Math.ceil(ms/1000));
+    return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2);
+  }
+  function renderFocus(){
+    var btn=document.getElementById("focusBtn"),txt=document.getElementById("focusText");
+    if(focusUntil){
+      var left=focusUntil-Date.now();
+      btn.textContent="Wake Bhootu now · "+fmtClock(left)+" left";
+      txt.textContent="Bhootu is napping under its blanket. Break ends in "+fmtClock(left)+". Rest your eyes too.";
+      setActivity("Napping on your focus break · "+fmtClock(left));
+    }else{
+      btn.textContent="Start 5-minute break";
+      txt.textContent="Bhootu naps under a blanket for 5 minutes, then wakes you gently. Rest your eyes too.";
+    }
+  }
+  function cancelFocus(announce){
+    if(!focusUntil)return;
+    focusUntil=0;clearInterval(focusTick);focusTick=null;renderFocus();
+    if(announce&&!sleeping)say("Break cancelled. Back to work, gently.",3000);
+  }
+  function startFocus(){
+    if(focusUntil){cancelFocus(false);wake();return;}
+    stopDance(true);
+    focusUntil=Date.now()+5*60000;
+    if(!sleeping)sleep();
+    wrap.classList.add("blanket-on");
+    setActivity("Napping on your focus break · 5:00");
+    say("Focus break. I will nap under my blanket for 5 minutes.",4200);
+    logMemory("Started a 5-minute focus break nap.");
+    renderFocus();
+    clearInterval(focusTick);
+    focusTick=setInterval(function(){
+      if(!focusUntil){clearInterval(focusTick);return;}
+      if(Date.now()>=focusUntil){
+        focusEnding=true;cancelFocus(false);
+        wake();focusEnding=false;
+        say("Break over. Eyes rested? Let us shine again.",4600);
+        setExpression("love",2400);burst("hearts",14);addMood(6);
+        logMemory("Woke up from the focus break, fresh and glowy.");
+        setActivity("Watching you work");
+      }else renderFocus();
+    },500);
+  }
+  document.getElementById("focusBtn").addEventListener("click",function(){closePanels();setTimeout(startFocus,200);});
+
+  /* behaviour toggles */
+  var livelyBtn=document.getElementById("livelyBtn"),chaseBtn=document.getElementById("chaseBtn");
+  livelyBtn.setAttribute("aria-pressed",String(livelyOn));
+  chaseBtn.setAttribute("aria-pressed",String(chaseOn));
+  livelyBtn.addEventListener("click",function(){
+    livelyOn=!livelyOn;livelyBtn.setAttribute("aria-pressed",String(livelyOn));saveSettings();
+    if(!livelyOn)backToWander("Floating quietly");
+    else if(!sleeping)say("Lively brain on. I have plans.",3000);
+  });
+  chaseBtn.addEventListener("click",function(){
+    chaseOn=!chaseOn;chaseBtn.setAttribute("aria-pressed",String(chaseOn));saveSettings();
+    if(chaseOn){startChase(60000,false);logMemory("Started chasing your cursor.");}
+    else{backToWander("Floating around your screen");
+      if(!sleeping)say("Chase over. You win this round.",3000);}
+  });
+
+  /* autonomous brain */
+  setInterval(function(){
+    var now=performance.now();
+    if(sleeping||dragging||danceOn||focusUntil)return;
+    if(sheet.classList.contains("open")||modal.classList.contains("open")||sideMenu.classList.contains("open"))return;
+    if(annoyOn&&now-lastAnnoy>42000){annoyPoke();return;}
+    if(chaseOn){if(state!=="chase")startChase(60000,true);return;}
+    if(!livelyOn||reduced)return;
+    if(now<stateUntil)return;
+    if(!wandering){if(state==="wander")startWatch();return;}
+    if(state!=="wander"){backToWander("Floating around your screen");return;}
+    var roll=Math.random();
+    if(roll<0.30){/* keep wandering, maybe far */
+      setState("wander",7000+Math.random()*6000,"Floating around your screen");
+      if(wandering&&targetX===null)pickTarget(true);
+    }
+    else if(roll<0.50)startWatch();
+    else if(roll<0.63)startPerch();
+    else if(roll<0.73)startPeek();
+    else if(roll<0.85)startInspect();
+    else if(roll<0.93&&lastPointerT&&now-lastPointerT<30000)startChase(8000,false);
+    else playWithFiles(false);
+  },4000);
+
+  /* side menu */
+  document.getElementById("menuBtn").addEventListener("click",function(){openPanel(sideMenu);});
+  Array.prototype.forEach.call(document.querySelectorAll(".menu-tab"),function(tab){
+    tab.addEventListener("click",function(){
+      var pane=tab.getAttribute("data-pane");
+      Array.prototype.forEach.call(document.querySelectorAll(".menu-tab"),function(t){
+        t.setAttribute("aria-selected",String(t===tab));
+      });
+      Array.prototype.forEach.call(document.querySelectorAll(".menu-pane"),function(pn){
+        pn.classList.toggle("active",pn.getAttribute("data-pane")===pane);
+      });
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-menu-act]"),function(btn){
+    btn.addEventListener("click",function(){
+      var act=btn.getAttribute("data-menu-act");
+      closePanels();
+      setTimeout(function(){
+        if(act==="talk"){doTalk();logMemory("Had a little chat.");}
+        else if(act==="wave")doWave();
+        else if(act==="boo"){doBoo();logMemory("Practised the big BOO.");}
+        else if(act==="hearts"){doHearts(true);logMemory("Collected a shower of hearts.");}
+        else if(act==="feed")doFeed();
+        else if(act==="play")doPlay();
+        else if(act==="dance")startDance();
+        else if(act==="watch")startWatch();
+        else if(act==="perch")startPerch();
+        else if(act==="peek")startPeek();
+        else if(act==="inspect")startInspect();
+        else if(act==="files")playWithFiles(true);
+        else if(act==="wander")backToWander("Floating around your screen");
+        else if(act==="theme")themeBtn.click();
+        else if(act==="snow")toggleSnow();
+        else if(act==="sparkle"){if(sleeping)wake();else{burst("sparkles",16);flashClass("happy",600);setExpression("happy",1600);}}
+        else if(act==="settings")openPanel(sheet);
+        else if(act==="card")saveCard();
+        else if(act==="guide")openPanel(modal);
+      },190);
+    });
+  });
+  document.getElementById("folderIcon").addEventListener("click",function(){playWithFiles(true);});
+
+  /* diary hooks for the classic actions */
+  document.getElementById("feedBtn").addEventListener("click",function(){if(!sleeping)logMemory("Ate a strawberry cloud candy.");});
+  document.getElementById("playBtn").addEventListener("click",function(){if(!sleeping)logMemory("Played with the bouncing ball.");});
+  document.getElementById("heartsBtn").addEventListener("click",function(){if(!sleeping)logMemory("Collected a shower of hearts.");});
+  document.getElementById("sleepBtn").addEventListener("click",function(){
+    logMemory(sleeping?"Went for a cosy blanket nap.":"Woke up from a nap.");
+  });
+
+  /* init life layer */
+  var dayDate=document.getElementById("dayDate");
+  if(dayDate)dayDate.textContent=new Date().toLocaleDateString([],{weekday:"long",month:"long",day:"numeric"});
+  renderMemory();renderTasks();applySnow(false);renderFocus();updateLifePanel();
+  if(annoyOn)lastAnnoy=performance.now()-20000;
+
 
   resetPos();
   ensureLoop();
