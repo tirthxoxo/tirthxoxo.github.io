@@ -1,0 +1,1 @@
+try{var _o=JSON.parse(localStorage.getItem("orbit-ai-state-v1")||"null");document.documentElement.dataset.theme=(_o&&_o.premium===2&&_o.theme==="light")?"light":"dark";if(_o&&_o.lang)document.documentElement.lang=_o.lang;}catch(e){document.documentElement.dataset.theme="dark"}

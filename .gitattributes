@@ -1,0 +1,7 @@
+# Generated / binary-image files: excluded from language stats honestly
+**/assets/img-*.svg linguist-generated=true
+docs/screenshot.svg linguist-generated=true
+screenshots/*.svg linguist-generated=true
+*.min.js linguist-generated=true
+*.min.css linguist-generated=true
+batcave/assets/* linguist-generated=true
