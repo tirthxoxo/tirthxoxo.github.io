@@ -33,3 +33,13 @@ python -m http.server 8000
 ## Author
 Tirth Darji — [github.com/tirthxoxo](https://github.com/tirthxoxo)
 © 2026 Darji Tirthkumar Ketankumar
+
+## Languages & tooling
+- **HTML/CSS/JavaScript** — portfolio, Orbit, API Explorer, Bhootu, Batcave, demos, resume
+- **Python** — `tools/site_check.py` SEO/link checker for all live pages
+- **TypeScript** — `tools/types.ts` typed project data
+
+### Run site check
+```bash
+python3 tools/site_check.py
+```
