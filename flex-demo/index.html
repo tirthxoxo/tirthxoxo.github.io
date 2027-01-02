@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tirth Darji — Flex Portfolio</title>
+<title>Tirth Darji — Neon Flex Portfolio</title>
+<meta name="theme-color" content="#030708">
 <meta name="description" content="Tirth Darji — AI Builder, Web Developer, App Developer. 8 live projects including Orbit AI, API Explorer and Bhootu. Available for Internship 2027.">
 <meta name="author" content="Darji Tirthkumar Ketankumar">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,6 +15,8 @@
 <body>
 <div class="glow glow-a" aria-hidden="true"></div>
 <div class="glow glow-b" aria-hidden="true"></div>
+<div class="scanlines" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
 
 <header class="topbar">
   <a class="brand" href="#top">TIRTH<span>.</span></a>
@@ -45,7 +48,7 @@
         <li><strong>8.3</strong><span>B.E. CGPA</span></li>
       </ul>
     </div>
-    <div class="hero-photo reveal">
+    <div class="hero-photo hud reveal">
       <div class="orbit-ring" aria-hidden="true"><span class="sat"></span></div>
       <img src="../assets/img-6675d75a29.svg" alt="Tirth Darji" width="640" height="800">
       <span class="photo-tag">My ability card ↗</span>
@@ -61,25 +64,25 @@
     <p class="kicker reveal">01 — Pick a door</p>
     <h2 class="reveal">Not a portfolio.<br><em>A flex.</em></h2>
     <div class="doors">
-      <a class="door reveal" href="https://tirthxoxo.github.io/orbit/" target="_blank" rel="noopener">
+      <a class="door hud reveal" href="https://tirthxoxo.github.io/orbit/" target="_blank" rel="noopener">
         <span class="door-num">01</span><h3>Orbit AI</h3>
         <p>11 tools in one orbit — document agent, photo studio, scam shield, voice talk.</p>
         <span class="phone"><img src="../screenshots/orbit-ai.svg" alt="Orbit AI screenshot" loading="lazy"></span>
         <span class="door-go">Open live ↗</span>
       </a>
-      <a class="door reveal" href="https://tirthxoxo.github.io/api/" target="_blank" rel="noopener">
+      <a class="door hud reveal" href="https://tirthxoxo.github.io/api/" target="_blank" rel="noopener">
         <span class="door-num">02</span><h3>API Explorer</h3>
         <p>Live weather + GitHub explorer on free public APIs. No keys needed.</p>
         <span class="phone"><img src="../screenshots/api-explorer.svg" alt="API Explorer screenshot" loading="lazy"></span>
         <span class="door-go">Open live ↗</span>
       </a>
-      <a class="door reveal" href="https://tirthxoxo.github.io/bhootu/" target="_blank" rel="noopener">
+      <a class="door hud reveal" href="https://tirthxoxo.github.io/bhootu/" target="_blank" rel="noopener">
         <span class="door-num">03</span><h3>Bhootu Pet</h3>
         <p>Original ghost desktop pet — wanders, dances, sleeps, talks. Phone + Windows.</p>
         <span class="phone"><img src="../screenshots/bhootu-pet.svg" alt="Bhootu Pet screenshot" loading="lazy"></span>
         <span class="door-go">Open live ↗</span>
       </a>
-      <a class="door reveal" href="https://tirthxoxo.github.io/batcave/" target="_blank" rel="noopener">
+      <a class="door hud reveal" href="https://tirthxoxo.github.io/batcave/" target="_blank" rel="noopener">
         <span class="door-num">04</span><h3>Batcave</h3>
         <p>Batman-themed developer portfolio — React + TypeScript Batcomputer dashboard.</p>
         <span class="phone"><img src="../screenshots/batcave.svg" alt="Batcave screenshot" loading="lazy"></span>
@@ -101,7 +104,7 @@
     <p class="kicker reveal">03 — About</p>
     <h2 class="reveal">Student by day.<br><em>Builder always.</em></h2>
     <div class="about-grid">
-      <div class="panel reveal">
+      <div class="panel hud reveal">
         <h3>Education</h3>
         <ul class="edu">
           <li><strong>B.E. Computer Engineering</strong><span>Shree Swaminarayan Institute of Technology (SSIT) · Semester 8</span><b>CGPA 8.3</b></li>
@@ -109,7 +112,7 @@
         </ul>
         <p class="interests">Gaming · Cricket · Building apps · Video editing · Photo editing</p>
       </div>
-      <div class="panel reveal">
+      <div class="panel hud reveal">
         <h3>Stack</h3>
         <ul class="chips" id="chips"></ul>
         <h3 class="mt">How I build</h3>

@@ -44,7 +44,7 @@
     ["This Portfolio", "Premium editorial portfolio — 8 projects, case studies, live demos.", "../screenshots/portfolio.svg", "https://tirthxoxo.github.io/", "https://github.com/tirthxoxo/tirthxoxo.github.io"]
   ];
   document.getElementById("projectGrid").innerHTML = projects.map(function (p) {
-    return '<article class="card reveal"><img src="' + p[2] + '" alt="' + p[0] + ' screenshot" loading="lazy">' +
+    return '<article class="card hud reveal"><img src="' + p[2] + '" alt="' + p[0] + ' screenshot" loading="lazy">' +
       '<div class="card-body"><h3>' + p[0] + "</h3><p>" + p[1] + "</p>" +
       '<div class="card-links"><a href="' + p[3] + '" target="_blank" rel="noopener">Live ↗</a>' +
       '<a href="' + p[4] + '" target="_blank" rel="noopener">Code ↗</a></div></div></article>';
@@ -74,4 +74,28 @@
     entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
   }, { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+
+  // Neon: scroll progress bar
+  var bar = document.getElementById("progress");
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+  }
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  // Neon: pointer tilt on doors/cards/photo (fine pointers only, respects reduced motion)
+  var fine = matchMedia("(pointer:fine)").matches;
+  var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (fine && !reduced) {
+    document.querySelectorAll(".door,.card,.hero-photo").forEach(function (el) {
+      el.addEventListener("pointermove", function (e) {
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transform = "perspective(900px) rotateY(" + (x * 7) + "deg) rotateX(" + (-y * 7) + "deg) translateY(-6px)";
+      });
+      el.addEventListener("pointerleave", function () { el.style.transform = ""; });
+    });
+  }
 })();
