@@ -1,140 +1,49 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tirth Darji — Flex Portfolio</title>
-<meta name="theme-color" content="#20272d">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tirth Darji — Flex Portfolio</title><meta name="theme-color" content="#060807">
 <meta name="description" content="Tirth Darji — AI Builder, Web Developer, App Developer. 8 live projects including Orbit AI, API Explorer and Bhootu. Available for Internship 2027.">
-<meta name="author" content="Darji Tirthkumar Ketankumar">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="flex.css">
-</head>
-<body>
-<header class="topbar">
-  <nav aria-label="Main">
-    <a href="#top" class="active">Home</a><a href="#work">Projects</a><a href="#about">About</a><a href="#contact">Contact</a>
-  </nav>
-  <div class="clock" title="India time">Local time&nbsp;<span id="clock">--:-- IST</span></div>
-</header>
-
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Manrope:wght@500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="flex.css"></head><body>
+<div id="spotlight"></div><div id="progress"></div>
+<header><a class="logo" href="#top">TIRTH<span>.</span></a><nav><a href="#work">Projects</a><a href="#fan">Showcase</a><a href="#about">About</a><a href="#contact">Contact</a></nav><div class="clock">Local time <b id="clock">--:-- IST</b></div></header>
 <main id="top">
-  <section class="hero">
-    <div class="hero-main">
-      <div class="hero-copy reveal">
-        <p class="eyebrow"><span class="dot"></span> Available for Internship 2027</p>
-        <h1>Hi, I'm Tirth.<br><span>I am a</span></h1>
-        <div class="notebook" aria-live="polite">
-          <span class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-          <span id="role">AI Builder</span>
-          <span class="role-count" id="roleCount">01 / 03</span>
-        </div>
-        <div class="cta-row">
-          <a class="btn btn-white" href="mailto:darjitirth947@gmail.com">Start a project <span class="btn-arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="#work">See my work</a>
-        </div>
-      </div>
-      <div class="hero-photo reveal">
-        <img src="../assets/img-6675d75a29.svg" alt="Tirth Darji" width="640" height="800">
-        <span class="photo-tag">My ability card</span>
-      </div>
-    </div>
-    <div class="hero-meta">
-      <span>Available for work</span>
-      <span class="meta-mid">Remote-first, India</span>
-      <span>Scroll to explore ↓</span>
-    </div>
-  </section>
+<section class="hero"><canvas id="waves"></canvas><div class="hero-glow"></div><div class="giant" aria-hidden="true">TIRTH</div>
+<div class="hero-in">
+<div class="hero-copy">
+<p class="pill reveal"><i></i> Available for Internship 2027</p>
+<h1 class="split">Hi, I'm Tirth.</h1><h1 class="outline split">I am a</h1>
+<div class="notebook reveal"><span class="rings"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span id="role">AI Builder</span><small id="roleCount">01 / 03</small></div>
+<p class="lede reveal">I build practical systems with AI — live products, not just certificates. 8 projects shipped, every link opens.</p>
+<div class="cta reveal"><a class="btn magnetic" href="mailto:darjitirth947@gmail.com">Start a project →</a><a class="btn ghost magnetic" href="#work">See my work</a></div>
+<ul class="stats reveal"><li><b data-count="8">0</b><span>Live projects</span></li><li><b data-count="11">0</b><span>Orbit tools</span></li><li><b>8.3</b><span>B.E. CGPA</span></li></ul>
+</div>
+<div class="photo-wrap reveal"><div class="orbit-ring"></div><img id="photo" src="../assets/img-6675d75a29.svg" alt="Tirth Darji"><span class="tag">My ability card ✦</span><span class="tag2">Build · Learn · Ship</span></div>
+</div>
+<div class="hero-meta"><span>Available for work</span><span>Remote-first, India</span><span>Scroll to explore ↓</span></div>
+</section>
+<div class="marquee"><div id="marquee"></div></div>
 
-  <section class="section" id="work">
-    <p class="kicker reveal">Projects</p>
-    <h2 class="reveal">Not a portfolio.<br><span>A flex.</span></h2>
-    <div class="doors">
-      <a class="door reveal" href="https://tirthxoxo.github.io/orbit/" target="_blank" rel="noopener">
-        <div class="door-copy"><span class="door-num">01 · AI Agent</span><h3>Orbit AI</h3>
-        <p>11 tools in one orbit — document agent, photo studio, scam shield, voice talk.</p>
-        <span class="door-go">Open live ↗</span></div>
-        <span class="phone"><img src="../screenshots/orbit-ai.svg" alt="Orbit AI screenshot" loading="lazy"></span>
-      </a>
-      <a class="door reveal" href="https://tirthxoxo.github.io/api/" target="_blank" rel="noopener">
-        <div class="door-copy"><span class="door-num">02 · Live APIs</span><h3>API Explorer</h3>
-        <p>Live weather + GitHub explorer on free public APIs. No keys needed.</p>
-        <span class="door-go">Open live ↗</span></div>
-        <span class="phone"><img src="../screenshots/api-explorer.svg" alt="API Explorer screenshot" loading="lazy"></span>
-      </a>
-      <a class="door reveal" href="https://tirthxoxo.github.io/bhootu/" target="_blank" rel="noopener">
-        <div class="door-copy"><span class="door-num">03 · Desktop Pet</span><h3>Bhootu Pet</h3>
-        <p>Original ghost desktop pet — wanders, dances, sleeps, talks. Phone + Windows.</p>
-        <span class="door-go">Open live ↗</span></div>
-        <span class="phone"><img src="../screenshots/bhootu-pet.svg" alt="Bhootu Pet screenshot" loading="lazy"></span>
-      </a>
-      <a class="door reveal" href="https://tirthxoxo.github.io/batcave/" target="_blank" rel="noopener">
-        <div class="door-copy"><span class="door-num">04 · React</span><h3>Batcave</h3>
-        <p>Batman-themed developer portfolio — React + TypeScript Batcomputer dashboard.</p>
-        <span class="door-go">Open live ↗</span></div>
-        <span class="phone"><img src="../screenshots/batcave.svg" alt="Batcave screenshot" loading="lazy"></span>
-      </a>
-    </div>
-  </section>
+<section class="section" id="fan"><p class="kicker reveal">Drag the showcase</p><h2 class="reveal">Not a portfolio.<br><em>A flex.</em></h2>
+<p class="hint reveal">← Drag / swipe the fan →</p>
+<div class="fan" id="fanStage"></div></section>
 
-  <section class="section" id="projects">
-    <p class="kicker reveal">All 8 projects</p>
-    <h2 class="reveal">Every card opens.<br><span>Every repo is real.</span></h2>
-    <div class="grid" id="projectGrid"></div>
-    <p class="now-building reveal"><span class="dot"></span> Now building — <strong>CodeForge AI</strong>, a guided AI code agent. Guide · Build · Explain · Fix.</p>
-  </section>
+<section class="section" id="work"><p class="kicker reveal">Project doors</p><h2 class="reveal">Pick a door.<br><em>It opens live.</em></h2><div class="doors" id="doors"></div></section>
 
-  <section class="section" id="about">
-    <p class="kicker reveal">About</p>
-    <h2 class="reveal">Student by day.<br><span>Builder always.</span></h2>
-    <div class="about-grid">
-      <div class="panel reveal">
-        <h3>Education</h3>
-        <ul class="edu">
-          <li><strong>B.E. Computer Engineering</strong><span>Shree Swaminarayan Institute of Technology (SSIT) · Semester 8</span><b>CGPA 8.3</b></li>
-          <li><strong>Diploma in Computer Engineering</strong><span>R.C. Technical Institute</span><b>CGPA 8.4</b></li>
-        </ul>
-        <p class="interests">Gaming · Cricket · Building apps · Video editing · Photo editing</p>
-        <ul class="hero-stats">
-          <li><strong data-count="8">0</strong><span>Live projects</span></li>
-          <li><strong data-count="11">0</strong><span>Orbit AI tools</span></li>
-          <li><strong>8.3</strong><span>B.E. CGPA</span></li>
-        </ul>
-      </div>
-      <div class="panel reveal">
-        <h3>Stack</h3>
-        <ul class="chips" id="chips"></ul>
-        <h3 class="mt">How I build</h3>
-        <ol class="steps">
-          <li><b>01</b> Pick a real problem</li>
-          <li><b>02</b> Ship a live demo first</li>
-          <li><b>03</b> Polish till it flexes</li>
-        </ol>
-      </div>
-    </div>
-  </section>
+<section class="section"><p class="kicker reveal">All 8 projects</p><h2 class="reveal">Every card opens.<br><em>Every repo is real.</em></h2><div class="grid" id="projectGrid"></div>
+<p class="now reveal"><i></i> Now building — <strong>CodeForge AI</strong>, guided AI code agent. Guide · Build · Explain · Fix.</p></section>
 
-  <section class="ending" id="contact">
-    <p class="eyebrow reveal"><span class="dot"></span> Available for new work</p>
-    <h2 class="reveal">Got a project?<br><span>Let's build it together.</span></h2>
-    <p class="lede reveal">Internship, freelance website, or an app idea — tell me what you're building and I'll get back to you.</p>
-    <div class="cta-row reveal">
-      <a class="btn btn-white" href="mailto:darjitirth947@gmail.com">Start a project <span class="btn-arrow" aria-hidden="true">→</span></a>
-      <a class="btn btn-ghost" href="#work">See my work</a>
-      <button class="btn btn-ghost" id="copyEmail" type="button">Copy email</button>
-      <a class="btn btn-ghost" href="https://tirthxoxo.github.io/resume/" target="_blank" rel="noopener">Resume ↗</a>
-    </div>
-    <p class="email-line reveal">darjitirth947@gmail.com</p>
-  </section>
+<section class="section" id="about"><p class="kicker reveal">About</p><h2 class="reveal">Student by day.<br><em>Builder always.</em></h2>
+<div class="about"><div class="panel reveal"><h3>Education</h3>
+<p><strong>B.E. Computer Engineering</strong><span>SSIT · Semester 8</span><b>CGPA 8.3</b></p>
+<p><strong>Diploma in Computer Engineering</strong><span>R.C. Technical Institute</span><b>CGPA 8.4</b></p>
+<p class="muted">Gaming · Cricket · Building apps · Video editing · Photo editing</p></div>
+<div class="panel reveal"><h3>Stack</h3><ul class="chips" id="chips"></ul><h3>How I build</h3><ol><li><b>01</b> Pick a real problem</li><li><b>02</b> Ship a live demo first</li><li><b>03</b> Polish till it flexes</li></ol></div></div></section>
+
+<section class="ending" id="contact"><canvas id="waves2"></canvas><p class="pill reveal"><i></i> Available for new work</p>
+<h2 class="reveal">Got a project?<br><em>Let's build it together.</em></h2>
+<p class="lede reveal">Internship, freelance website, or an app idea — tell me what you're building.</p>
+<div class="cta reveal"><a class="btn magnetic" href="mailto:darjitirth947@gmail.com">Start a project →</a><button class="btn ghost magnetic" id="copyEmail">Copy email</button><a class="btn ghost magnetic" href="https://tirthxoxo.github.io/resume/" target="_blank" rel="noopener">Resume ↗</a></div>
+<p class="email reveal">darjitirth947@gmail.com</p></section>
 </main>
-
-<footer>
-  <span>© 2027 Darji Tirthkumar Ketankumar</span>
-  <a href="https://github.com/tirthxoxo" target="_blank" rel="noopener">GitHub @tirthxoxo ↗</a>
-  <a href="https://tirthxoxo.github.io/" target="_blank" rel="noopener">Main portfolio ↗</a>
-</footer>
-<script src="flex.js"></script>
-</body>
-</html>
+<footer><span>© 2027 Darji Tirthkumar Ketankumar</span><a href="https://github.com/tirthxoxo" target="_blank" rel="noopener">GitHub @tirthxoxo ↗</a><a href="https://tirthxoxo.github.io/" target="_blank" rel="noopener">Main portfolio ↗</a></footer>
+<script src="flex.js"></script></body></html>
